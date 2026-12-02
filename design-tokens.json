@@ -5914,6 +5914,9 @@
                 "secondary-foreground"
               ]
             }
+          },
+          "dark": {
+            "$value": "{base.color.neutral.background.$root}"
           }
         }
       },
@@ -5969,6 +5972,9 @@
                 "tertiary-foreground"
               ]
             }
+          },
+          "dark": {
+            "$value": "{base.color.neutral.background.$root}"
           }
         }
       },
@@ -6024,6 +6030,9 @@
                 "success-foreground"
               ]
             }
+          },
+          "dark": {
+            "$value": "{base.color.neutral.background.$root}"
           }
         }
       },

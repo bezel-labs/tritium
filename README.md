@@ -73,3 +73,6 @@ We are not adding new Bezel tokens yet. When a component needs a value that has 
 | Z-index | `--z-sticky` | `1` | `resizable.css` grip, `input-otp.css` active slot |
 | Color | `--chart-1` … `--chart-5` (series palette) | `var(--primary)`, `var(--success)`, `var(--info)`, `var(--secondary)`, `var(--warning)` | `chart.css` (`--tritium-chart-color-1` … `-5`) |
 | Shadow | `--shadow-md` (tooltip) | `0 var(--size-1) var(--size-3) oklch(0 0 0 / 0.12)` | `chart.css` (`--tritium-chart-shadow`) |
+| Breakpoint | `--breakpoint-md` / `--breakpoint-lg` | `48rem` / `64rem` (container queries) | `pages/ledger/ledger.css` |
+| Layout | `--card-min-width` | `220px` accounts, `200px` summary (`--ledger-account-min`, `--ledger-summary-min`) | `pages/ledger/ledger.css` |
+| Color | `--chart-6` … `--chart-8` (category palette) | `var(--deep-orange-500)`, `var(--hot-pink-500)`, `var(--cerise-500)`, `var(--neutral-500)` | `pages/ledger/ledger.tsx` chart config |

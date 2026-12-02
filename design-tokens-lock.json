@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "projectId": "e04bf696-308f-4ff8-af3b-a4454b3ec75a",
   "version": "latest",
-  "revision": 12,
+  "revision": 15,
   "tokens": {
     "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
     "base": {
@@ -5919,6 +5919,9 @@
                   "secondary-foreground"
                 ]
               }
+            },
+            "dark": {
+              "$value": "{base.color.neutral.background.$root}"
             }
           }
         },
@@ -5974,6 +5977,9 @@
                   "tertiary-foreground"
                 ]
               }
+            },
+            "dark": {
+              "$value": "{base.color.neutral.background.$root}"
             }
           }
         },
@@ -6029,6 +6035,9 @@
                   "success-foreground"
                 ]
               }
+            },
+            "dark": {
+              "$value": "{base.color.neutral.background.$root}"
             }
           }
         },

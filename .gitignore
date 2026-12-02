@@ -30,4 +30,5 @@ storybook-static
 /src/bezel/variables.css
 /src/bezel/contexts.ts
 /src/bezel/fonts.ts
+/.bezel/sync.json
 # bezel:end

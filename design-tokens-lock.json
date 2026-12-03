@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "projectId": "e04bf696-308f-4ff8-af3b-a4454b3ec75a",
   "version": "latest",
-  "revision": 16,
+  "revision": 17,
   "tokens": {
     "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
     "base": {
@@ -6735,51 +6735,6 @@
             }
           }
         },
-        "shadow": {
-          "$type": "color",
-          "default": {
-            "$type": "color",
-            "$root": {
-              "$value": {
-                "colorSpace": "oklch",
-                "components": [
-                  0,
-                  0,
-                  0
-                ],
-                "alpha": 0.12
-              }
-            },
-            "$extensions": {
-              "new.bezel.app": {
-                "exportName": [
-                  "shadow-color"
-                ]
-              }
-            }
-          },
-          "strong": {
-            "$type": "color",
-            "$root": {
-              "$value": {
-                "colorSpace": "oklch",
-                "components": [
-                  0,
-                  0,
-                  0
-                ],
-                "alpha": 0.2
-              }
-            },
-            "$extensions": {
-              "new.bezel.app": {
-                "exportName": [
-                  "shadow-color-strong"
-                ]
-              }
-            }
-          }
-        },
         "state": {
           "$type": "color",
           "accent-active": {
@@ -7869,67 +7824,6 @@
                   "typography-display-letter-spacing"
                 ]
               }
-            }
-          }
-        }
-      },
-      "shadow": {
-        "$type": "shadow",
-        "md": {
-          "$type": "shadow",
-          "$root": {
-            "$value": {
-              "color": "{semantic.color.shadow.default.$root}",
-              "offsetX": {
-                "value": 0,
-                "unit": "px"
-              },
-              "offsetY": {
-                "value": 4,
-                "unit": "px"
-              },
-              "blur": {
-                "value": 12,
-                "unit": "px"
-              },
-              "spread": {
-                "value": 0,
-                "unit": "px"
-              }
-            }
-          },
-          "$extensions": {
-            "new.bezel.app": {
-              "exportName": []
-            }
-          }
-        },
-        "lg": {
-          "$type": "shadow",
-          "$root": {
-            "$value": {
-              "color": "{semantic.color.shadow.strong.$root}",
-              "offsetX": {
-                "value": 0,
-                "unit": "px"
-              },
-              "offsetY": {
-                "value": 8,
-                "unit": "px"
-              },
-              "blur": {
-                "value": 24,
-                "unit": "px"
-              },
-              "spread": {
-                "value": 0,
-                "unit": "px"
-              }
-            }
-          },
-          "$extensions": {
-            "new.bezel.app": {
-              "exportName": []
             }
           }
         }

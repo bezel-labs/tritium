@@ -1,30 +1,29 @@
 import type { Preview } from '@storybook/react-vite'
+import { addons } from 'storybook/preview-api'
 import { loadGoogleFonts, startLivePreviewReceiver } from '@bezel-labs/crystal'
 import { resolveInitialContext, DEFAULT_CONTEXT } from '@bezel-labs/loupe'
 import '../src/bezel/variables.css'
 import './preview.css'
 import { FONTS } from '../src/bezel/fonts'
 import { CONTEXTS } from '../src/bezel/contexts'
+import { applyContext } from '../src/foundations/apply-context'
 
 // Load the fonts Bezel generated (src/bezel/fonts.ts). Re-runs on HMR when `npm run tokens`
 // rewrites that file; the crystal receiver below also handles live font changes from Bezel.
 loadGoogleFonts(FONTS.map(({ family, weights }) => ({ family, weights: [...weights] })))
 
-// Each Bezel context maps to a class on <html> (variables.css); "default" is plain :root.
-const applyContext = (context: string) => {
-  const root = document.documentElement
-  CONTEXTS.forEach((name) => name !== DEFAULT_CONTEXT && root.classList.toggle(name, name === context))
-  try {
-    window.localStorage.setItem('radium-context', context) // key loupe reads on next load
-  } catch {
-    // storage unavailable (private mode, sandboxed iframe) — selection just won't persist
-  }
-}
-
 // Receives live token CSS from Bezel (relayed by .storybook/manager.ts).
 // The manager re-posts each message to this iframe, so the message arrives with the
 // manager's origin (this same origin), not Bezel's. Allow both.
 startLivePreviewReceiver({ allowedOrigins: ['https://app.bezel.new', window.location.origin] })
+
+// The decorator below only runs for stories rendered into this document. Docs pages with no inline
+// story (the Foundations MDX pages, or iframe previews like the Ledger pages) need the context too,
+// so apply it on load and whenever the toolbar changes.
+applyContext(resolveInitialContext({ contexts: [...CONTEXTS] }))
+addons.getChannel().on('globalsUpdated', ({ globals }: { globals: { context?: string } }) => {
+  if (globals.context) applyContext(globals.context)
+})
 
 // Group props into collapsible sections in every docs table, like react-aria.adobe.com.
 // First matching rule wins. Props that match nothing (isPending, isDisabled, children…)
@@ -88,8 +87,15 @@ const preview: Preview = {
   ],
   parameters: {
     options: {
-      // Page examples first, then the components. Anything else keeps Storybook's default order.
-      storySort: { order: ['Pages', 'Components'] },
+      // Foundations docs first, then page examples, then the components. Anything else keeps Storybook's default order.
+      storySort: {
+        order: [
+          'Foundations',
+          ['Colors', 'Typography', 'Spacing', 'Border Radius', 'Border Width'],
+          'Pages',
+          'Components',
+        ],
+      },
     },
 
     controls: {

@@ -6,3 +6,101 @@ body,
   background-color: var(--background);
   color: var(--foreground);
 }
+
+/*
+ * Docs pages (autodocs and MDX). Storybook's docs theme is fixed light, so surfaces, text colors and
+ * type sizes come from the Bezel variables here and follow the Context toolbar. Anything inside a
+ * story canvas (.docs-story) or a token view (.foundations) is left to its own styles.
+ */
+.sbdocs.sbdocs-wrapper {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.sbdocs-wrapper .sbdocs-content :is(h1, h2, h3, h4, h5, h6, p, li, strong, a, th, td):not(.docs-story *, .foundations *) {
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+.sbdocs-wrapper .sbdocs-content a:not(.docs-story *, .foundations *) {
+  text-decoration: underline;
+}
+
+/* One type scale for every docs page. */
+.sbdocs-wrapper .sbdocs-content h1:not(.docs-story *, .foundations *) {
+  font-size: var(--typography-8xl-font-size);
+  line-height: var(--typography-8xl-line-height);
+}
+
+.sbdocs-wrapper .sbdocs-content h2:not(.docs-story *, .foundations *) {
+  border-color: var(--border);
+  font-size: var(--typography-5xl-font-size);
+  line-height: var(--typography-5xl-line-height);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.sbdocs-wrapper .sbdocs-content h3:not(.docs-story *, .foundations *) {
+  font-size: var(--typography-3xl-font-size);
+  font-weight: var(--font-weight-semi-bold);
+  line-height: var(--typography-3xl-line-height);
+}
+
+.sbdocs-wrapper .sbdocs-content :is(p, li, th, td):not(.docs-story *, .foundations *) {
+  font-size: var(--typography-xl-font-size);
+  line-height: var(--typography-xl-line-height);
+}
+
+/* Inline code chips. */
+.sbdocs-wrapper .sbdocs-content :is(p, li, td) code:not(.docs-story *, .foundations *) {
+  border-color: var(--border);
+  background: var(--accent);
+  color: var(--foreground);
+}
+
+/* Story preview blocks and their toolbar buttons. */
+.sbdocs-wrapper .sbdocs-preview {
+  border-color: var(--border);
+  background: var(--background);
+}
+
+.sbdocs-wrapper :is(.sbdocs-preview, .sbdocs-preview-actions) button:not(.docs-story *) {
+  border-color: var(--border);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* The zoom toolbar above iframe previews, such as the Ledger pages. */
+.sbdocs-wrapper .sbdocs-preview [role='toolbar']:not(.docs-story *) {
+  border-color: var(--border);
+  background: var(--background);
+}
+
+/* Props tables and their controls. */
+/* The doubled class outranks Storybook's own `tbody > tr > *` rule. */
+.sbdocs-wrapper .docblock-argstable.docblock-argstable tbody,
+.sbdocs-wrapper .docblock-argstable.docblock-argstable :is(thead, tbody) > tr > * {
+  border-color: var(--border);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.sbdocs-wrapper .docblock-argstable td :is(span, div, label):not(.docs-story *) {
+  color: var(--foreground);
+}
+
+.sbdocs-wrapper .docblock-argstable td :is(input, select, textarea, button) {
+  border-color: var(--border);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Code blocks. Their syntax colors are made for a light surface, so dark flips their lightness. */
+.sbdocs-wrapper .docblock-source {
+  border-color: var(--border);
+  background: var(--background);
+}
+
+.dark .sbdocs-wrapper .docblock-source code {
+  filter: invert(1) hue-rotate(180deg);
+}

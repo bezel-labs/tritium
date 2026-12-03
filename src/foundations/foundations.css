@@ -1,0 +1,195 @@
+/* Layout for the Foundations documentation pages. Colors, type and spacing come from Bezel variables. */
+
+.foundations {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-8);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+.foundations-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-3);
+}
+
+.foundations-group__title {
+  margin: 0;
+  font-size: var(--typography-3xl-font-size);
+  font-weight: var(--font-weight-semi-bold);
+  text-transform: capitalize;
+}
+
+/* ---------- Colors: one card per group, a band per token ---------- */
+
+.foundations-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--size-6);
+  align-items: start;
+}
+
+.foundations-card__title {
+  margin: 0;
+  padding: var(--size-3) var(--size-4);
+  font-size: var(--typography-xl-font-size);
+  font-weight: var(--font-weight-semi-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.foundations-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.foundations-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-3);
+  min-height: var(--size-12);
+  padding: var(--size-2) var(--size-4);
+  font-size: var(--typography-lg-font-size);
+  font-variant-numeric: tabular-nums;
+}
+
+.foundations-row code {
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+}
+
+/* A token with no value: hatched, so it can't be mistaken for a transparent or white color. */
+.foundations-row--unresolved {
+  color: var(--muted-foreground);
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 var(--size-1),
+    var(--border) var(--size-1) calc(var(--size-1) + var(--border-default))
+  );
+}
+
+/* ---------- Typography: hairline tables ---------- */
+
+.foundations-table-wrap {
+  overflow-x: auto;
+}
+
+.foundations-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.foundations-table thead th {
+  padding: var(--size-2) var(--size-4) var(--size-2) 0;
+  border-bottom: var(--border-default) solid var(--border);
+  color: var(--muted-foreground);
+  font-size: var(--typography-lg-font-size);
+  font-weight: var(--font-weight-semi-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: start;
+  white-space: nowrap;
+}
+
+/* Same column widths in every foundations table, so the groups line up. */
+.foundations-table--fixed {
+  table-layout: fixed;
+  min-width: 40rem;
+}
+
+.foundations-table--fixed th:nth-child(1) {
+  width: 12rem;
+}
+
+.foundations-table--fixed th:nth-child(2) {
+  width: 10rem;
+}
+
+.foundations-table tbody th,
+.foundations-table td {
+  padding: var(--size-4) var(--size-4) var(--size-4) 0;
+  border-bottom: var(--border-default) solid var(--border);
+  vertical-align: middle;
+  text-align: start;
+}
+
+/* The style column sets its own size, weight, line height and spacing from the token variables. */
+.foundations-table__sample {
+  min-width: 18rem;
+  color: var(--foreground);
+  white-space: nowrap;
+}
+
+.foundations-table td .foundations-value,
+.foundations-table td .foundations-token-name {
+  display: block;
+}
+
+.foundations-color__label {
+  display: block;
+  font-size: var(--typography-xl-font-size);
+  font-weight: var(--font-weight-semi-bold);
+}
+
+.foundations-token-name,
+.foundations-value {
+  overflow-wrap: anywhere;
+  font-size: var(--typography-xl-font-size);
+}
+
+.foundations-token-name {
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: var(--typography-lg-font-size);
+}
+
+.foundations-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Spacing, radius and border width previews ---------- */
+
+.foundations-preview-bar {
+  height: var(--size-3);
+  max-width: 100%;
+  background: var(--primary);
+}
+
+.foundations-preview-box {
+  width: var(--size-16);
+  height: var(--size-16);
+  background: var(--accent);
+  border: var(--border-default) solid var(--ring);
+}
+
+/* Border width previews draw the width itself, so the box has no fill. */
+.foundations-preview-box--outline {
+  border-style: solid;
+  border-color: var(--primary);
+  background: none;
+}
+
+/* Room for the wide token tables. Colors and type for all docs pages are in .storybook/preview.css. */
+.sbdocs-wrapper:has(.foundations) .sbdocs-content {
+  max-width: 80rem;
+}
+
+.sbdocs-content .foundations-context {
+  color: var(--muted-foreground);
+  font-size: var(--typography-xl-font-size);
+}
+
+/* Rounded outer corners on each swatch stack. */
+.foundations-row:first-child {
+  border-start-start-radius: var(--radius-md);
+  border-start-end-radius: var(--radius-md);
+}
+
+.foundations-row:last-child {
+  border-end-start-radius: var(--radius-md);
+  border-end-end-radius: var(--radius-md);
+}

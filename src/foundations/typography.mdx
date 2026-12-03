@@ -1,0 +1,23 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { TypeFoundations, TypeStyles } from './type-tokens'
+import { ActiveContext } from './docs-context'
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+Every typography token from the Bezel token file. Samples are set with the live CSS variables, so they follow the Context toolbar and Bezel updates. A missing value reads Unresolved and the sample skips that property.
+
+<Unstyled><ActiveContext /></Unstyled>
+
+## Type styles
+
+The semantic type styles, each with its family, size, weight, line height and letter spacing.
+
+<Unstyled><TypeStyles /></Unstyled>
+
+## Base tokens
+
+The tokens the type styles are built from, each shown in a sample.
+
+<Unstyled><TypeFoundations /></Unstyled>

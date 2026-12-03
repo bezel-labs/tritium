@@ -1,0 +1,23 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { ColorTokens } from './color-tokens'
+import { ActiveContext } from './docs-context'
+
+<Meta title="Foundations/Colors" />
+
+# Colors
+
+Every color token from the Bezel token file, grouped as the file groups them. Swatches and values are read live from the page, so they follow the Context toolbar and Bezel updates. A token with no resolved value is hatched and labelled Unresolved.
+
+<Unstyled><ActiveContext /></Unstyled>
+
+## Semantic colors
+
+Role-based colors that components use: primary, secondary, status colors and more.
+
+<Unstyled><ColorTokens section="semantic" /></Unstyled>
+
+## Palette
+
+The base palette the semantic colors are built from, one scale per hue.
+
+<Unstyled><ColorTokens section="base" /></Unstyled>

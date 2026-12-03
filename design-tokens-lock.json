@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "projectId": "e04bf696-308f-4ff8-af3b-a4454b3ec75a",
   "version": "latest",
-  "revision": 15,
+  "revision": 16,
   "tokens": {
     "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
     "base": {
@@ -4893,6 +4893,22 @@
                 ]
               }
             }
+          },
+          "display": {
+            "$type": "dimension",
+            "$root": {
+              "$value": {
+                "value": 59,
+                "unit": "px"
+              }
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "text-display"
+                ]
+              }
+            }
           }
         },
         "font-weight": {
@@ -4925,6 +4941,19 @@
           }
         },
         "line-height": {
+          "1": {
+            "$type": "number",
+            "$root": {
+              "$value": 1
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "line-height-1"
+                ]
+              }
+            }
+          },
           "$type": "number",
           "1-2": {
             "$type": "number",
@@ -4987,6 +5016,19 @@
               "new.bezel.app": {
                 "exportName": [
                   "line-height-1-6"
+                ]
+              }
+            }
+          },
+          "1-05": {
+            "$type": "number",
+            "$root": {
+              "$value": 1.05
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "line-height-1-05"
                 ]
               }
             }
@@ -5155,6 +5197,38 @@
               "new.bezel.app": {
                 "exportName": [
                   "radius-4xl"
+                ]
+              }
+            }
+          },
+          "xs": {
+            "$type": "dimension",
+            "$root": {
+              "$value": {
+                "value": 4,
+                "unit": "px"
+              }
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "radius-xs"
+                ]
+              }
+            }
+          },
+          "full": {
+            "$type": "dimension",
+            "$root": {
+              "$value": {
+                "value": 9999,
+                "unit": "px"
+              }
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "radius-full"
                 ]
               }
             }
@@ -5808,6 +5882,437 @@
             }
           }
         }
+      },
+      "motion": {
+        "duration": {
+          "$type": "duration",
+          "instant": {
+            "$type": "duration",
+            "$root": {
+              "$value": {
+                "value": 80,
+                "unit": "ms"
+              }
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "duration-instant"
+                ]
+              }
+            }
+          },
+          "fast": {
+            "$type": "duration",
+            "$root": {
+              "$value": {
+                "value": 150,
+                "unit": "ms"
+              }
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "duration-fast"
+                ]
+              }
+            }
+          },
+          "quick": {
+            "$type": "duration",
+            "$root": {
+              "$value": {
+                "value": 200,
+                "unit": "ms"
+              }
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "duration-quick"
+                ]
+              }
+            }
+          },
+          "slow": {
+            "$type": "duration",
+            "$root": {
+              "$value": {
+                "value": 700,
+                "unit": "ms"
+              }
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "duration-slow"
+                ]
+              }
+            }
+          },
+          "spinner": {
+            "$type": "duration",
+            "$root": {
+              "$value": {
+                "value": 700,
+                "unit": "ms"
+              }
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "duration-spinner"
+                ]
+              }
+            }
+          },
+          "spinner-reduced": {
+            "$type": "duration",
+            "$root": {
+              "$value": {
+                "value": 2000,
+                "unit": "ms"
+              }
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "duration-spinner-reduced"
+                ]
+              }
+            }
+          },
+          "indeterminate": {
+            "$type": "duration",
+            "$root": {
+              "$value": {
+                "value": 1500,
+                "unit": "ms"
+              }
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "duration-indeterminate"
+                ]
+              }
+            }
+          },
+          "indeterminate-slow": {
+            "$type": "duration",
+            "$root": {
+              "$value": {
+                "value": 4000,
+                "unit": "ms"
+              }
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "duration-indeterminate-reduced"
+                ]
+              }
+            }
+          },
+          "pulse": {
+            "$type": "duration",
+            "$root": {
+              "$value": {
+                "value": 2000,
+                "unit": "ms"
+              }
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "duration-pulse"
+                ]
+              }
+            }
+          },
+          "blink": {
+            "$type": "duration",
+            "$root": {
+              "$value": {
+                "value": 1000,
+                "unit": "ms"
+              }
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "duration-blink"
+                ]
+              }
+            }
+          }
+        },
+        "delay": {
+          "$type": "duration",
+          "stagger": {
+            "$type": "duration",
+            "$root": {
+              "$value": {
+                "value": 120,
+                "unit": "ms"
+              }
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "delay-stagger"
+                ]
+              }
+            }
+          }
+        },
+        "easing": {
+          "$type": "cubicBezier",
+          "linear": {
+            "$type": "cubicBezier",
+            "$root": {
+              "$value": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "ease-linear"
+                ]
+              }
+            }
+          },
+          "default": {
+            "$type": "cubicBezier",
+            "$root": {
+              "$value": [
+                0.25,
+                0.1,
+                0.25,
+                1
+              ]
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "ease-default"
+                ]
+              }
+            }
+          },
+          "in": {
+            "$type": "cubicBezier",
+            "$root": {
+              "$value": [
+                0.42,
+                0,
+                1,
+                1
+              ]
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "ease-in"
+                ]
+              }
+            }
+          },
+          "out": {
+            "$type": "cubicBezier",
+            "$root": {
+              "$value": [
+                0,
+                0,
+                0.58,
+                1
+              ]
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "ease-out"
+                ]
+              }
+            }
+          },
+          "in-out": {
+            "$type": "cubicBezier",
+            "$root": {
+              "$value": [
+                0.42,
+                0,
+                0.58,
+                1
+              ]
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "ease-in-out"
+                ]
+              }
+            }
+          },
+          "out-expo": {
+            "$type": "cubicBezier",
+            "$root": {
+              "$value": [
+                0.16,
+                1,
+                0.3,
+                1
+              ]
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "ease-out-expo"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "opacity": {
+        "$type": "number",
+        "disabled": {
+          "$type": "number",
+          "$root": {
+            "$value": 0.5
+          },
+          "$extensions": {
+            "new.bezel.app": {
+              "exportName": [
+                "opacity-disabled"
+              ]
+            }
+          }
+        },
+        "pulse-low": {
+          "$type": "number",
+          "$root": {
+            "$value": 0.5
+          },
+          "$extensions": {
+            "new.bezel.app": {
+              "exportName": [
+                "opacity-pulse-low"
+              ]
+            }
+          }
+        },
+        "muted": {
+          "$type": "number",
+          "$root": {
+            "$value": 0.7
+          },
+          "$extensions": {
+            "new.bezel.app": {
+              "exportName": [
+                "opacity-muted"
+              ]
+            }
+          }
+        },
+        "faint": {
+          "$type": "number",
+          "$root": {
+            "$value": 0.4
+          },
+          "$extensions": {
+            "new.bezel.app": {
+              "exportName": [
+                "opacity-faint"
+              ]
+            }
+          }
+        }
+      },
+      "z-index": {
+        "$type": "number",
+        "raised": {
+          "$type": "number",
+          "$root": {
+            "$value": 1
+          },
+          "$extensions": {
+            "new.bezel.app": {
+              "exportName": [
+                "z-raised"
+              ]
+            }
+          }
+        },
+        "sticky": {
+          "$type": "number",
+          "$root": {
+            "$value": 1
+          },
+          "$extensions": {
+            "new.bezel.app": {
+              "exportName": [
+                "z-sticky"
+              ]
+            }
+          }
+        },
+        "header": {
+          "$type": "number",
+          "$root": {
+            "$value": 2
+          },
+          "$extensions": {
+            "new.bezel.app": {
+              "exportName": [
+                "z-header"
+              ]
+            }
+          }
+        },
+        "skip-link": {
+          "$type": "number",
+          "$root": {
+            "$value": 3
+          },
+          "$extensions": {
+            "new.bezel.app": {
+              "exportName": [
+                "z-skip-link"
+              ]
+            }
+          }
+        },
+        "overlay": {
+          "$type": "number",
+          "$root": {
+            "$value": 100
+          },
+          "$extensions": {
+            "new.bezel.app": {
+              "exportName": [
+                "z-overlay"
+              ]
+            }
+          }
+        },
+        "toast": {
+          "$type": "number",
+          "$root": {
+            "$value": 100
+          },
+          "$extensions": {
+            "new.bezel.app": {
+              "exportName": [
+                "z-toast"
+              ]
+            }
+          }
+        }
       }
     },
     "semantic": {
@@ -6202,6 +6707,428 @@
                 "exportName": [
                   "info-foreground"
                 ]
+              }
+            }
+          }
+        },
+        "overlay": {
+          "$type": "color",
+          "default": {
+            "$type": "color",
+            "$root": {
+              "$value": {
+                "colorSpace": "oklch",
+                "components": [
+                  0,
+                  0,
+                  0
+                ],
+                "alpha": 0.5
+              }
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "overlay"
+                ]
+              }
+            }
+          }
+        },
+        "shadow": {
+          "$type": "color",
+          "default": {
+            "$type": "color",
+            "$root": {
+              "$value": {
+                "colorSpace": "oklch",
+                "components": [
+                  0,
+                  0,
+                  0
+                ],
+                "alpha": 0.12
+              }
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "shadow-color"
+                ]
+              }
+            }
+          },
+          "strong": {
+            "$type": "color",
+            "$root": {
+              "$value": {
+                "colorSpace": "oklch",
+                "components": [
+                  0,
+                  0,
+                  0
+                ],
+                "alpha": 0.2
+              }
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "shadow-color-strong"
+                ]
+              }
+            }
+          }
+        },
+        "state": {
+          "$type": "color",
+          "accent-active": {
+            "$type": "color",
+            "$root": {
+              "$value": "{base.color.neutral.800.$root}"
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "accent-active"
+                ]
+              }
+            },
+            "dark": {
+              "$value": "{base.color.neutral.800.dark}"
+            }
+          },
+          "input-hover": {
+            "$type": "color",
+            "$root": {
+              "$value": "{base.color.neutral.600.$root}"
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "input-hover"
+                ]
+              }
+            },
+            "dark": {
+              "$value": "{base.color.neutral.600.dark}"
+            }
+          }
+        },
+        "chart": {
+          "1": {
+            "$type": "color",
+            "$root": {
+              "$value": "{semantic.color.primary.default.$root}"
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "chart-1"
+                ]
+              }
+            }
+          },
+          "2": {
+            "$type": "color",
+            "$root": {
+              "$value": "{semantic.color.success.default.$root}"
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "chart-2"
+                ]
+              }
+            }
+          },
+          "3": {
+            "$type": "color",
+            "$root": {
+              "$value": "{semantic.color.info.default.$root}"
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "chart-3"
+                ]
+              }
+            }
+          },
+          "4": {
+            "$type": "color",
+            "$root": {
+              "$value": "{semantic.color.secondary.default.$root}"
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "chart-4"
+                ]
+              }
+            }
+          },
+          "5": {
+            "$type": "color",
+            "$root": {
+              "$value": "{semantic.color.warning.default.$root}"
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "chart-5"
+                ]
+              }
+            }
+          },
+          "6": {
+            "$type": "color",
+            "$root": {
+              "$value": "{base.color.deep-orange.500.$root}"
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "chart-6"
+                ]
+              }
+            }
+          },
+          "7": {
+            "$type": "color",
+            "$root": {
+              "$value": "{base.color.hot-pink.500.$root}"
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "chart-7"
+                ]
+              }
+            }
+          },
+          "8": {
+            "$type": "color",
+            "$root": {
+              "$value": "{base.color.cerise.500.$root}"
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "chart-8"
+                ]
+              }
+            }
+          },
+          "9": {
+            "$type": "color",
+            "$root": {
+              "$value": "{base.color.neutral.500.$root}"
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "chart-9"
+                ]
+              }
+            },
+            "dark": {
+              "$value": "{base.color.neutral.500.dark}"
+            }
+          },
+          "$type": "color"
+        },
+        "subtle": {
+          "$type": "color",
+          "border": {
+            "$type": "color",
+            "$root": {
+              "$value": {
+                "colorSpace": "oklch",
+                "components": [
+                  0.792347,
+                  0.01592,
+                  302.579299
+                ],
+                "alpha": 0.4
+              }
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "border-subtle"
+                ]
+              }
+            },
+            "dark": {
+              "$value": {
+                "colorSpace": "oklch",
+                "components": [
+                  0.417841,
+                  0.021897,
+                  299.532393
+                ],
+                "alpha": 0.4
+              }
+            }
+          },
+          "surface": {
+            "$type": "color",
+            "$root": {
+              "$value": {
+                "colorSpace": "oklch",
+                "components": [
+                  0.960661,
+                  0.005959,
+                  301.651303
+                ],
+                "alpha": 1
+              }
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "surface-subtle"
+                ]
+              }
+            },
+            "dark": {
+              "$value": {
+                "colorSpace": "oklch",
+                "components": [
+                  0.188984,
+                  0.035553,
+                  297.942105
+                ],
+                "alpha": 1
+              }
+            }
+          },
+          "surface-translucent": {
+            "$type": "color",
+            "$root": {
+              "$value": {
+                "colorSpace": "oklch",
+                "components": [
+                  0.98969,
+                  0.004057,
+                  301.839052
+                ],
+                "alpha": 0.88
+              }
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "surface-translucent"
+                ]
+              }
+            },
+            "dark": {
+              "$value": {
+                "colorSpace": "oklch",
+                "components": [
+                  0.143915,
+                  0.039508,
+                  297.612842
+                ],
+                "alpha": 0.88
+              }
+            }
+          },
+          "primary": {
+            "$type": "color",
+            "$root": {
+              "$value": {
+                "colorSpace": "oklch",
+                "components": [
+                  0.967272,
+                  0.016147,
+                  295.114523
+                ],
+                "alpha": 1
+              }
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "primary-subtle"
+                ]
+              }
+            },
+            "dark": {
+              "$value": {
+                "colorSpace": "oklch",
+                "components": [
+                  0.163785,
+                  0.049831,
+                  296.476877
+                ],
+                "alpha": 1
+              }
+            }
+          },
+          "primary-glow": {
+            "$type": "color",
+            "$root": {
+              "$value": {
+                "colorSpace": "oklch",
+                "components": [
+                  0.541324,
+                  0.246561,
+                  293.01657
+                ],
+                "alpha": 0.14
+              }
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "primary-glow"
+                ]
+              }
+            },
+            "dark": {
+              "$value": {
+                "colorSpace": "oklch",
+                "components": [
+                  0.541324,
+                  0.246561,
+                  293.01657
+                ],
+                "alpha": 0.14
+              }
+            }
+          },
+          "selection": {
+            "$type": "color",
+            "$root": {
+              "$value": {
+                "colorSpace": "oklch",
+                "components": [
+                  0.541324,
+                  0.246561,
+                  293.01657
+                ],
+                "alpha": 0.3
+              }
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "selection"
+                ]
+              }
+            },
+            "dark": {
+              "$value": {
+                "colorSpace": "oklch",
+                "components": [
+                  0.541324,
+                  0.246561,
+                  293.01657
+                ],
+                "alpha": 0.3
               }
             }
           }
@@ -6875,6 +7802,163 @@
                   "typography-lg-letter-spacing"
                 ]
               }
+            }
+          }
+        },
+        "display": {
+          "font-family": {
+            "$type": "fontFamily",
+            "$root": {
+              "$value": "{base.typography.font-family.sans.$root}"
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "typography-display-font-family"
+                ]
+              }
+            }
+          },
+          "font-size": {
+            "$type": "dimension",
+            "$root": {
+              "$value": "{base.typography.font-size.display.$root}"
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "typography-display-font-size"
+                ]
+              }
+            }
+          },
+          "font-weight": {
+            "$type": "fontWeight",
+            "$root": {
+              "$value": "{base.typography.font-weight.semi-bold.$root}"
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "typography-display-font-weight"
+                ]
+              }
+            }
+          },
+          "line-height": {
+            "$type": "number",
+            "$root": {
+              "$value": "{base.typography.line-height.1-05.$root}"
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "typography-display-line-height"
+                ]
+              }
+            }
+          },
+          "letter-spacing": {
+            "$type": "dimension",
+            "$root": {
+              "$value": "{base.typography.letter-spacing.neg-0-02.$root}"
+            },
+            "$extensions": {
+              "new.bezel.app": {
+                "exportName": [
+                  "typography-display-letter-spacing"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "shadow": {
+        "$type": "shadow",
+        "md": {
+          "$type": "shadow",
+          "$root": {
+            "$value": {
+              "color": "{semantic.color.shadow.default.$root}",
+              "offsetX": {
+                "value": 0,
+                "unit": "px"
+              },
+              "offsetY": {
+                "value": 4,
+                "unit": "px"
+              },
+              "blur": {
+                "value": 12,
+                "unit": "px"
+              },
+              "spread": {
+                "value": 0,
+                "unit": "px"
+              }
+            }
+          },
+          "$extensions": {
+            "new.bezel.app": {
+              "exportName": []
+            }
+          }
+        },
+        "lg": {
+          "$type": "shadow",
+          "$root": {
+            "$value": {
+              "color": "{semantic.color.shadow.strong.$root}",
+              "offsetX": {
+                "value": 0,
+                "unit": "px"
+              },
+              "offsetY": {
+                "value": 8,
+                "unit": "px"
+              },
+              "blur": {
+                "value": 24,
+                "unit": "px"
+              },
+              "spread": {
+                "value": 0,
+                "unit": "px"
+              }
+            }
+          },
+          "$extensions": {
+            "new.bezel.app": {
+              "exportName": []
+            }
+          }
+        }
+      },
+      "focus-ring": {
+        "$type": "dimension",
+        "width": {
+          "$type": "dimension",
+          "$root": {
+            "$value": "{base.border.width.2.$root}"
+          },
+          "$extensions": {
+            "new.bezel.app": {
+              "exportName": [
+                "focus-ring-width"
+              ]
+            }
+          }
+        },
+        "offset": {
+          "$type": "dimension",
+          "$root": {
+            "$value": "{base.spacing.size.0-5.$root}"
+          },
+          "$extensions": {
+            "new.bezel.app": {
+              "exportName": [
+                "focus-ring-offset"
+              ]
             }
           }
         }

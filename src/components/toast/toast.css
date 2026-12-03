@@ -1,3 +1,5 @@
+@import '../_shared/shadows.css';
+
 .tritium-toast-region {
   --tritium-toast-z: var(--z-toast);
   --tritium-toast-duration: var(--duration-quick);
@@ -79,11 +81,11 @@
 /* Animation. React Aria sets data-animation on each toast. */
 
 .tritium-toast[data-animation='entering'] {
-  animation: tritium-toast-in var(--tritium-toast-duration) var(--ease-out);
+  animation: tritium-toast-in var(--tritium-toast-duration) cubic-bezier(var(--ease-out));
 }
 
 .tritium-toast[data-animation='exiting'] {
-  animation: tritium-toast-out var(--tritium-toast-duration) var(--ease-in) forwards;
+  animation: tritium-toast-out var(--tritium-toast-duration) cubic-bezier(var(--ease-in)) forwards;
 }
 
 @keyframes tritium-toast-in {

@@ -63,7 +63,7 @@
   width: 1em;
   height: 1em;
   color: var(--muted-foreground);
-  transition: rotate var(--duration-fast) var(--ease-default);
+  transition: rotate var(--duration-fast) cubic-bezier(var(--ease-default));
 }
 
 .tritium-navigation-menu__trigger[aria-expanded='true'] .tritium-navigation-menu__chevron {

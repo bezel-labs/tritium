@@ -16,11 +16,11 @@
 }
 
 .tritium-tooltip[data-entering] {
-  animation: tritium-fade-in var(--tritium-overlay-duration) var(--ease-out);
+  animation: tritium-fade-in var(--tritium-overlay-duration) cubic-bezier(var(--ease-out));
 }
 
 .tritium-tooltip[data-exiting] {
-  animation: tritium-fade-out var(--tritium-overlay-duration) var(--ease-in) forwards;
+  animation: tritium-fade-out var(--tritium-overlay-duration) cubic-bezier(var(--ease-in)) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

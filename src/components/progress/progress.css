@@ -47,7 +47,7 @@
   height: 100%;
   border-radius: inherit;
   background: var(--tritium-progress-fill);
-  transition: width var(--tritium-progress-duration-change, var(--duration-quick)) var(--ease-out);
+  transition: width var(--tritium-progress-duration-change, var(--duration-quick)) cubic-bezier(var(--ease-out));
 }
 
 /* Sizes (default is set on .tritium-progress) */
@@ -65,7 +65,7 @@
 .tritium-progress:not([aria-valuenow]) .tritium-progress__fill {
   width: 40%;
   transition: none;
-  animation: tritium-progress-sweep var(--tritium-progress-duration) var(--ease-in-out) infinite;
+  animation: tritium-progress-sweep var(--tritium-progress-duration) cubic-bezier(var(--ease-in-out)) infinite;
 }
 
 @keyframes tritium-progress-sweep {

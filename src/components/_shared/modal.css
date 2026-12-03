@@ -1,3 +1,5 @@
+@import './shadows.css';
+
 @import './overlay.css';
 
 .tritium-overlay {
@@ -103,33 +105,33 @@
 /* Animation */
 
 .tritium-overlay[data-entering] {
-  animation: tritium-fade-in var(--tritium-overlay-duration) var(--ease-out);
+  animation: tritium-fade-in var(--tritium-overlay-duration) cubic-bezier(var(--ease-out));
 }
 
 .tritium-overlay[data-exiting] {
-  animation: tritium-fade-out var(--tritium-overlay-duration) var(--ease-in) forwards;
+  animation: tritium-fade-out var(--tritium-overlay-duration) cubic-bezier(var(--ease-in)) forwards;
 }
 
 .tritium-modal--center[data-entering] {
-  animation: tritium-zoom-in var(--tritium-overlay-duration) var(--ease-out);
+  animation: tritium-zoom-in var(--tritium-overlay-duration) cubic-bezier(var(--ease-out));
 }
 
 .tritium-modal--center[data-exiting] {
-  animation: tritium-zoom-out var(--tritium-overlay-duration) var(--ease-in) forwards;
+  animation: tritium-zoom-out var(--tritium-overlay-duration) cubic-bezier(var(--ease-in)) forwards;
 }
 
 .tritium-modal--left[data-entering],
 .tritium-modal--right[data-entering],
 .tritium-modal--top[data-entering],
 .tritium-modal--bottom[data-entering] {
-  animation: tritium-slide-in var(--tritium-overlay-duration) var(--ease-out);
+  animation: tritium-slide-in var(--tritium-overlay-duration) cubic-bezier(var(--ease-out));
 }
 
 .tritium-modal--left[data-exiting],
 .tritium-modal--right[data-exiting],
 .tritium-modal--top[data-exiting],
 .tritium-modal--bottom[data-exiting] {
-  animation: tritium-slide-out var(--tritium-overlay-duration) var(--ease-in) forwards;
+  animation: tritium-slide-out var(--tritium-overlay-duration) cubic-bezier(var(--ease-in)) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

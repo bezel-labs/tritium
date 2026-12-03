@@ -6,7 +6,7 @@
   width: 100%;
   height: 1em;
   background: var(--tritium-skeleton-bg);
-  animation: tritium-skeleton-pulse var(--tritium-skeleton-duration) var(--ease-in-out) infinite;
+  animation: tritium-skeleton-pulse var(--tritium-skeleton-duration) cubic-bezier(var(--ease-in-out)) infinite;
 }
 
 .tritium-skeleton--rectangle {

@@ -1,3 +1,5 @@
+@import '../_shared/shadows.css';
+
 .tritium-chart {
   /* Series colors, used in order by series that have no `color` in the chart config. */
   --tritium-chart-color-1: var(--chart-1);

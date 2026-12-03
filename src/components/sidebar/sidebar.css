@@ -25,7 +25,7 @@
   overflow: hidden;
   background: var(--sidebar);
   color: var(--sidebar-foreground);
-  transition: width var(--tritium-sidebar-duration) var(--ease-default);
+  transition: width var(--tritium-sidebar-duration) cubic-bezier(var(--ease-default));
 }
 
 .tritium-sidebar[data-side='left'] {
@@ -130,7 +130,7 @@
   letter-spacing: var(--typography-lg-letter-spacing);
   opacity: var(--opacity-muted);
   white-space: nowrap;
-  transition: opacity var(--tritium-sidebar-duration) var(--ease-default);
+  transition: opacity var(--tritium-sidebar-duration) cubic-bezier(var(--ease-default));
 }
 
 .tritium-sidebar[data-collapsible='icon'][data-state='collapsed'] .tritium-sidebar__group-label {

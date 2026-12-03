@@ -5993,7 +5993,7 @@
             }
           }
         },
-        "indeterminate-reduced": {
+        "indeterminate-slow": {
           "$type": "duration",
           "$root": {
             "$value": {
@@ -6066,7 +6066,12 @@
         "linear": {
           "$type": "cubicBezier",
           "$root": {
-            "$value": "cubic-bezier(0, 0, 1, 1)"
+            "$value": [
+              0,
+              0,
+              1,
+              1
+            ]
           },
           "$extensions": {
             "new.bezel.app": {
@@ -6079,7 +6084,12 @@
         "default": {
           "$type": "cubicBezier",
           "$root": {
-            "$value": "cubic-bezier(0.25, 0.1, 0.25, 1)"
+            "$value": [
+              0.25,
+              0.1,
+              0.25,
+              1
+            ]
           },
           "$extensions": {
             "new.bezel.app": {
@@ -6092,7 +6102,12 @@
         "in": {
           "$type": "cubicBezier",
           "$root": {
-            "$value": "cubic-bezier(0.42, 0, 1, 1)"
+            "$value": [
+              0.42,
+              0,
+              1,
+              1
+            ]
           },
           "$extensions": {
             "new.bezel.app": {
@@ -6105,7 +6120,12 @@
         "out": {
           "$type": "cubicBezier",
           "$root": {
-            "$value": "cubic-bezier(0, 0, 0.58, 1)"
+            "$value": [
+              0,
+              0,
+              0.58,
+              1
+            ]
           },
           "$extensions": {
             "new.bezel.app": {
@@ -6118,7 +6138,12 @@
         "in-out": {
           "$type": "cubicBezier",
           "$root": {
-            "$value": "cubic-bezier(0.42, 0, 0.58, 1)"
+            "$value": [
+              0.42,
+              0,
+              0.58,
+              1
+            ]
           },
           "$extensions": {
             "new.bezel.app": {
@@ -6131,7 +6156,12 @@
         "out-expo": {
           "$type": "cubicBezier",
           "$root": {
-            "$value": "cubic-bezier(0.16, 1, 0.3, 1)"
+            "$value": [
+              0.16,
+              1,
+              0.3,
+              1
+            ]
           },
           "$extensions": {
             "new.bezel.app": {
@@ -7843,26 +7873,58 @@
       "md": {
         "$type": "shadow",
         "$root": {
-          "$value": "0 4px 12px var(--shadow-color)"
+          "$value": {
+            "color": "{semantic.color.shadow.default.$root}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 4,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 12,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
         },
         "$extensions": {
           "new.bezel.app": {
-            "exportName": [
-              "shadow-md"
-            ]
+            "exportName": []
           }
         }
       },
       "lg": {
         "$type": "shadow",
         "$root": {
-          "$value": "0 8px 24px var(--shadow-color-strong)"
+          "$value": {
+            "color": "{semantic.color.shadow.strong.$root}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 8,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 24,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
         },
         "$extensions": {
           "new.bezel.app": {
-            "exportName": [
-              "shadow-lg"
-            ]
+            "exportName": []
           }
         }
       }

@@ -11,7 +11,7 @@
   border: var(--border-2) solid currentColor;
   border-inline-end-color: transparent;
   border-radius: var(--radius-full);
-  animation: tritium-spinner-spin var(--tritium-spinner-duration) var(--ease-linear) infinite;
+  animation: tritium-spinner-spin var(--tritium-spinner-duration) cubic-bezier(var(--ease-linear)) infinite;
 }
 
 @keyframes tritium-spinner-spin {

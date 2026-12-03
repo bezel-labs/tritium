@@ -43,7 +43,7 @@
   width: 1.25em;
   height: 1.25em;
   color: var(--muted-foreground);
-  transition: transform var(--tritium-accordion-duration, var(--duration-quick)) var(--ease-out);
+  transition: transform var(--tritium-accordion-duration, var(--duration-quick)) cubic-bezier(var(--ease-out));
 }
 
 .tritium-accordion__trigger[aria-expanded='true'] .tritium-accordion__chevron {

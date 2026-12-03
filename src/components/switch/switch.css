@@ -30,7 +30,7 @@
   padding: var(--tritium-switch-padding);
   border-radius: var(--radius-4xl);
   background: var(--tritium-switch-track-bg);
-  transition: background-color var(--tritium-switch-duration) var(--ease-out);
+  transition: background-color var(--tritium-switch-duration) cubic-bezier(var(--ease-out));
 }
 
 .tritium-switch__thumb {
@@ -38,7 +38,7 @@
   height: var(--tritium-switch-thumb-size);
   border-radius: var(--radius-full);
   background: var(--tritium-switch-thumb-bg);
-  transition: transform var(--tritium-switch-duration) var(--ease-out);
+  transition: transform var(--tritium-switch-duration) cubic-bezier(var(--ease-out));
 }
 
 /* Sizes (default is set on .tritium-switch) */

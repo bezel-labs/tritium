@@ -1,0 +1,6 @@
+/* Elevation shadows. The build cannot turn Bezel shadow tokens into CSS, so these mirror
+   semantic.shadow in design-tokens.json; keep the two in step. */
+:root {
+  --shadow-md: 0 var(--size-1) var(--size-3) var(--shadow-color);
+  --shadow-lg: 0 var(--size-2) var(--size-6) var(--shadow-color-strong);
+}

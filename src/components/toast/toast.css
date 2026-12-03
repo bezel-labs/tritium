@@ -1,5 +1,3 @@
-@import '../_shared/shadows.css';
-
 .tritium-toast-region {
   --tritium-toast-z: var(--z-toast);
   --tritium-toast-duration: var(--duration-quick);
@@ -17,7 +15,7 @@
 
 .tritium-toast {
   --tritium-toast-accent: var(--foreground);
-  --tritium-toast-shadow: var(--shadow-md);
+  --tritium-toast-shadow: 0 var(--size-1) var(--size-3) oklch(0 0 0 / 0.12);
 
   box-sizing: border-box;
   display: flex;

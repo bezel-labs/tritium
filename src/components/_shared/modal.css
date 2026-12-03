@@ -1,5 +1,3 @@
-@import './shadows.css';
-
 @import './overlay.css';
 
 .tritium-overlay {
@@ -18,7 +16,7 @@
 
 .tritium-modal {
   --tritium-modal-width: calc(var(--size-96) + var(--size-16));
-  --tritium-modal-shadow: var(--shadow-lg);
+  --tritium-modal-shadow: 0 var(--size-2) var(--size-6) oklch(0 0 0 / 0.2);
 
   box-sizing: border-box;
   max-width: 100%;

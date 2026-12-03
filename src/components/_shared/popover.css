@@ -1,11 +1,9 @@
-@import './shadows.css';
-
 @import './overlay.css';
 
 /* The floating surface used by Select, Combobox and the overlays that follow. */
 .tritium-popover {
   --tritium-overlay-duration: var(--duration-fast);
-  --tritium-popover-shadow: var(--shadow-md);
+  --tritium-popover-shadow: 0 var(--size-1) var(--size-3) oklch(0 0 0 / 0.12);
 
   box-sizing: border-box;
   min-width: var(--trigger-width);

@@ -71,8 +71,8 @@
 }
 
 .tritium-native-select__control:focus-visible {
-  outline: var(--border-2) solid var(--ring);
-  outline-offset: var(--size-0-5);
+  outline: var(--focus-ring-width) solid var(--ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .tritium-native-select__control[aria-invalid='true'] {

@@ -7,7 +7,7 @@
 }
 
 .tritium-carousel:focus-visible {
-  outline: var(--border-2) solid var(--ring);
+  outline: var(--focus-ring-width) solid var(--ring);
   outline-offset: var(--size-1);
   border-radius: var(--radius-md);
 }
@@ -47,7 +47,7 @@
 /* The arrows sit over the edges of the carousel, centered on the cross axis. */
 .tritium-carousel__nav {
   position: absolute;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
 }
 
 .tritium-carousel[data-orientation='horizontal'] .tritium-carousel__nav {

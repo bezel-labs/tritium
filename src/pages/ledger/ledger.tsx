@@ -95,10 +95,10 @@ const categoryConfig = {
   Groceries: { label: 'Groceries', color: 'var(--success)' },
   Shopping: { label: 'Shopping', color: 'var(--info)' },
   Bills: { label: 'Bills', color: 'var(--secondary)' },
-  Dining: { label: 'Dining', color: 'var(--deep-orange-500)' },
-  Transport: { label: 'Transport', color: 'var(--hot-pink-500)' },
-  Entertainment: { label: 'Entertainment', color: 'var(--cerise-500)' },
-  Health: { label: 'Health', color: 'var(--neutral-500)' },
+  Dining: { label: 'Dining', color: 'var(--chart-6)' },
+  Transport: { label: 'Transport', color: 'var(--chart-7)' },
+  Entertainment: { label: 'Entertainment', color: 'var(--chart-8)' },
+  Health: { label: 'Health', color: 'var(--chart-9)' },
 } satisfies ChartConfig;
 
 const percent = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 0 });

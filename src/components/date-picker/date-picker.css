@@ -41,7 +41,7 @@
 }
 
 .tritium-date-picker__segment[data-disabled] {
-  opacity: 0.5;
+  opacity: var(--opacity-disabled);
 }
 
 .tritium-date-picker__separator {
@@ -76,12 +76,12 @@
 }
 
 .tritium-date-picker__button[data-focus-visible] {
-  outline: var(--border-2) solid var(--ring);
-  outline-offset: var(--size-0-5);
+  outline: var(--focus-ring-width) solid var(--ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .tritium-date-picker__button[data-disabled] {
-  opacity: 0.5;
+  opacity: var(--opacity-disabled);
   cursor: not-allowed;
 }
 

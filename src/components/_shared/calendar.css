@@ -57,12 +57,12 @@
 }
 
 .tritium-calendar__nav[data-focus-visible] {
-  outline: var(--border-2) solid var(--ring);
-  outline-offset: var(--size-0-5);
+  outline: var(--focus-ring-width) solid var(--ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .tritium-calendar__nav[data-disabled] {
-  opacity: 0.5;
+  opacity: var(--opacity-disabled);
   cursor: not-allowed;
 }
 
@@ -123,14 +123,14 @@
 }
 
 .tritium-calendar__cell[data-focus-visible] {
-  outline: var(--border-2) solid var(--ring);
-  outline-offset: var(--size-0-5);
+  outline: var(--focus-ring-width) solid var(--ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .tritium-calendar__cell[data-disabled] {
   --tritium-calendar-cell-fg: var(--muted-foreground);
 
-  opacity: 0.5;
+  opacity: var(--opacity-disabled);
   cursor: not-allowed;
 }
 

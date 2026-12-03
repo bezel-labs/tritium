@@ -1,13 +1,13 @@
 .tritium-chart {
   /* Series colors, used in order by series that have no `color` in the chart config. */
-  --tritium-chart-color-1: var(--primary);
-  --tritium-chart-color-2: var(--success);
-  --tritium-chart-color-3: var(--info);
-  --tritium-chart-color-4: var(--secondary);
-  --tritium-chart-color-5: var(--warning);
+  --tritium-chart-color-1: var(--chart-1);
+  --tritium-chart-color-2: var(--chart-2);
+  --tritium-chart-color-3: var(--chart-3);
+  --tritium-chart-color-4: var(--chart-4);
+  --tritium-chart-color-5: var(--chart-5);
   --tritium-chart-grid: var(--border);
   --tritium-chart-tick: var(--muted-foreground);
-  --tritium-chart-shadow: 0 var(--size-1) var(--size-3) oklch(0 0 0 / 0.12);
+  --tritium-chart-shadow: var(--shadow-md);
 
   box-sizing: border-box;
   width: 100%;
@@ -63,7 +63,7 @@
 
 .tritium-chart .recharts-layer:focus-visible,
 .tritium-chart .recharts-surface:focus-visible {
-  outline: var(--border-2) solid var(--ring);
+  outline: var(--focus-ring-width) solid var(--ring);
   outline-offset: var(--size-1);
 }
 

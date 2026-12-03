@@ -1,5 +1,5 @@
 .tritium-tooltip {
-  --tritium-overlay-duration: 0.15s;
+  --tritium-overlay-duration: var(--duration-fast);
 
   box-sizing: border-box;
   max-width: var(--size-64);
@@ -16,11 +16,11 @@
 }
 
 .tritium-tooltip[data-entering] {
-  animation: tritium-fade-in var(--tritium-overlay-duration) ease-out;
+  animation: tritium-fade-in var(--tritium-overlay-duration) var(--ease-out);
 }
 
 .tritium-tooltip[data-exiting] {
-  animation: tritium-fade-out var(--tritium-overlay-duration) ease-in forwards;
+  animation: tritium-fade-out var(--tritium-overlay-duration) var(--ease-in) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

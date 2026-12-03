@@ -4,7 +4,7 @@
   --tritium-progress-height: var(--size-2);
   --tritium-progress-track: var(--muted);
   --tritium-progress-fill: var(--primary);
-  --tritium-progress-duration: 1.5s;
+  --tritium-progress-duration: var(--duration-indeterminate);
 
   display: flex;
   flex-direction: column;
@@ -47,7 +47,7 @@
   height: 100%;
   border-radius: inherit;
   background: var(--tritium-progress-fill);
-  transition: width var(--tritium-progress-duration-change, 0.2s) ease-out;
+  transition: width var(--tritium-progress-duration-change, var(--duration-quick)) var(--ease-out);
 }
 
 /* Sizes (default is set on .tritium-progress) */
@@ -65,7 +65,7 @@
 .tritium-progress:not([aria-valuenow]) .tritium-progress__fill {
   width: 40%;
   transition: none;
-  animation: tritium-progress-sweep var(--tritium-progress-duration) ease-in-out infinite;
+  animation: tritium-progress-sweep var(--tritium-progress-duration) var(--ease-in-out) infinite;
 }
 
 @keyframes tritium-progress-sweep {
@@ -80,7 +80,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tritium-progress {
-    --tritium-progress-duration: 4s;
+    --tritium-progress-duration: var(--duration-indeterminate-reduced);
     --tritium-progress-duration-change: 0s;
   }
 }

@@ -2,15 +2,14 @@
 
 .ledger,
 .ledger-embed {
-  /* Breakpoints can't be variables inside @container, see the README token wishlist. */
+  /* Breakpoints can't be variables inside @container. */
   --ledger-gap: var(--size-4);
-  --ledger-border-subtle: color-mix(in oklab, var(--border) 40%, transparent);
 }
 
 .ledger {
   /* A sidebar that sits close to the page color. */
-  --sidebar: color-mix(in oklab, var(--muted) 45%, var(--background));
-  --sidebar-border: var(--ledger-border-subtle);
+  --sidebar: var(--surface-subtle);
+  --sidebar-border: var(--border-subtle);
 }
 
 /* No line between the navigation and the page. */
@@ -22,7 +21,7 @@
 /* The divider inside the navigation is fainter still. */
 .ledger .tritium-sidebar__separator {
   border: 0; /* the default <hr> border was drawing a second, bright line */
-  background: color-mix(in oklab, var(--border) 35%, transparent);
+  background: var(--border-subtle);
 }
 
 .ledger-inset {
@@ -38,7 +37,7 @@
   align-items: center;
   gap: var(--size-3);
   padding: var(--size-3) var(--size-4);
-  border-bottom: var(--border-default) solid var(--ledger-border-subtle);
+  border-bottom: var(--border-default) solid var(--border-subtle);
 }
 
 .ledger-topbar__title {
@@ -114,7 +113,7 @@
 
 .ledger-card.tritium-card {
   min-width: 0;
-  border-color: var(--ledger-border-subtle);
+  border-color: var(--border-subtle);
 }
 
 .ledger-figure {

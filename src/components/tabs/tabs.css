@@ -62,14 +62,14 @@
 }
 
 .tritium-tabs__tab[data-focus-visible] {
-  outline: var(--border-2) solid var(--ring);
-  outline-offset: var(--size-0-5);
+  outline: var(--focus-ring-width) solid var(--ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .tritium-tabs__tab[data-disabled] {
   --tritium-tabs-tab-fg: var(--muted-foreground);
 
-  opacity: 0.5;
+  opacity: var(--opacity-disabled);
   cursor: not-allowed;
 }
 
@@ -82,8 +82,8 @@
 }
 
 .tritium-tabs__panel[data-focus-visible] {
-  outline: var(--border-2) solid var(--ring);
-  outline-offset: var(--size-0-5);
+  outline: var(--focus-ring-width) solid var(--ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 /* Variant: default. A muted track with the selected tab raised onto the page color. */

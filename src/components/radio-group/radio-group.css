@@ -39,7 +39,7 @@
   /* Centers the control on the first line of text. */
   margin-block: calc((1lh - var(--tritium-radio-size)) / 2);
   border: var(--border-default) solid var(--tritium-radio-border);
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   background: var(--tritium-radio-bg);
 }
 
@@ -47,7 +47,7 @@
   content: '';
   width: var(--tritium-radio-dot-size);
   height: var(--tritium-radio-dot-size);
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   background: var(--tritium-radio-dot);
 }
 
@@ -76,8 +76,8 @@
 }
 
 .tritium-radio[data-focus-visible] .tritium-radio__control {
-  outline: var(--border-2) solid var(--ring);
-  outline-offset: var(--size-0-5);
+  outline: var(--focus-ring-width) solid var(--ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .tritium-radio[data-disabled] {

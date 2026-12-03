@@ -1,9 +1,9 @@
 @import './overlay.css';
 
 .tritium-overlay {
-  --tritium-overlay-bg: oklch(0 0 0 / 0.5);
-  --tritium-overlay-z: 100;
-  --tritium-overlay-duration: 0.2s;
+  --tritium-overlay-bg: var(--overlay);
+  --tritium-overlay-z: var(--z-overlay);
+  --tritium-overlay-duration: var(--duration-quick);
 
   position: fixed;
   inset: 0;
@@ -16,7 +16,7 @@
 
 .tritium-modal {
   --tritium-modal-width: calc(var(--size-96) + var(--size-16));
-  --tritium-modal-shadow: 0 var(--size-2) var(--size-6) oklch(0 0 0 / 0.2);
+  --tritium-modal-shadow: var(--shadow-lg);
 
   box-sizing: border-box;
   max-width: 100%;
@@ -103,33 +103,33 @@
 /* Animation */
 
 .tritium-overlay[data-entering] {
-  animation: tritium-fade-in var(--tritium-overlay-duration) ease-out;
+  animation: tritium-fade-in var(--tritium-overlay-duration) var(--ease-out);
 }
 
 .tritium-overlay[data-exiting] {
-  animation: tritium-fade-out var(--tritium-overlay-duration) ease-in forwards;
+  animation: tritium-fade-out var(--tritium-overlay-duration) var(--ease-in) forwards;
 }
 
 .tritium-modal--center[data-entering] {
-  animation: tritium-zoom-in var(--tritium-overlay-duration) ease-out;
+  animation: tritium-zoom-in var(--tritium-overlay-duration) var(--ease-out);
 }
 
 .tritium-modal--center[data-exiting] {
-  animation: tritium-zoom-out var(--tritium-overlay-duration) ease-in forwards;
+  animation: tritium-zoom-out var(--tritium-overlay-duration) var(--ease-in) forwards;
 }
 
 .tritium-modal--left[data-entering],
 .tritium-modal--right[data-entering],
 .tritium-modal--top[data-entering],
 .tritium-modal--bottom[data-entering] {
-  animation: tritium-slide-in var(--tritium-overlay-duration) ease-out;
+  animation: tritium-slide-in var(--tritium-overlay-duration) var(--ease-out);
 }
 
 .tritium-modal--left[data-exiting],
 .tritium-modal--right[data-exiting],
 .tritium-modal--top[data-exiting],
 .tritium-modal--bottom[data-exiting] {
-  animation: tritium-slide-out var(--tritium-overlay-duration) ease-in forwards;
+  animation: tritium-slide-out var(--tritium-overlay-duration) var(--ease-in) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

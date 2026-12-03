@@ -2,8 +2,8 @@
 
 /* The floating surface used by Select, Combobox and the overlays that follow. */
 .tritium-popover {
-  --tritium-overlay-duration: 0.15s;
-  --tritium-popover-shadow: 0 var(--size-1) var(--size-3) oklch(0 0 0 / 0.12);
+  --tritium-overlay-duration: var(--duration-fast);
+  --tritium-popover-shadow: var(--shadow-md);
 
   box-sizing: border-box;
   min-width: var(--trigger-width);
@@ -19,11 +19,11 @@
 }
 
 .tritium-popover[data-entering] {
-  animation: tritium-fade-in var(--tritium-overlay-duration) ease-out;
+  animation: tritium-fade-in var(--tritium-overlay-duration) var(--ease-out);
 }
 
 .tritium-popover[data-exiting] {
-  animation: tritium-fade-out var(--tritium-overlay-duration) ease-in forwards;
+  animation: tritium-fade-out var(--tritium-overlay-duration) var(--ease-in) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

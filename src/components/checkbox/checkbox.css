@@ -1,6 +1,6 @@
 .tritium-checkbox {
   --tritium-checkbox-size: var(--size-4);
-  --tritium-checkbox-radius: var(--size-1);
+  --tritium-checkbox-radius: var(--radius-xs);
   --tritium-checkbox-bg: var(--background);
   --tritium-checkbox-fg: var(--primary-foreground);
   --tritium-checkbox-border: var(--input);
@@ -62,8 +62,8 @@
 }
 
 .tritium-checkbox[data-focus-visible] .tritium-checkbox__box {
-  outline: var(--border-2) solid var(--ring);
-  outline-offset: var(--size-0-5);
+  outline: var(--focus-ring-width) solid var(--ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .tritium-checkbox[data-disabled] {

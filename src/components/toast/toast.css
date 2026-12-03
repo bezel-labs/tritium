@@ -1,6 +1,6 @@
 .tritium-toast-region {
-  --tritium-toast-z: 100;
-  --tritium-toast-duration: 0.2s;
+  --tritium-toast-z: var(--z-toast);
+  --tritium-toast-duration: var(--duration-quick);
 
   position: fixed;
   inset-block-end: var(--size-4);
@@ -15,7 +15,7 @@
 
 .tritium-toast {
   --tritium-toast-accent: var(--foreground);
-  --tritium-toast-shadow: 0 var(--size-1) var(--size-3) oklch(0 0 0 / 0.12);
+  --tritium-toast-shadow: var(--shadow-md);
 
   box-sizing: border-box;
   display: flex;
@@ -53,8 +53,8 @@
 }
 
 .tritium-toast[data-focus-visible] {
-  outline: var(--border-2) solid var(--ring);
-  outline-offset: var(--size-0-5);
+  outline: var(--focus-ring-width) solid var(--ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .tritium-toast__content {
@@ -79,11 +79,11 @@
 /* Animation. React Aria sets data-animation on each toast. */
 
 .tritium-toast[data-animation='entering'] {
-  animation: tritium-toast-in var(--tritium-toast-duration) ease-out;
+  animation: tritium-toast-in var(--tritium-toast-duration) var(--ease-out);
 }
 
 .tritium-toast[data-animation='exiting'] {
-  animation: tritium-toast-out var(--tritium-toast-duration) ease-in forwards;
+  animation: tritium-toast-out var(--tritium-toast-duration) var(--ease-in) forwards;
 }
 
 @keyframes tritium-toast-in {

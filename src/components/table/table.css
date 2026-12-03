@@ -13,7 +13,7 @@
   --tritium-table-row-hover-bg: var(--muted);
   --tritium-table-row-selected-bg: var(--accent);
   --tritium-table-row-stripe-bg: var(--muted);
-  --tritium-table-sticky-z: 1;
+  --tritium-table-sticky-z: var(--z-sticky);
   --tritium-table-resizer-width: var(--size-2);
 
   width: 100%;
@@ -54,7 +54,7 @@
   color: var(--muted-foreground);
   font-family: var(--typography-lg-font-family);
   font-size: var(--typography-lg-font-size);
-  font-weight: 600;
+  font-weight: var(--font-weight-semi-bold);
   line-height: var(--typography-lg-line-height);
   letter-spacing: var(--typography-lg-letter-spacing);
   text-align: start;
@@ -89,7 +89,7 @@
 .tritium-table__sort-icon {
   display: inline-flex;
   flex: none;
-  opacity: 0.4;
+  opacity: var(--opacity-faint);
 }
 
 .tritium-table__sort {
@@ -99,7 +99,7 @@
 
 .tritium-table__column[data-hovered] .tritium-table__sort-icon,
 .tritium-table__column[data-focus-visible] .tritium-table__sort-icon {
-  opacity: 0.7;
+  opacity: var(--opacity-muted);
 }
 
 .tritium-table__sort-icon[data-direction] {
@@ -118,7 +118,7 @@
 }
 
 .tritium-table__column[data-focus-visible] {
-  outline: var(--border-2) solid var(--ring);
+  outline: var(--focus-ring-width) solid var(--ring);
   outline-offset: calc(var(--border-2) * -1);
 }
 
@@ -193,6 +193,6 @@
 
 .tritium-table__row[data-focus-visible] .tritium-table__cell:first-child,
 .tritium-table__cell[data-focus-visible] {
-  outline: var(--border-2) solid var(--ring);
+  outline: var(--focus-ring-width) solid var(--ring);
   outline-offset: calc(var(--border-2) * -1);
 }

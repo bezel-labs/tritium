@@ -50,12 +50,12 @@
 
 .tritium-navigation-menu__link[data-focus-visible],
 .tritium-navigation-menu__trigger[data-focus-visible] {
-  outline: var(--border-2) solid var(--ring);
+  outline: var(--focus-ring-width) solid var(--ring);
   outline-offset: calc(-1 * var(--border-2));
 }
 
 .tritium-navigation-menu__link[data-disabled] {
-  opacity: 0.5;
+  opacity: var(--opacity-disabled);
   cursor: not-allowed;
 }
 
@@ -63,7 +63,7 @@
   width: 1em;
   height: 1em;
   color: var(--muted-foreground);
-  transition: rotate 0.15s ease;
+  transition: rotate var(--duration-fast) var(--ease-default);
 }
 
 .tritium-navigation-menu__trigger[aria-expanded='true'] .tritium-navigation-menu__chevron {
@@ -79,7 +79,7 @@
 /* The generic panel caps its width at --size-96 and pads the dialog; the panel below sets its own
    width and padding. The extra class beats popover.css regardless of stylesheet order. */
 .tritium-popover.tritium-navigation-menu__popover {
-  --tritium-overlay-duration: 0.08s; /* closes quickly once the pointer leaves */
+  --tritium-overlay-duration: var(--duration-instant); /* closes quickly once the pointer leaves */
 
   min-width: 0;
   max-width: none;

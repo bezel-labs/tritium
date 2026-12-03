@@ -1,7 +1,7 @@
 .tritium-sidebar-wrapper {
   --tritium-sidebar-width: var(--size-64);
   --tritium-sidebar-width-icon: var(--size-14);
-  --tritium-sidebar-duration: 0.2s;
+  --tritium-sidebar-duration: var(--duration-quick);
 
   display: flex;
   width: 100%;
@@ -25,7 +25,7 @@
   overflow: hidden;
   background: var(--sidebar);
   color: var(--sidebar-foreground);
-  transition: width var(--tritium-sidebar-duration) ease;
+  transition: width var(--tritium-sidebar-duration) var(--ease-default);
 }
 
 .tritium-sidebar[data-side='left'] {
@@ -128,9 +128,9 @@
   font-weight: var(--font-weight-semi-bold);
   line-height: var(--typography-lg-line-height);
   letter-spacing: var(--typography-lg-letter-spacing);
-  opacity: 0.7;
+  opacity: var(--opacity-muted);
   white-space: nowrap;
-  transition: opacity var(--tritium-sidebar-duration) ease;
+  transition: opacity var(--tritium-sidebar-duration) var(--ease-default);
 }
 
 .tritium-sidebar[data-collapsible='icon'][data-state='collapsed'] .tritium-sidebar__group-label {
@@ -218,12 +218,12 @@
 }
 
 .tritium-sidebar__menu-button[data-focus-visible] {
-  outline: var(--border-2) solid var(--sidebar-ring);
+  outline: var(--focus-ring-width) solid var(--sidebar-ring);
   outline-offset: calc(-1 * var(--border-2));
 }
 
 .tritium-sidebar__menu-button[data-disabled] {
-  opacity: 0.5;
+  opacity: var(--opacity-disabled);
   cursor: not-allowed;
 }
 
@@ -295,6 +295,6 @@
 }
 
 .tritium-sidebar__menu-sub-button[data-focus-visible] {
-  outline: var(--border-2) solid var(--sidebar-ring);
+  outline: var(--focus-ring-width) solid var(--sidebar-ring);
   outline-offset: calc(-1 * var(--border-2));
 }

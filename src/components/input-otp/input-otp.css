@@ -6,7 +6,7 @@
 }
 
 .tritium-input-otp:has(:disabled) {
-  opacity: 0.5;
+  opacity: var(--opacity-disabled);
 }
 
 .tritium-input-otp__input:disabled {
@@ -50,8 +50,8 @@
 
 /* The active slot is outlined above its neighbors' borders. */
 .tritium-input-otp__slot[data-active] {
-  z-index: 1;
-  outline: var(--border-2) solid var(--ring);
+  z-index: var(--z-raised);
+  outline: var(--focus-ring-width) solid var(--ring);
   outline-offset: calc(-1 * var(--border-default));
   border-radius: var(--radius-md);
 }
@@ -64,7 +64,7 @@
   width: var(--border-default);
   height: 1.25em;
   background: var(--foreground);
-  animation: tritium-input-otp-blink 1s step-end infinite;
+  animation: tritium-input-otp-blink var(--duration-blink) step-end infinite;
 }
 
 @keyframes tritium-input-otp-blink {

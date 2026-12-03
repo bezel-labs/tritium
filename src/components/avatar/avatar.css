@@ -12,13 +12,13 @@
   width: var(--tritium-avatar-size);
   height: var(--tritium-avatar-size);
   overflow: hidden;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   background: var(--tritium-avatar-bg);
   color: var(--tritium-avatar-fg);
   font-family: var(--typography-lg-font-family);
   font-size: var(--typography-lg-font-size);
   font-weight: var(--font-weight-semi-bold);
-  line-height: 1;
+  line-height: var(--line-height-1);
   user-select: none;
 }
 

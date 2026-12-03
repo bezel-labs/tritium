@@ -43,7 +43,7 @@
 .tritium-resizable__handle[data-separator='focus'] {
   --tritium-resizable-handle-bg: var(--ring);
 
-  outline: var(--border-2) solid var(--ring);
+  outline: var(--focus-ring-width) solid var(--ring);
   outline-offset: var(--border-default);
 }
 
@@ -52,7 +52,7 @@
 }
 
 .tritium-resizable__grip {
-  z-index: 1;
+  z-index: var(--z-raised);
   display: flex;
   align-items: center;
   justify-content: center;

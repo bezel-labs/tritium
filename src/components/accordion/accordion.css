@@ -43,7 +43,7 @@
   width: 1.25em;
   height: 1.25em;
   color: var(--muted-foreground);
-  transition: transform var(--tritium-accordion-duration, 0.2s) ease-out;
+  transition: transform var(--tritium-accordion-duration, var(--duration-quick)) var(--ease-out);
 }
 
 .tritium-accordion__trigger[aria-expanded='true'] .tritium-accordion__chevron {
@@ -56,7 +56,7 @@
 }
 
 .tritium-accordion__trigger[data-focus-visible] {
-  outline: var(--border-2) solid var(--ring);
+  outline: var(--focus-ring-width) solid var(--ring);
   outline-offset: calc(-1 * var(--border-2));
 }
 

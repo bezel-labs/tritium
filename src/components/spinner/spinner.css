@@ -1,7 +1,7 @@
 /* The spinner is 1em square and uses currentColor, so it scales with the
    surrounding text size and color. */
 .tritium-spinner {
-  --tritium-spinner-duration: 0.7s;
+  --tritium-spinner-duration: var(--duration-spinner);
 
   box-sizing: border-box;
   display: inline-block;
@@ -10,8 +10,8 @@
   height: 1em;
   border: var(--border-2) solid currentColor;
   border-inline-end-color: transparent;
-  border-radius: 50%;
-  animation: tritium-spinner-spin var(--tritium-spinner-duration) linear infinite;
+  border-radius: var(--radius-full);
+  animation: tritium-spinner-spin var(--tritium-spinner-duration) var(--ease-linear) infinite;
 }
 
 @keyframes tritium-spinner-spin {
@@ -22,6 +22,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tritium-spinner {
-    --tritium-spinner-duration: 2s;
+    --tritium-spinner-duration: var(--duration-spinner-reduced);
   }
 }

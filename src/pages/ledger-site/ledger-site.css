@@ -1,6 +1,5 @@
 /* Page layout for the Ledger marketing site story. Reusable pieces come from Tritium, and every
-   color, space and type size is a Bezel variable. Only widths and breakpoints are literals, see
-   the README token wishlist. */
+   color, space and type size is a Bezel variable. Only widths and breakpoints are literals. */
 
 html:has(.ledger-site) {
   scroll-padding-top: var(--size-20);
@@ -46,7 +45,7 @@ html:has(.ledger-site) {
 }
 
 .ledger-site ::selection {
-  background: color-mix(in oklab, var(--primary) 30%, transparent);
+  background: var(--selection);
 }
 
 .ledger-site main:focus {
@@ -57,7 +56,7 @@ html:has(.ledger-site) {
 
 .ledger-site-skip {
   position: fixed;
-  z-index: 3;
+  z-index: var(--z-skip-link);
   top: var(--size-2);
   left: var(--size-2);
   padding: var(--size-2) var(--size-3);
@@ -74,10 +73,10 @@ html:has(.ledger-site) {
 
 .ledger-site-header {
   position: sticky;
-  z-index: 2;
+  z-index: var(--z-header);
   top: 0;
-  border-bottom: var(--border-default) solid color-mix(in oklab, var(--border) 40%, transparent);
-  background: color-mix(in oklab, var(--background) 88%, transparent);
+  border-bottom: var(--border-default) solid var(--border-subtle);
+  background: var(--surface-translucent);
   backdrop-filter: blur(var(--size-3));
 }
 
@@ -207,7 +206,7 @@ html:has(.ledger-site) {
   max-width: var(--ledger-site-width);
   margin-inline: auto;
   padding: var(--size-16) var(--ledger-site-gutter) var(--size-8);
-  background: radial-gradient(60% 60% at 50% 0%, color-mix(in oklab, var(--primary) 14%, transparent), transparent);
+  background: radial-gradient(60% 60% at 50% 0%, var(--primary-glow), transparent);
 }
 
 .ledger-site-hero__copy {
@@ -220,9 +219,8 @@ html:has(.ledger-site) {
 }
 
 .ledger-site-hero__title {
-  /* Bezel's largest type step is 9xl, too small for a hero, so scale it. See the README token wishlist. */
-  font-size: clamp(var(--typography-7xl-font-size), 8vw, calc(var(--typography-9xl-font-size) * 1.6));
-  line-height: 1.05;
+  font-size: clamp(var(--typography-7xl-font-size), 8vw, var(--typography-display-font-size));
+  line-height: var(--typography-display-line-height);
   letter-spacing: var(--typography-9xl-letter-spacing);
   text-wrap: balance;
 }
@@ -247,11 +245,11 @@ html:has(.ledger-site) {
 @media (prefers-reduced-motion: no-preference) {
   .ledger-site-hero__copy,
   .ledger-site-preview {
-    animation: ledger-site-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: ledger-site-rise var(--duration-slow) var(--ease-out-expo) both;
   }
 
   .ledger-site-preview {
-    animation-delay: 0.12s;
+    animation-delay: var(--delay-stagger);
   }
 }
 
@@ -363,7 +361,7 @@ html:has(.ledger-site) {
 
 .ledger-site-plan[data-popular] {
   border-color: var(--primary);
-  background: color-mix(in oklab, var(--primary) 5%, var(--card));
+  background: var(--primary-subtle);
 }
 
 .ledger-site-plan__body {
@@ -382,7 +380,7 @@ html:has(.ledger-site) {
 .ledger-site-plan__amount {
   font-size: var(--typography-9xl-font-size);
   font-weight: var(--font-weight-semi-bold);
-  line-height: 1;
+  line-height: var(--line-height-1);
   font-variant-numeric: tabular-nums;
 }
 
@@ -425,8 +423,8 @@ html:has(.ledger-site) {
 }
 
 .ledger-site-band {
-  border-block: var(--border-default) solid color-mix(in oklab, var(--border) 40%, transparent);
-  background: color-mix(in oklab, var(--muted) 45%, var(--background));
+  border-block: var(--border-default) solid var(--border-subtle);
+  background: var(--surface-subtle);
 }
 
 .ledger-site-signup {
@@ -486,7 +484,7 @@ html:has(.ledger-site) {
   justify-content: space-between;
   flex-wrap: wrap;
   padding-block: var(--size-4);
-  border-top: var(--border-default) solid color-mix(in oklab, var(--border) 40%, transparent);
+  border-top: var(--border-default) solid var(--border-subtle);
 }
 
 /* ---------- Tablet ---------- */

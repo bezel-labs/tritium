@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Private, per-developer files
+CLAUDE.local.md
+.claude/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

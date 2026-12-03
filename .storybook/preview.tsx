@@ -106,9 +106,7 @@ const preview: Preview = {
     },
 
     a11y: {
-      // 'todo' - show a11y violations in the test UI only
-      // 'error' - fail CI on a11y violations
-      // 'off' - skip a11y checks entirely
+      // Report accessibility violations in the test UI without failing the run.
       test: 'todo'
     }
   },

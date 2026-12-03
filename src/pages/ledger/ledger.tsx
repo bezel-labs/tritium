@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { createContext, useContext, useId, useMemo, useState, type CSSProperties, type ElementType } from 'react';
 import { Area, AreaChart, CartesianGrid, Label, Pie, PieChart, XAxis, YAxis } from 'recharts';
 import {
   Avatar,
@@ -104,6 +104,10 @@ const categoryConfig = {
 const percent = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 0 });
 const percentSigned = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 1, signDisplay: 'exceptZero' });
 
+// The page that hosts the dashboard sets where its headings start, so the outline stays in order.
+const HeadingLevelContext = createContext(1);
+const asHeading = (level: number) => `h${Math.min(Math.max(level, 1), 6)}` as ElementType;
+
 const dollarsToCents = (value: number | string) => Math.round(Number(value) * 100);
 
 // ---------- Transactions grid ----------
@@ -154,10 +158,11 @@ const getRowId = (row: Transaction) => row.id;
 
 function TransactionsCard() {
   const { isMobile } = useSidebar();
+  const level = useContext(HeadingLevelContext);
   return (
     <Card className="ledger-card ledger-transactions">
       <CardHeader>
-        <CardTitle role="heading" aria-level={2}>
+        <CardTitle role="heading" aria-level={level + 1}>
           Transactions
         </CardTitle>
         <CardDescription>
@@ -262,7 +267,8 @@ function LedgerSidebar() {
 
 // ---------- Cards ----------
 
-function AccountCard({ account }: { account: Account }) {
+/** One account balance card. It is also used on its own, outside the dashboard. */
+export function AccountCard({ account }: { account: Account }) {
   const owed = account.balanceCents < 0;
   return (
     <Card className="ledger-card">
@@ -320,7 +326,9 @@ function SummaryCard({ title, value, change, higherIsBetter, note }: SummaryCard
 
 // ---------- Charts ----------
 
-function BalanceCard() {
+/** The balance-over-time chart card. It is also used on its own, outside the dashboard. */
+export function BalanceCard({ headingLevel }: { headingLevel?: number }) {
+  const inherited = useContext(HeadingLevelContext);
   const [range, setRange] = useState<'30' | '90'>('90');
   const data = useMemo(
     () => balanceSeries(Number(range)).map((point) => ({ ...point, label: formatDate(point.date) })),
@@ -331,7 +339,7 @@ function BalanceCard() {
   return (
     <Card className="ledger-card ledger-balance">
       <CardHeader>
-        <CardTitle role="heading" aria-level={2}>
+        <CardTitle role="heading" aria-level={headingLevel ?? inherited + 1}>
           Balance over time
         </CardTitle>
         <CardDescription>
@@ -376,7 +384,17 @@ function BalanceCard() {
   );
 }
 
-function CategoriesCard({ monthKey, spendingCents }: { monthKey: string; spendingCents: number }) {
+/** The spending-by-category card. It is also used on its own, outside the dashboard. */
+export function CategoriesCard({
+  monthKey,
+  spendingCents,
+  headingLevel,
+}: {
+  monthKey: string;
+  spendingCents: number;
+  headingLevel?: number;
+}) {
+  const inherited = useContext(HeadingLevelContext);
   const rows = useMemo(() => categoryBreakdown(monthKey), [monthKey]);
   const data = rows.map((row) => ({
     category: row.category,
@@ -386,7 +404,7 @@ function CategoriesCard({ monthKey, spendingCents }: { monthKey: string; spendin
   return (
     <Card className="ledger-card ledger-categories">
       <CardHeader>
-        <CardTitle role="heading" aria-level={2}>
+        <CardTitle role="heading" aria-level={headingLevel ?? inherited + 1}>
           Spending by category
         </CardTitle>
         <CardDescription>{formatMonth(monthKey)}</CardDescription>
@@ -433,20 +451,33 @@ function CategoriesCard({ monthKey, spendingCents }: { monthKey: string; spendin
 
 // ---------- Page ----------
 
-export function LedgerDashboard() {
+export type LedgerDashboardProps = {
+  /** Height of the dashboard. It fills the viewport by default. */
+  height?: CSSProperties['height'];
+  /** The heading level of the title. Sections and cards use the levels below it. */
+  headingLevel?: number;
+  /** Key that toggles the sidebar with Cmd or Ctrl. Pass `null` when the dashboard is embedded in a page. */
+  shortcut?: string | null;
+  /** Renders the content as a `div` instead of a `main` landmark, for a page that already has one. */
+  embedded?: boolean;
+};
+
+export function LedgerDashboard({ height = '100vh', headingLevel = 1, shortcut, embedded = false }: LedgerDashboardProps) {
+  const idPrefix = useId();
   const [monthKey, setMonthKey] = useState(monthKeys[0]);
   const summary = monthSummary(monthKey);
   const previousKey = previousMonth(monthKey);
   const previous = previousKey ? monthSummary(previousKey) : undefined;
 
   return (
-    <SidebarProvider className="ledger" style={{ height: '100vh' }}>
+    <HeadingLevelContext.Provider value={headingLevel}>
+    <SidebarProvider className="ledger" style={{ height }} shortcut={shortcut}>
       <LedgerSidebar />
-      <SidebarInset className="ledger-inset">
-        <header className="ledger-topbar">
+      <SidebarInset as={embedded ? 'div' : 'main'} className="ledger-inset">
+        <div className="ledger-topbar">
           <SidebarTrigger />
           <div className="ledger-topbar__title">
-            <Typography variant="large" as="h1">
+            <Typography variant="large" as={asHeading(headingLevel)}>
               Overview
             </Typography>
             <Typography variant="muted">Welcome back, {OWNER.name.split(' ')[0]}</Typography>
@@ -465,13 +496,13 @@ export function LedgerDashboard() {
             ))}
           </Select>
           <Avatar fallback={OWNER.initials} alt={OWNER.name} />
-        </header>
+        </div>
 
         <div className="ledger-scroll">
           <div className="ledger-content">
-            <section className="ledger-section" aria-labelledby="ledger-balances">
+            <section className="ledger-section" aria-labelledby={`${idPrefix}-balances`}>
               <div className="ledger-section__header">
-                <Typography variant="h4" as="h2" id="ledger-balances">
+                <Typography variant="h4" as={asHeading(headingLevel + 1)} id={`${idPrefix}-balances`}>
                   Accounts
                 </Typography>
                 <Typography variant="muted">Net worth {formatMoney(netWorthCents)}</Typography>
@@ -483,9 +514,9 @@ export function LedgerDashboard() {
               </div>
             </section>
 
-            <section className="ledger-section" aria-labelledby="ledger-summary">
+            <section className="ledger-section" aria-labelledby={`${idPrefix}-summary`}>
               <div className="ledger-section__header">
-                <Typography variant="h4" as="h2" id="ledger-summary">
+                <Typography variant="h4" as={asHeading(headingLevel + 1)} id={`${idPrefix}-summary`}>
                   {formatMonth(monthKey)}
                 </Typography>
                 <Typography variant="muted">Income and spending, excluding transfers</Typography>
@@ -529,5 +560,6 @@ export function LedgerDashboard() {
         </div>
       </SidebarInset>
     </SidebarProvider>
+    </HeadingLevelContext.Provider>
   );
 }

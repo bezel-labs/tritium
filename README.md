@@ -70,9 +70,15 @@ We are not adding new Bezel tokens yet. When a component needs a value that has 
 | Motion / duration | `--duration-quick` | `0.2s` | `sidebar.css` width transition (`--tritium-sidebar-duration`) |
 | Motion / duration | `--duration-fast` | `0.15s` | `navigation-menu.css` chevron rotation |
 | Spacing | `--gap-carousel` | `var(--size-4)` | `carousel.css` (`--tritium-carousel-gap`) |
-| Z-index | `--z-sticky` | `1` | `resizable.css` grip, `input-otp.css` active slot |
+| Z-index | `--z-sticky` | `1` | `resizable.css` grip, `input-otp.css` active slot, `ledger-site.css` header (`2`) and skip link (`3`) |
 | Color | `--chart-1` … `--chart-5` (series palette) | `var(--primary)`, `var(--success)`, `var(--info)`, `var(--secondary)`, `var(--warning)` | `chart.css` (`--tritium-chart-color-1` … `-5`) |
 | Shadow | `--shadow-md` (tooltip) | `0 var(--size-1) var(--size-3) oklch(0 0 0 / 0.12)` | `chart.css` (`--tritium-chart-shadow`) |
-| Breakpoint | `--breakpoint-md` / `--breakpoint-lg` | `48rem` / `64rem` (container queries) | `pages/ledger/ledger.css` |
-| Layout | `--card-min-width` | `220px` accounts, `200px` summary (`--ledger-account-min`, `--ledger-summary-min`) | `pages/ledger/ledger.css` |
+| Breakpoint | `--breakpoint-sm` / `-md` / `-lg` | `30rem` / `48rem` / `64rem` (container queries), `48rem` / `64rem` (media queries) | `pages/ledger/ledger.css`, `pages/ledger-site/ledger-site.css` |
+| Layout | `--container-md` / `--container-xl` | `48rem` (FAQ), `72rem` (page width) | `pages/ledger-site/ledger-site.css` (`--ledger-site-width`) |
 | Color | `--chart-6` … `--chart-8` (category palette) | `var(--deep-orange-500)`, `var(--hot-pink-500)`, `var(--cerise-500)`, `var(--neutral-500)` | `pages/ledger/ledger.tsx` chart config |
+| Color | Bezel fix, not a new token: `--muted-foreground` (light) is 4.11:1 on `--background`; `--primary-foreground` (dark) 3.49:1 on `--primary`; `--destructive-foreground` (dark) 4.04:1 on `--destructive` | remapped to existing tokens, scoped to the page | `pages/ledger-site/ledger-site.css` ("Contrast stopgap") |
+| Typography | `--typography-display-font-size` (a step above `9xl`, 37px) | `calc(var(--typography-9xl-font-size) * 1.6)` | `pages/ledger-site/ledger-site.css` hero title |
+| Color | `--border-subtle` | `color-mix(in oklab, var(--border) 40%, transparent)`, and `35%` for the sidebar divider | `pages/ledger/ledger.css`, `pages/ledger-site/ledger-site.css` |
+| Color | `--surface-subtle` | `color-mix(in oklab, var(--muted) 45%, var(--background))` | `pages/ledger/ledger.css` sidebar, `pages/ledger-site/ledger-site.css` demo band |
+| Color | `--primary-subtle` / `--selection` | `color-mix(in oklab, var(--primary) 5%, var(--card))` popular plan, `14%` hero glow, `30%` text selection | `pages/ledger-site/ledger-site.css` |
+| Motion | `--ease-out-expo`, `--duration-slow` | `cubic-bezier(0.16, 1, 0.3, 1)`, `0.7s` | `pages/ledger-site/ledger-site.css` hero entrance |

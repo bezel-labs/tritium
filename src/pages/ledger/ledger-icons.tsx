@@ -15,3 +15,6 @@ export const WalletIcon = () => <Icon d="M2 4.5h11a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1
 export const SavingsIcon = () => <Icon d="M8 2.5v11M5.5 5.2c0-1 1-1.7 2.5-1.7s2.5.7 2.5 1.7S9.5 7 8 7.2 5.5 8 5.5 9.2 6.5 11 8 11s2.5-.7 2.5-1.8" />;
 export const CardIcon = () => <Icon d="M1.5 4.5h13v8h-13zM1.5 7.5h13M4 10.5h2" />;
 export const TrendIcon = () => <Icon d="M2 12l4-4.5 3 2.5 5-6.5M10 3.5h4V7.5" />;
+export const MenuIcon = () => <Icon d="M2 4h12M2 8h12M2 12h12" />;
+export const CheckIcon = () => <Icon d="M3 8.5l3.5 3.5L13 4.5" />;
+export const CloseIcon = () => <Icon d="M3.5 3.5l9 9M12.5 3.5l-9 9" />;

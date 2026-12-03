@@ -87,6 +87,11 @@ const preview: Preview = {
       ),
   ],
   parameters: {
+    options: {
+      // Page examples first, then the components. Anything else keeps Storybook's default order.
+      storySort: { order: ['Pages', 'Components'] },
+    },
+
     controls: {
       matchers: {
        color: /(background|color)$/i,

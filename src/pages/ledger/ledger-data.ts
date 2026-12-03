@@ -305,7 +305,3 @@ export function balanceSeries(days: number): BalancePoint[] {
   }
   return points.slice(-days);
 }
-
-export const cashBalanceCents = accounts
-  .filter((account) => account.kind === 'checking' || account.kind === 'savings')
-  .reduce((sum, account) => sum + account.balanceCents, 0);

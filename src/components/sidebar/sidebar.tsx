@@ -176,9 +176,16 @@ export function SidebarTrigger({ variant = 'ghost', size = 'sm', onPress, ...pro
   );
 }
 
-/** The page content beside the sidebar. Renders a `main` landmark. */
-export function SidebarInset({ className, ...props }: ComponentProps<'main'>) {
-  return <main {...props} className={cx('tritium-sidebar-inset', className)} />;
+export type SidebarInsetProps = ComponentProps<'main'> & {
+  /** Renders a `div` instead of a `main` landmark, for a layout embedded in a page that already has one. */
+  as?: 'main' | 'div';
+};
+
+/** The page content beside the sidebar. Renders a `main` landmark unless `as="div"`. */
+export function SidebarInset({ className, as = 'main', ...props }: SidebarInsetProps) {
+  // Both tags take the same props here, so the union is narrowed to keep the ref type simple.
+  const Tag = as as 'main';
+  return <Tag {...props} className={cx('tritium-sidebar-inset', className)} />;
 }
 
 export function SidebarHeader({ className, ...props }: ComponentProps<'div'>) {

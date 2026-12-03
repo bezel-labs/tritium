@@ -1,13 +1,14 @@
 /* Layout for the Ledger page story. Colors, type and spacing come from Bezel variables. */
 
-.ledger {
+.ledger,
+.ledger-embed {
   /* Breakpoints can't be variables inside @container, see the README token wishlist. */
   --ledger-gap: var(--size-4);
-  --ledger-account-min: 220px;
-  --ledger-summary-min: 200px;
-
-  /* Softer lines and a sidebar that sits close to the page color. */
   --ledger-border-subtle: color-mix(in oklab, var(--border) 40%, transparent);
+}
+
+.ledger {
+  /* A sidebar that sits close to the page color. */
   --sidebar: color-mix(in oklab, var(--muted) 45%, var(--background));
   --sidebar-border: var(--ledger-border-subtle);
 }
@@ -55,6 +56,17 @@
   width: 11rem;
 }
 
+/* On phones the top bar drops the greeting and narrows the period select, so the title doesn't wrap. */
+@media (max-width: 30rem) {
+  .ledger-topbar__title > p {
+    display: none;
+  }
+
+  .ledger-period {
+    width: 9rem;
+  }
+}
+
 .ledger-scroll {
   flex: 1;
   min-height: 0;
@@ -95,12 +107,9 @@
   gap: var(--ledger-gap);
 }
 
-.ledger-grid--accounts {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--ledger-account-min)), 1fr));
-}
-
+.ledger-grid--accounts,
 .ledger-grid--summary {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--ledger-summary-min)), 1fr));
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .ledger-card.tritium-card {
@@ -215,11 +224,18 @@
 }
 
 .ledger-amount--in {
-  color: var(--success);
+  /* The + sign carries the meaning. --success text on a light card is only 2.4:1. */
   font-weight: var(--font-weight-semi-bold);
 }
 
 /* ---------- Wider content areas ---------- */
+
+@container ledger (min-width: 30rem) {
+  .ledger-grid--accounts,
+  .ledger-grid--summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
 @container ledger (min-width: 48rem) {
   .ledger-content {
@@ -237,6 +253,11 @@
 }
 
 @container ledger (min-width: 64rem) {
+  .ledger-grid--accounts,
+  .ledger-grid--summary {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
   .ledger-charts {
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   }

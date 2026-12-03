@@ -179,6 +179,7 @@ export {
   SidebarTrigger,
 } from './components/sidebar/sidebar';
 export type {
+  SidebarInsetProps,
   SidebarMenuButtonProps,
   SidebarMenuSubButtonProps,
   SidebarProps,

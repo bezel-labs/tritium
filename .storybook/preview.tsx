@@ -87,12 +87,14 @@ const preview: Preview = {
   ],
   parameters: {
     options: {
-      // Foundations docs first, then page examples, then the components. Anything else keeps Storybook's default order.
+      // Storybook opens the first sidebar entry, so the website page leads. Then Foundations
+      // and the components. Anything else keeps Storybook's default order.
       storySort: {
         order: [
+          'Pages',
+          ['Ledger Website', 'Ledger'],
           'Foundations',
           ['Colors', 'Typography', 'Spacing', 'Border Radius', 'Border Width'],
-          'Pages',
           'Components',
         ],
       },

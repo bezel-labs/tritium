@@ -18,7 +18,7 @@ loadGoogleFonts(FONTS.map(({ family, weights }) => ({ family, weights: [...weigh
 startLivePreviewReceiver({ allowedOrigins: ['https://app.bezel.new', window.location.origin] })
 
 // The decorator below only runs for stories rendered into this document. Docs pages with no inline
-// story (the Foundations MDX pages, or iframe previews like the Ledger pages) need the context too,
+// story (the Foundations MDX pages) need the context too,
 // so apply it on load and whenever the toolbar changes.
 applyContext(resolveInitialContext({ contexts: [...CONTEXTS] }))
 addons.getChannel().on('globalsUpdated', ({ globals }: { globals: { context?: string } }) => {

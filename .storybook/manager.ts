@@ -1,6 +1,13 @@
 import { createLivePreviewRelay } from '@bezel-labs/crystal';
 import { addons } from 'storybook/manager-api';
 
+// Open on the website page when the URL doesn't ask for anything else.
+const url = new URL(window.location.href);
+if (!url.searchParams.has('path')) {
+  url.searchParams.set('path', '/story/pages-ledger-website--default');
+  window.history.replaceState(null, '', url);
+}
+
 // Full-page demos have no controls, so give them the height of the addon panel.
 addons.setConfig({
   layoutCustomisations: {

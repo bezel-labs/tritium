@@ -77,6 +77,14 @@ Themes and fonts also come from your app's tokens: switch themes the way your Be
 
 You don't need a Bezel account to build or theme Tritium. `bezel.json` and `design-tokens-lock.json` link this repository to the maintainers' Bezel project. To sync a fork with your own project, run `npx bezel init --project <your-project-id>`.
 
+## Live preview
+
+A host app can embed Storybook and push live token changes into it. To trust your app's origin, set `STORYBOOK_ALLOWED_ORIGINS` (comma-separated) in an untracked `.env.local`, then restart Storybook:
+
+```sh
+STORYBOOK_ALLOWED_ORIGINS=http://localhost:3000
+```
+
 ## Contributing
 
 Issues and pull requests are welcome. Run `npm run lint`, `npm run build` and `npm test` before opening a pull request.

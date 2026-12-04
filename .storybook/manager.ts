@@ -1,4 +1,4 @@
-import { createLivePreviewRelay } from '@bezel-labs/crystal';
+import { createLivePreviewRelay, DEFAULT_PARENT_ORIGINS } from '@bezel-labs/crystal';
 import { addons } from 'storybook/manager-api';
 
 // Full-page demos have no controls, so give them the height of the addon panel.
@@ -8,10 +8,12 @@ addons.setConfig({
   },
 });
 
-// Bezel embeds this Storybook; the manager forwards live-preview messages
-// one hop down to the preview iframe, where the receiver (preview.tsx) applies them.
+// Forwards live-preview messages from the host app to the preview iframe.
+// STORYBOOK_ALLOWED_ORIGINS (comma-separated) trusts extra hosts.
+const extraOrigins = (process.env.STORYBOOK_ALLOWED_ORIGINS ?? '').split(',').filter(Boolean);
+
 createLivePreviewRelay({
-  allowedOrigins: ['https://app.bezel.new'],
+  allowedOrigins: [...DEFAULT_PARENT_ORIGINS, ...extraOrigins],
   getTargetWindow: () =>
     (document.getElementById('storybook-preview-iframe') as HTMLIFrameElement | null)?.contentWindow,
   targetOrigin: window.location.origin,

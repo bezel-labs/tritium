@@ -45,7 +45,7 @@ html:has(.ledger-site) {
 }
 
 .ledger-site ::selection {
-  background: var(--selection);
+  background: color-mix(in oklab, var(--primary) 30%, transparent);
 }
 
 .ledger-site main:focus {
@@ -75,8 +75,8 @@ html:has(.ledger-site) {
   position: sticky;
   z-index: var(--z-header);
   top: 0;
-  border-bottom: var(--border-default) solid var(--border-subtle);
-  background: var(--surface-translucent);
+  border-bottom: var(--border-default) solid var(--border);
+  background: color-mix(in oklab, var(--background) 88%, transparent);
   backdrop-filter: blur(var(--size-3));
 }
 
@@ -206,7 +206,7 @@ html:has(.ledger-site) {
   max-width: var(--ledger-site-width);
   margin-inline: auto;
   padding: var(--size-16) var(--ledger-site-gutter) var(--size-8);
-  background: radial-gradient(60% 60% at 50% 0%, var(--primary-glow), transparent);
+  background: radial-gradient(60% 60% at 50% 0%, color-mix(in oklab, var(--primary) 14%, transparent), transparent);
 }
 
 .ledger-site-hero__copy {
@@ -361,7 +361,7 @@ html:has(.ledger-site) {
 
 .ledger-site-plan[data-popular] {
   border-color: var(--primary);
-  background: var(--primary-subtle);
+  background: var(--accent);
 }
 
 .ledger-site-plan__body {
@@ -423,8 +423,8 @@ html:has(.ledger-site) {
 }
 
 .ledger-site-band {
-  border-block: var(--border-default) solid var(--border-subtle);
-  background: var(--surface-subtle);
+  border-block: var(--border-default) solid var(--border);
+  background: var(--muted);
 }
 
 .ledger-site-signup {
@@ -484,7 +484,7 @@ html:has(.ledger-site) {
   justify-content: space-between;
   flex-wrap: wrap;
   padding-block: var(--size-4);
-  border-top: var(--border-default) solid var(--border-subtle);
+  border-top: var(--border-default) solid var(--border);
 }
 
 /* ---------- Tablet ---------- */

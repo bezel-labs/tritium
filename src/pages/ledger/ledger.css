@@ -6,22 +6,16 @@
   --ledger-gap: var(--size-4);
 }
 
-.ledger {
-  /* A sidebar that sits close to the page color. */
-  --sidebar: var(--surface-subtle);
-  --sidebar-border: var(--border-subtle);
-}
-
 /* No line between the navigation and the page. */
 .ledger .tritium-sidebar[data-side='left'],
 .ledger .tritium-sidebar[data-side='right'] {
   border: 0;
 }
 
-/* The divider inside the navigation is fainter still. */
+/* The divider inside the navigation uses the sidebar's own border color. */
 .ledger .tritium-sidebar__separator {
   border: 0; /* the default <hr> border was drawing a second, bright line */
-  background: var(--border-subtle);
+  background: var(--sidebar-border);
 }
 
 .ledger-inset {
@@ -37,7 +31,7 @@
   align-items: center;
   gap: var(--size-3);
   padding: var(--size-3) var(--size-4);
-  border-bottom: var(--border-default) solid var(--border-subtle);
+  border-bottom: var(--border-default) solid var(--border);
 }
 
 .ledger-topbar__title {
@@ -113,7 +107,7 @@
 
 .ledger-card.tritium-card {
   min-width: 0;
-  border-color: var(--border-subtle);
+  border-color: var(--border);
 }
 
 .ledger-figure {

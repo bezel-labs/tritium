@@ -66,7 +66,7 @@
 }
 
 .tritium-switch[data-hovered]:not([data-disabled], [data-selected]) {
-  --tritium-switch-track-bg: var(--input-hover);
+  --tritium-switch-track-bg: var(--ring);
 }
 
 .tritium-switch[data-selected][data-hovered]:not([data-disabled]) {

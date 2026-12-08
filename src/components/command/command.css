@@ -8,10 +8,10 @@
   border-radius: var(--radius-lg);
   background: var(--popover);
   color: var(--popover-foreground);
-  font-family: var(--typography-xl-font-family);
-  font-size: var(--typography-xl-font-size);
-  line-height: var(--typography-xl-line-height);
-  letter-spacing: var(--typography-xl-letter-spacing);
+  font-family: var(--typography-sm-font-family, var(--font-sans));
+  font-size: var(--typography-sm-font-size, 0.875rem);
+  line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
+  letter-spacing: var(--typography-sm-letter-spacing, 0em);
 }
 
 .tritium-command__search {

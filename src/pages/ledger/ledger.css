@@ -111,16 +111,16 @@
 }
 
 .ledger-figure {
-  font-size: var(--typography-3xl-font-size);
+  font-size: var(--typography-lg-font-size, 1.125rem);
   font-weight: var(--font-weight-semi-bold);
-  line-height: var(--typography-3xl-line-height);
+  line-height: var(--typography-lg-line-height, calc(1.75 / 1.125));
   font-variant-numeric: tabular-nums;
 }
 
 .ledger-muted {
   color: var(--muted-foreground);
-  font-size: var(--typography-lg-font-size);
-  line-height: var(--typography-lg-line-height);
+  font-size: var(--typography-xs-font-size, 0.75rem);
+  line-height: var(--typography-xs-line-height, calc(1 / 0.75));
 }
 
 .ledger-account-name {
@@ -186,7 +186,7 @@
   grid-template-columns: auto 1fr auto auto;
   align-items: center;
   gap: var(--size-2);
-  font-size: var(--typography-xl-font-size);
+  font-size: var(--typography-sm-font-size, 0.875rem);
 }
 
 .ledger-legend__dot {

@@ -1,5 +1,5 @@
 .tritium-resizable {
-  font-family: var(--typography-xl-font-family);
+  font-family: var(--typography-sm-font-family, var(--font-sans));
 }
 
 .tritium-resizable__handle {

@@ -12,11 +12,11 @@
   align-items: center;
   gap: var(--size-2);
   color: var(--tritium-switch-label);
-  font-family: var(--typography-xl-font-family);
-  font-size: var(--typography-xl-font-size);
-  font-weight: var(--typography-xl-font-weight);
-  line-height: var(--typography-xl-line-height);
-  letter-spacing: var(--typography-xl-letter-spacing);
+  font-family: var(--typography-sm-font-family, var(--font-sans));
+  font-size: var(--typography-sm-font-size, 0.875rem);
+  font-weight: var(--typography-sm-font-weight, 400);
+  line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
+  letter-spacing: var(--typography-sm-letter-spacing, 0em);
   cursor: pointer;
 }
 

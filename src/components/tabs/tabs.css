@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--size-2);
-  font-family: var(--typography-xl-font-family);
+  font-family: var(--typography-sm-font-family, var(--font-sans));
 }
 
 .tritium-tabs[data-orientation='vertical'] {
@@ -39,10 +39,10 @@
   outline: none;
   background: var(--tritium-tabs-tab-bg);
   color: var(--tritium-tabs-tab-fg);
-  font-size: var(--typography-xl-font-size);
+  font-size: var(--typography-sm-font-size, 0.875rem);
   font-weight: var(--font-weight-semi-bold);
-  line-height: var(--typography-xl-line-height);
-  letter-spacing: var(--typography-xl-letter-spacing);
+  line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
+  letter-spacing: var(--typography-sm-letter-spacing, 0em);
   white-space: nowrap;
   cursor: pointer;
 }
@@ -77,8 +77,8 @@
   border-radius: var(--radius-md);
   outline: none;
   color: var(--foreground);
-  font-size: var(--typography-xl-font-size);
-  line-height: var(--typography-xl-line-height);
+  font-size: var(--typography-sm-font-size, 0.875rem);
+  line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
 }
 
 .tritium-tabs__panel[data-focus-visible] {

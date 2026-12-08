@@ -2,7 +2,7 @@
   --tritium-carousel-gap: var(--size-4);
 
   position: relative;
-  font-family: var(--typography-xl-font-family);
+  font-family: var(--typography-sm-font-family, var(--font-sans));
   color: var(--foreground);
 }
 

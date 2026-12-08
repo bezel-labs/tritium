@@ -95,7 +95,7 @@ html:has(.ledger-site) {
   align-items: center;
   gap: var(--size-2);
   color: var(--foreground);
-  font-size: var(--typography-3xl-font-size);
+  font-size: var(--typography-lg-font-size, 1.125rem);
   font-weight: var(--font-weight-semi-bold);
   text-decoration: none;
 }
@@ -160,7 +160,7 @@ html:has(.ledger-site) {
 .ledger-site-mobile-nav a {
   display: block;
   padding-block: var(--size-3);
-  font-size: var(--typography-2xl-font-size);
+  font-size: var(--typography-base-font-size, 1rem);
 }
 
 /* ---------- Sections ---------- */
@@ -186,9 +186,9 @@ html:has(.ledger-site) {
 }
 
 .ledger-site-section__header :where(h2) {
-  font-size: var(--typography-6xl-font-size);
-  line-height: var(--typography-6xl-line-height);
-  letter-spacing: var(--typography-6xl-letter-spacing);
+  font-size: var(--typography-3xl-font-size, 1.875rem);
+  line-height: var(--typography-3xl-line-height, calc(2.25 / 1.875));
+  letter-spacing: var(--typography-3xl-letter-spacing, 0em);
   text-wrap: balance;
 }
 
@@ -219,9 +219,9 @@ html:has(.ledger-site) {
 }
 
 .ledger-site-hero__title {
-  font-size: clamp(var(--typography-7xl-font-size), 8vw, var(--typography-display-font-size));
-  line-height: var(--typography-display-line-height);
-  letter-spacing: var(--typography-9xl-letter-spacing);
+  font-size: clamp(var(--typography-4xl-font-size, 2.25rem), 8vw, var(--typography-9xl-font-size, 8rem));
+  line-height: var(--typography-9xl-line-height, 1);
+  letter-spacing: var(--typography-6xl-letter-spacing, 0em);
   text-wrap: balance;
 }
 
@@ -306,9 +306,9 @@ html:has(.ledger-site) {
 }
 
 .ledger-site-feature__copy :where(h3) {
-  font-size: var(--typography-5xl-font-size);
-  line-height: var(--typography-5xl-line-height);
-  letter-spacing: var(--typography-5xl-letter-spacing);
+  font-size: var(--typography-2xl-font-size, 1.5rem);
+  line-height: var(--typography-2xl-line-height, calc(2 / 1.5));
+  letter-spacing: var(--typography-2xl-letter-spacing, 0em);
   text-wrap: balance;
 }
 
@@ -378,7 +378,7 @@ html:has(.ledger-site) {
 }
 
 .ledger-site-plan__amount {
-  font-size: var(--typography-9xl-font-size);
+  font-size: var(--typography-6xl-font-size, 3.75rem);
   font-weight: var(--font-weight-semi-bold);
   line-height: var(--line-height-1);
   font-variant-numeric: tabular-nums;
@@ -387,7 +387,7 @@ html:has(.ledger-site) {
 .ledger-site-plan__unit,
 .ledger-site-plan__billing {
   color: var(--muted-foreground);
-  font-size: var(--typography-lg-font-size);
+  font-size: var(--typography-xs-font-size, 0.75rem);
 }
 
 .ledger-site-plan__perks {

@@ -15,8 +15,8 @@
   border-radius: var(--radius-full);
   background: var(--tritium-avatar-bg);
   color: var(--tritium-avatar-fg);
-  font-family: var(--typography-lg-font-family);
-  font-size: var(--typography-lg-font-size);
+  font-family: var(--typography-xs-font-family, var(--font-sans));
+  font-size: var(--typography-xs-font-size, 0.75rem);
   font-weight: var(--font-weight-semi-bold);
   line-height: var(--line-height-1);
   user-select: none;
@@ -48,5 +48,5 @@
 .tritium-avatar--size-lg {
   --tritium-avatar-size: var(--size-10);
 
-  font-size: var(--typography-xl-font-size);
+  font-size: var(--typography-sm-font-size, 0.875rem);
 }

@@ -55,7 +55,7 @@
 .tritium-button--outline {
   --tritium-button-bg: var(--background);
   --tritium-button-bg-hover: var(--accent);
-  --tritium-button-bg-active: var(--accent-active);
+  --tritium-button-bg-active: var(--sidebar-accent);
   --tritium-button-fg: var(--foreground);
 
   border-width: var(--border-default);
@@ -65,7 +65,7 @@
 .tritium-button--ghost {
   --tritium-button-bg: transparent;
   --tritium-button-bg-hover: var(--accent);
-  --tritium-button-bg-active: var(--accent-active);
+  --tritium-button-bg-active: var(--sidebar-accent);
   --tritium-button-fg: var(--foreground);
 }
 

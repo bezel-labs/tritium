@@ -2,7 +2,7 @@
   display: inline-flex;
   flex-direction: column;
   gap: var(--size-1-5);
-  font-family: var(--typography-xl-font-family);
+  font-family: var(--typography-sm-font-family);
 }
 
 .tritium-date-picker__group {

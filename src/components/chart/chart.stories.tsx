@@ -288,7 +288,7 @@ export const DonutWithCenterLabel: Story = {
                 if (!viewBox || !('cx' in viewBox)) return null;
                 return (
                   <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle" dominantBaseline="middle">
-                    <tspan x={viewBox.cx} y={viewBox.cy} fontSize="var(--typography-3xl-font-size)" fontWeight="600" fill="var(--foreground)">
+                    <tspan x={viewBox.cx} y={viewBox.cy} fontSize="var(--typography-lg-font-size)" fontWeight="600" fill="var(--foreground)">
                       {total.toLocaleString()}
                     </tspan>
                     <tspan x={viewBox.cx} y={(viewBox.cy ?? 0) + 24} fill="var(--muted-foreground)">

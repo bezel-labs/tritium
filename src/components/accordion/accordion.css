@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  font-family: var(--typography-xl-font-family);
+  font-family: var(--typography-sm-font-family);
 }
 
 .tritium-accordion__item {
@@ -30,10 +30,10 @@
   background: transparent;
   color: var(--tritium-accordion-trigger-fg);
   font-family: inherit;
-  font-size: var(--typography-xl-font-size);
+  font-size: var(--typography-sm-font-size);
   font-weight: var(--font-weight-semi-bold);
-  line-height: var(--typography-xl-line-height);
-  letter-spacing: var(--typography-xl-letter-spacing);
+  line-height: var(--typography-sm-line-height);
+  letter-spacing: var(--typography-sm-letter-spacing);
   text-align: start;
   cursor: pointer;
 }
@@ -69,9 +69,9 @@
 .tritium-accordion__content {
   padding-block-end: var(--size-4);
   color: var(--foreground);
-  font-size: var(--typography-xl-font-size);
-  line-height: var(--typography-xl-line-height);
-  letter-spacing: var(--typography-xl-letter-spacing);
+  font-size: var(--typography-sm-font-size);
+  line-height: var(--typography-sm-line-height);
+  letter-spacing: var(--typography-sm-letter-spacing);
 }
 
 @media (prefers-reduced-motion: reduce) {

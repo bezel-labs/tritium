@@ -28,27 +28,27 @@ body,
 
 /* One type scale for every docs page. */
 .sbdocs-wrapper .sbdocs-content h1:not(.docs-story *, .foundations *) {
-  font-size: var(--typography-8xl-font-size);
-  line-height: var(--typography-8xl-line-height);
+  font-size: var(--typography-5xl-font-size);
+  line-height: var(--typography-5xl-line-height);
 }
 
 .sbdocs-wrapper .sbdocs-content h2:not(.docs-story *, .foundations *) {
   border-color: var(--border);
-  font-size: var(--typography-5xl-font-size);
-  line-height: var(--typography-5xl-line-height);
+  font-size: var(--typography-2xl-font-size);
+  line-height: var(--typography-2xl-line-height);
   letter-spacing: normal;
   text-transform: none;
 }
 
 .sbdocs-wrapper .sbdocs-content h3:not(.docs-story *, .foundations *) {
-  font-size: var(--typography-3xl-font-size);
+  font-size: var(--typography-lg-font-size);
   font-weight: var(--font-weight-semi-bold);
-  line-height: var(--typography-3xl-line-height);
+  line-height: var(--typography-lg-line-height);
 }
 
 .sbdocs-wrapper .sbdocs-content :is(p, li, th, td):not(.docs-story *, .foundations *) {
-  font-size: var(--typography-xl-font-size);
-  line-height: var(--typography-xl-line-height);
+  font-size: var(--typography-sm-font-size);
+  line-height: var(--typography-sm-line-height);
 }
 
 /* Inline code chips. */

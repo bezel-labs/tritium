@@ -10,11 +10,11 @@
   border-radius: var(--radius-4xl);
   background: var(--tritium-badge-bg);
   color: var(--tritium-badge-fg);
-  font-family: var(--typography-lg-font-family);
-  font-size: var(--typography-lg-font-size);
+  font-family: var(--typography-xs-font-family);
+  font-size: var(--typography-xs-font-size);
   font-weight: var(--font-weight-semi-bold);
-  line-height: var(--typography-lg-line-height);
-  letter-spacing: var(--typography-lg-letter-spacing);
+  line-height: var(--typography-xs-line-height);
+  letter-spacing: var(--typography-xs-letter-spacing);
   white-space: nowrap;
 }
 

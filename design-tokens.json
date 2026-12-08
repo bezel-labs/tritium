@@ -4733,7 +4733,7 @@
           "$type": "dimension",
           "$root": {
             "$value": {
-              "value": 37,
+              "value": 59,
               "unit": "px"
             }
           },
@@ -4745,43 +4745,11 @@
             }
           }
         },
-        "8xl": {
-          "$type": "dimension",
-          "$root": {
-            "$value": {
-              "value": 33,
-              "unit": "px"
-            }
-          },
-          "$extensions": {
-            "new.bezel.app": {
-              "exportName": [
-                "text-8xl"
-              ]
-            }
-          }
-        },
-        "7xl": {
-          "$type": "dimension",
-          "$root": {
-            "$value": {
-              "value": 29,
-              "unit": "px"
-            }
-          },
-          "$extensions": {
-            "new.bezel.app": {
-              "exportName": [
-                "text-7xl"
-              ]
-            }
-          }
-        },
         "6xl": {
           "$type": "dimension",
           "$root": {
             "$value": {
-              "value": 26,
+              "value": 37,
               "unit": "px"
             }
           },
@@ -4797,7 +4765,7 @@
           "$type": "dimension",
           "$root": {
             "$value": {
-              "value": 23,
+              "value": 33,
               "unit": "px"
             }
           },
@@ -4813,7 +4781,7 @@
           "$type": "dimension",
           "$root": {
             "$value": {
-              "value": 20,
+              "value": 29,
               "unit": "px"
             }
           },
@@ -4829,7 +4797,7 @@
           "$type": "dimension",
           "$root": {
             "$value": {
-              "value": 18,
+              "value": 26,
               "unit": "px"
             }
           },
@@ -4845,7 +4813,7 @@
           "$type": "dimension",
           "$root": {
             "$value": {
-              "value": 16,
+              "value": 23,
               "unit": "px"
             }
           },
@@ -4861,7 +4829,7 @@
           "$type": "dimension",
           "$root": {
             "$value": {
-              "value": 14,
+              "value": 20,
               "unit": "px"
             }
           },
@@ -4877,7 +4845,7 @@
           "$type": "dimension",
           "$root": {
             "$value": {
-              "value": 12,
+              "value": 18,
               "unit": "px"
             }
           },
@@ -4889,18 +4857,50 @@
             }
           }
         },
-        "display": {
+        "base": {
           "$type": "dimension",
           "$root": {
             "$value": {
-              "value": 59,
+              "value": 16,
               "unit": "px"
             }
           },
           "$extensions": {
             "new.bezel.app": {
               "exportName": [
-                "text-display"
+                "text-base"
+              ]
+            }
+          }
+        },
+        "sm": {
+          "$type": "dimension",
+          "$root": {
+            "$value": {
+              "value": 14,
+              "unit": "px"
+            }
+          },
+          "$extensions": {
+            "new.bezel.app": {
+              "exportName": [
+                "text-sm"
+              ]
+            }
+          }
+        },
+        "xs": {
+          "$type": "dimension",
+          "$root": {
+            "$value": {
+              "value": 12,
+              "unit": "px"
+            }
+          },
+          "$extensions": {
+            "new.bezel.app": {
+              "exportName": [
+                "text-xs"
               ]
             }
           }
@@ -7128,7 +7128,7 @@
         "line-height": {
           "$type": "number",
           "$root": {
-            "$value": "{base.typography.line-height.1-2.$root}"
+            "$value": "{base.typography.line-height.1-05.$root}"
           },
           "$extensions": {
             "new.bezel.app": {
@@ -7147,140 +7147,6 @@
             "new.bezel.app": {
               "exportName": [
                 "typography-9xl-letter-spacing"
-              ]
-            }
-          }
-        }
-      },
-      "8xl": {
-        "font-family": {
-          "$type": "fontFamily",
-          "$root": {
-            "$value": "{base.typography.font-family.sans.$root}"
-          },
-          "$extensions": {
-            "new.bezel.app": {
-              "exportName": [
-                "typography-8xl-font-family"
-              ]
-            }
-          }
-        },
-        "font-size": {
-          "$type": "dimension",
-          "$root": {
-            "$value": "{base.typography.font-size.8xl.$root}"
-          },
-          "$extensions": {
-            "new.bezel.app": {
-              "exportName": [
-                "typography-8xl-font-size"
-              ]
-            }
-          }
-        },
-        "font-weight": {
-          "$type": "fontWeight",
-          "$root": {
-            "$value": "{base.typography.font-weight.semi-bold.$root}"
-          },
-          "$extensions": {
-            "new.bezel.app": {
-              "exportName": [
-                "typography-8xl-font-weight"
-              ]
-            }
-          }
-        },
-        "line-height": {
-          "$type": "number",
-          "$root": {
-            "$value": "{base.typography.line-height.1-2.$root}"
-          },
-          "$extensions": {
-            "new.bezel.app": {
-              "exportName": [
-                "typography-8xl-line-height"
-              ]
-            }
-          }
-        },
-        "letter-spacing": {
-          "$type": "dimension",
-          "$root": {
-            "$value": "{base.typography.letter-spacing.neg-0-02.$root}"
-          },
-          "$extensions": {
-            "new.bezel.app": {
-              "exportName": [
-                "typography-8xl-letter-spacing"
-              ]
-            }
-          }
-        }
-      },
-      "7xl": {
-        "font-family": {
-          "$type": "fontFamily",
-          "$root": {
-            "$value": "{base.typography.font-family.sans.$root}"
-          },
-          "$extensions": {
-            "new.bezel.app": {
-              "exportName": [
-                "typography-7xl-font-family"
-              ]
-            }
-          }
-        },
-        "font-size": {
-          "$type": "dimension",
-          "$root": {
-            "$value": "{base.typography.font-size.7xl.$root}"
-          },
-          "$extensions": {
-            "new.bezel.app": {
-              "exportName": [
-                "typography-7xl-font-size"
-              ]
-            }
-          }
-        },
-        "font-weight": {
-          "$type": "fontWeight",
-          "$root": {
-            "$value": "{base.typography.font-weight.semi-bold.$root}"
-          },
-          "$extensions": {
-            "new.bezel.app": {
-              "exportName": [
-                "typography-7xl-font-weight"
-              ]
-            }
-          }
-        },
-        "line-height": {
-          "$type": "number",
-          "$root": {
-            "$value": "{base.typography.line-height.1-2.$root}"
-          },
-          "$extensions": {
-            "new.bezel.app": {
-              "exportName": [
-                "typography-7xl-line-height"
-              ]
-            }
-          }
-        },
-        "letter-spacing": {
-          "$type": "dimension",
-          "$root": {
-            "$value": "{base.typography.letter-spacing.neg-0-01.$root}"
-          },
-          "$extensions": {
-            "new.bezel.app": {
-              "exportName": [
-                "typography-7xl-letter-spacing"
               ]
             }
           }
@@ -7329,7 +7195,7 @@
         "line-height": {
           "$type": "number",
           "$root": {
-            "$value": "{base.typography.line-height.1-3.$root}"
+            "$value": "{base.typography.line-height.1-2.$root}"
           },
           "$extensions": {
             "new.bezel.app": {
@@ -7342,7 +7208,7 @@
         "letter-spacing": {
           "$type": "dimension",
           "$root": {
-            "$value": "{base.typography.letter-spacing.neg-0-01.$root}"
+            "$value": "{base.typography.letter-spacing.neg-0-02.$root}"
           },
           "$extensions": {
             "new.bezel.app": {
@@ -7396,7 +7262,7 @@
         "line-height": {
           "$type": "number",
           "$root": {
-            "$value": "{base.typography.line-height.1-3.$root}"
+            "$value": "{base.typography.line-height.1-2.$root}"
           },
           "$extensions": {
             "new.bezel.app": {
@@ -7409,7 +7275,7 @@
         "letter-spacing": {
           "$type": "dimension",
           "$root": {
-            "$value": "{base.typography.letter-spacing.0.$root}"
+            "$value": "{base.typography.letter-spacing.neg-0-02.$root}"
           },
           "$extensions": {
             "new.bezel.app": {
@@ -7463,7 +7329,7 @@
         "line-height": {
           "$type": "number",
           "$root": {
-            "$value": "{base.typography.line-height.1-4.$root}"
+            "$value": "{base.typography.line-height.1-2.$root}"
           },
           "$extensions": {
             "new.bezel.app": {
@@ -7476,7 +7342,7 @@
         "letter-spacing": {
           "$type": "dimension",
           "$root": {
-            "$value": "{base.typography.letter-spacing.0.$root}"
+            "$value": "{base.typography.letter-spacing.neg-0-01.$root}"
           },
           "$extensions": {
             "new.bezel.app": {
@@ -7517,7 +7383,7 @@
         "font-weight": {
           "$type": "fontWeight",
           "$root": {
-            "$value": "{base.typography.font-weight.regular.$root}"
+            "$value": "{base.typography.font-weight.semi-bold.$root}"
           },
           "$extensions": {
             "new.bezel.app": {
@@ -7530,7 +7396,7 @@
         "line-height": {
           "$type": "number",
           "$root": {
-            "$value": "{base.typography.line-height.1-5.$root}"
+            "$value": "{base.typography.line-height.1-3.$root}"
           },
           "$extensions": {
             "new.bezel.app": {
@@ -7543,7 +7409,7 @@
         "letter-spacing": {
           "$type": "dimension",
           "$root": {
-            "$value": "{base.typography.letter-spacing.0.$root}"
+            "$value": "{base.typography.letter-spacing.neg-0-01.$root}"
           },
           "$extensions": {
             "new.bezel.app": {
@@ -7584,7 +7450,7 @@
         "font-weight": {
           "$type": "fontWeight",
           "$root": {
-            "$value": "{base.typography.font-weight.regular.$root}"
+            "$value": "{base.typography.font-weight.semi-bold.$root}"
           },
           "$extensions": {
             "new.bezel.app": {
@@ -7597,7 +7463,7 @@
         "line-height": {
           "$type": "number",
           "$root": {
-            "$value": "{base.typography.line-height.1-5.$root}"
+            "$value": "{base.typography.line-height.1-3.$root}"
           },
           "$extensions": {
             "new.bezel.app": {
@@ -7651,7 +7517,7 @@
         "font-weight": {
           "$type": "fontWeight",
           "$root": {
-            "$value": "{base.typography.font-weight.regular.$root}"
+            "$value": "{base.typography.font-weight.semi-bold.$root}"
           },
           "$extensions": {
             "new.bezel.app": {
@@ -7664,7 +7530,7 @@
         "line-height": {
           "$type": "number",
           "$root": {
-            "$value": "{base.typography.line-height.1-5.$root}"
+            "$value": "{base.typography.line-height.1-4.$root}"
           },
           "$extensions": {
             "new.bezel.app": {
@@ -7731,7 +7597,7 @@
         "line-height": {
           "$type": "number",
           "$root": {
-            "$value": "{base.typography.line-height.1-6.$root}"
+            "$value": "{base.typography.line-height.1-5.$root}"
           },
           "$extensions": {
             "new.bezel.app": {
@@ -7755,7 +7621,7 @@
           }
         }
       },
-      "display": {
+      "base": {
         "font-family": {
           "$type": "fontFamily",
           "$root": {
@@ -7764,7 +7630,7 @@
           "$extensions": {
             "new.bezel.app": {
               "exportName": [
-                "typography-display-font-family"
+                "typography-base-font-family"
               ]
             }
           }
@@ -7772,12 +7638,12 @@
         "font-size": {
           "$type": "dimension",
           "$root": {
-            "$value": "{base.typography.font-size.display.$root}"
+            "$value": "{base.typography.font-size.base.$root}"
           },
           "$extensions": {
             "new.bezel.app": {
               "exportName": [
-                "typography-display-font-size"
+                "typography-base-font-size"
               ]
             }
           }
@@ -7785,12 +7651,12 @@
         "font-weight": {
           "$type": "fontWeight",
           "$root": {
-            "$value": "{base.typography.font-weight.semi-bold.$root}"
+            "$value": "{base.typography.font-weight.regular.$root}"
           },
           "$extensions": {
             "new.bezel.app": {
               "exportName": [
-                "typography-display-font-weight"
+                "typography-base-font-weight"
               ]
             }
           }
@@ -7798,12 +7664,12 @@
         "line-height": {
           "$type": "number",
           "$root": {
-            "$value": "{base.typography.line-height.1-05.$root}"
+            "$value": "{base.typography.line-height.1-5.$root}"
           },
           "$extensions": {
             "new.bezel.app": {
               "exportName": [
-                "typography-display-line-height"
+                "typography-base-line-height"
               ]
             }
           }
@@ -7811,12 +7677,146 @@
         "letter-spacing": {
           "$type": "dimension",
           "$root": {
-            "$value": "{base.typography.letter-spacing.neg-0-02.$root}"
+            "$value": "{base.typography.letter-spacing.0.$root}"
           },
           "$extensions": {
             "new.bezel.app": {
               "exportName": [
-                "typography-display-letter-spacing"
+                "typography-base-letter-spacing"
+              ]
+            }
+          }
+        }
+      },
+      "sm": {
+        "font-family": {
+          "$type": "fontFamily",
+          "$root": {
+            "$value": "{base.typography.font-family.sans.$root}"
+          },
+          "$extensions": {
+            "new.bezel.app": {
+              "exportName": [
+                "typography-sm-font-family"
+              ]
+            }
+          }
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$root": {
+            "$value": "{base.typography.font-size.sm.$root}"
+          },
+          "$extensions": {
+            "new.bezel.app": {
+              "exportName": [
+                "typography-sm-font-size"
+              ]
+            }
+          }
+        },
+        "font-weight": {
+          "$type": "fontWeight",
+          "$root": {
+            "$value": "{base.typography.font-weight.regular.$root}"
+          },
+          "$extensions": {
+            "new.bezel.app": {
+              "exportName": [
+                "typography-sm-font-weight"
+              ]
+            }
+          }
+        },
+        "line-height": {
+          "$type": "number",
+          "$root": {
+            "$value": "{base.typography.line-height.1-5.$root}"
+          },
+          "$extensions": {
+            "new.bezel.app": {
+              "exportName": [
+                "typography-sm-line-height"
+              ]
+            }
+          }
+        },
+        "letter-spacing": {
+          "$type": "dimension",
+          "$root": {
+            "$value": "{base.typography.letter-spacing.0.$root}"
+          },
+          "$extensions": {
+            "new.bezel.app": {
+              "exportName": [
+                "typography-sm-letter-spacing"
+              ]
+            }
+          }
+        }
+      },
+      "xs": {
+        "font-family": {
+          "$type": "fontFamily",
+          "$root": {
+            "$value": "{base.typography.font-family.sans.$root}"
+          },
+          "$extensions": {
+            "new.bezel.app": {
+              "exportName": [
+                "typography-xs-font-family"
+              ]
+            }
+          }
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$root": {
+            "$value": "{base.typography.font-size.xs.$root}"
+          },
+          "$extensions": {
+            "new.bezel.app": {
+              "exportName": [
+                "typography-xs-font-size"
+              ]
+            }
+          }
+        },
+        "font-weight": {
+          "$type": "fontWeight",
+          "$root": {
+            "$value": "{base.typography.font-weight.regular.$root}"
+          },
+          "$extensions": {
+            "new.bezel.app": {
+              "exportName": [
+                "typography-xs-font-weight"
+              ]
+            }
+          }
+        },
+        "line-height": {
+          "$type": "number",
+          "$root": {
+            "$value": "{base.typography.line-height.1-6.$root}"
+          },
+          "$extensions": {
+            "new.bezel.app": {
+              "exportName": [
+                "typography-xs-line-height"
+              ]
+            }
+          }
+        },
+        "letter-spacing": {
+          "$type": "dimension",
+          "$root": {
+            "$value": "{base.typography.letter-spacing.0.$root}"
+          },
+          "$extensions": {
+            "new.bezel.app": {
+              "exportName": [
+                "typography-xs-letter-spacing"
               ]
             }
           }

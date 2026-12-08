@@ -6,7 +6,7 @@
   display: flex;
   width: 100%;
   min-height: 100%;
-  font-family: var(--typography-xl-font-family);
+  font-family: var(--typography-sm-font-family);
 }
 
 .tritium-sidebar-inset {
@@ -124,10 +124,10 @@
   height: var(--size-8);
   padding-inline: var(--size-2);
   color: var(--sidebar-foreground);
-  font-size: var(--typography-lg-font-size);
+  font-size: var(--typography-xs-font-size);
   font-weight: var(--font-weight-semi-bold);
-  line-height: var(--typography-lg-line-height);
-  letter-spacing: var(--typography-lg-letter-spacing);
+  line-height: var(--typography-xs-line-height);
+  letter-spacing: var(--typography-xs-letter-spacing);
   opacity: var(--opacity-muted);
   white-space: nowrap;
   transition: opacity var(--tritium-sidebar-duration) cubic-bezier(var(--ease-default));
@@ -180,7 +180,7 @@
 
 .tritium-sidebar__menu-button--size-sm {
   height: var(--size-7);
-  font-size: var(--typography-lg-font-size);
+  font-size: var(--typography-xs-font-size);
 }
 
 .tritium-sidebar__menu-button--size-lg {
@@ -240,7 +240,7 @@
   padding-inline: var(--size-1);
   border-radius: var(--radius-sm);
   color: var(--sidebar-foreground);
-  font-size: var(--typography-lg-font-size);
+  font-size: var(--typography-xs-font-size);
   font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
@@ -282,7 +282,7 @@
   outline: none;
   background: var(--tritium-sidebar-button-bg);
   color: var(--tritium-sidebar-button-fg);
-  font-size: var(--typography-lg-font-size);
+  font-size: var(--typography-xs-font-size);
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;

@@ -24,10 +24,10 @@
   background: var(--popover);
   box-shadow: var(--tritium-modal-shadow);
   color: var(--popover-foreground);
-  font-family: var(--typography-xl-font-family);
-  font-size: var(--typography-xl-font-size);
-  line-height: var(--typography-xl-line-height);
-  letter-spacing: var(--typography-xl-letter-spacing);
+  font-family: var(--typography-sm-font-family);
+  font-size: var(--typography-sm-font-size);
+  line-height: var(--typography-sm-line-height);
+  letter-spacing: var(--typography-sm-letter-spacing);
 }
 
 .tritium-modal--size-sm {

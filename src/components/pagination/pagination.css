@@ -15,7 +15,7 @@
   width: var(--size-10);
   height: var(--size-10);
   color: var(--muted-foreground);
-  font-family: var(--typography-xl-font-family);
-  font-size: var(--typography-xl-font-size);
+  font-family: var(--typography-sm-font-family);
+  font-size: var(--typography-sm-font-size);
   user-select: none;
 }

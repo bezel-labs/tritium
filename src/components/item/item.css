@@ -14,11 +14,11 @@
   border-radius: var(--radius-md);
   background: var(--tritium-item-bg);
   color: var(--foreground);
-  font-family: var(--typography-xl-font-family);
-  font-size: var(--typography-xl-font-size);
-  font-weight: var(--typography-xl-font-weight);
-  line-height: var(--typography-xl-line-height);
-  letter-spacing: var(--typography-xl-letter-spacing);
+  font-family: var(--typography-sm-font-family);
+  font-size: var(--typography-sm-font-size);
+  font-weight: var(--typography-sm-font-weight);
+  line-height: var(--typography-sm-line-height);
+  letter-spacing: var(--typography-sm-letter-spacing);
 }
 
 .tritium-item--outline {
@@ -87,9 +87,9 @@
 
 .tritium-item__description {
   color: var(--muted-foreground);
-  font-size: var(--typography-lg-font-size);
-  line-height: var(--typography-lg-line-height);
-  letter-spacing: var(--typography-lg-letter-spacing);
+  font-size: var(--typography-xs-font-size);
+  line-height: var(--typography-xs-line-height);
+  letter-spacing: var(--typography-xs-letter-spacing);
 }
 
 .tritium-item__actions {

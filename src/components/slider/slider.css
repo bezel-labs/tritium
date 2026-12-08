@@ -10,7 +10,7 @@
   flex-direction: column;
   gap: var(--size-2);
   width: 100%;
-  font-family: var(--typography-xl-font-family);
+  font-family: var(--typography-sm-font-family);
   touch-action: none;
 }
 
@@ -26,9 +26,9 @@
   align-items: baseline;
   justify-content: space-between;
   gap: var(--size-2);
-  font-size: var(--typography-lg-font-size);
-  line-height: var(--typography-lg-line-height);
-  letter-spacing: var(--typography-lg-letter-spacing);
+  font-size: var(--typography-xs-font-size);
+  line-height: var(--typography-xs-line-height);
+  letter-spacing: var(--typography-xs-letter-spacing);
 }
 
 .tritium-slider__label {

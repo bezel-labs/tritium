@@ -6,10 +6,10 @@
   margin: var(--size-0);
   padding: var(--size-0);
   color: var(--muted-foreground);
-  font-family: var(--typography-xl-font-family);
-  font-size: var(--typography-xl-font-size);
-  line-height: var(--typography-xl-line-height);
-  letter-spacing: var(--typography-xl-letter-spacing);
+  font-family: var(--typography-sm-font-family);
+  font-size: var(--typography-sm-font-size);
+  line-height: var(--typography-sm-line-height);
+  letter-spacing: var(--typography-sm-letter-spacing);
   list-style: none;
 }
 

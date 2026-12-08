@@ -10,11 +10,11 @@
   border: var(--border-default) dashed var(--border);
   border-radius: var(--radius-xl);
   color: var(--foreground);
-  font-family: var(--typography-xl-font-family);
-  font-size: var(--typography-xl-font-size);
-  font-weight: var(--typography-xl-font-weight);
-  line-height: var(--typography-xl-line-height);
-  letter-spacing: var(--typography-xl-letter-spacing);
+  font-family: var(--typography-sm-font-family);
+  font-size: var(--typography-sm-font-size);
+  font-weight: var(--typography-sm-font-weight);
+  line-height: var(--typography-sm-line-height);
+  letter-spacing: var(--typography-sm-letter-spacing);
   text-align: center;
   text-wrap: balance;
 }
@@ -47,17 +47,17 @@
 }
 
 .tritium-empty__title {
-  font-size: var(--typography-2xl-font-size);
+  font-size: var(--typography-base-font-size);
   font-weight: var(--font-weight-semi-bold);
-  line-height: var(--typography-2xl-line-height);
-  letter-spacing: var(--typography-2xl-letter-spacing);
+  line-height: var(--typography-base-line-height);
+  letter-spacing: var(--typography-base-letter-spacing);
 }
 
 .tritium-empty__description {
   color: var(--muted-foreground);
-  font-size: var(--typography-lg-font-size);
-  line-height: var(--typography-lg-line-height);
-  letter-spacing: var(--typography-lg-letter-spacing);
+  font-size: var(--typography-xs-font-size);
+  line-height: var(--typography-xs-line-height);
+  letter-spacing: var(--typography-xs-letter-spacing);
 }
 
 .tritium-empty__content {

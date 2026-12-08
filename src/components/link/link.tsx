@@ -5,7 +5,7 @@ import './link.css';
 export type LinkVariant = 'default' | 'muted';
 
 export type LinkProps = ComponentProps<typeof AriaLink> & {
-  /** `muted` is quieter and underlines only on hover, for secondary navigation. */
+  /** `muted` is quieter, with no underline, for secondary navigation; hover changes its color. */
   variant?: LinkVariant;
 };
 

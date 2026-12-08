@@ -9,7 +9,7 @@ const meta = {
   args: { href: '#', children: 'Read the documentation' },
   argTypes: {
     variant: {
-      description: '`muted` is quieter and underlines only on hover.',
+      description: '`muted` is quieter, with no underline; hover changes its color.',
       control: 'inline-radio',
       options: ['default', 'muted'],
     },

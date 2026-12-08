@@ -27,7 +27,7 @@
   flex: none;
   margin-inline-start: var(--size-6);
   color: var(--muted-foreground);
-  font-size: var(--typography-xs-font-size);
+  font-size: var(--typography-xs-font-size, 0.75rem);
   letter-spacing: var(--letter-spacing-0);
 }
 
@@ -49,10 +49,10 @@
 .tritium-menu__header {
   padding: var(--size-1-5) var(--size-2);
   color: var(--muted-foreground);
-  font-size: var(--typography-xs-font-size);
+  font-size: var(--typography-xs-font-size, 0.75rem);
   font-weight: var(--font-weight-semi-bold);
-  line-height: var(--typography-xs-line-height);
-  letter-spacing: var(--typography-xs-letter-spacing);
+  line-height: var(--typography-xs-line-height, calc(1 / 0.75));
+  letter-spacing: var(--typography-xs-letter-spacing, 0em);
 }
 
 .tritium-menu__separator {

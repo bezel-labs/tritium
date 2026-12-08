@@ -26,9 +26,9 @@
   padding: var(--size-0);
   margin-block-end: var(--size-1);
   color: var(--foreground);
-  font-family: var(--typography-sm-font-family);
-  font-size: var(--typography-sm-font-size);
+  font-family: var(--typography-sm-font-family, var(--font-sans));
+  font-size: var(--typography-sm-font-size, 0.875rem);
   font-weight: var(--font-weight-semi-bold);
-  line-height: var(--typography-sm-line-height);
-  letter-spacing: var(--typography-sm-letter-spacing);
+  line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
+  letter-spacing: var(--typography-sm-letter-spacing, 0em);
 }

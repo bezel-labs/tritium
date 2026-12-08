@@ -6,18 +6,18 @@
 
 .tritium-dialog__title {
   margin: var(--size-0);
-  font-size: var(--typography-base-font-size);
+  font-size: var(--typography-base-font-size, 1rem);
   font-weight: var(--font-weight-semi-bold);
-  line-height: var(--typography-base-line-height);
-  letter-spacing: var(--typography-base-letter-spacing);
+  line-height: var(--typography-base-line-height, calc(1.5 / 1));
+  letter-spacing: var(--typography-base-letter-spacing, 0em);
 }
 
 .tritium-dialog__description {
   margin: var(--size-0);
   color: var(--muted-foreground);
-  font-size: var(--typography-xs-font-size);
-  line-height: var(--typography-xs-line-height);
-  letter-spacing: var(--typography-xs-letter-spacing);
+  font-size: var(--typography-xs-font-size, 0.75rem);
+  line-height: var(--typography-xs-line-height, calc(1 / 0.75));
+  letter-spacing: var(--typography-xs-letter-spacing, 0em);
 }
 
 .tritium-dialog__footer {

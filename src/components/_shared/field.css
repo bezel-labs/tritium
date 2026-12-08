@@ -2,15 +2,15 @@
   display: flex;
   flex-direction: column;
   gap: var(--size-1-5);
-  font-family: var(--typography-sm-font-family);
+  font-family: var(--typography-sm-font-family, var(--font-sans));
 }
 
 .tritium-field__label {
   color: var(--foreground);
-  font-size: var(--typography-xs-font-size);
+  font-size: var(--typography-xs-font-size, 0.75rem);
   font-weight: var(--font-weight-semi-bold);
-  line-height: var(--typography-xs-line-height);
-  letter-spacing: var(--typography-xs-letter-spacing);
+  line-height: var(--typography-xs-line-height, calc(1 / 0.75));
+  letter-spacing: var(--typography-xs-letter-spacing, 0em);
 }
 
 /* React Aria sets data-required on the field when isRequired is set. */
@@ -21,18 +21,18 @@
 
 .tritium-field__description {
   color: var(--muted-foreground);
-  font-size: var(--typography-xs-font-size);
-  font-weight: var(--typography-xs-font-weight);
-  line-height: var(--typography-xs-line-height);
-  letter-spacing: var(--typography-xs-letter-spacing);
+  font-size: var(--typography-xs-font-size, 0.75rem);
+  font-weight: var(--typography-xs-font-weight, 400);
+  line-height: var(--typography-xs-line-height, calc(1 / 0.75));
+  letter-spacing: var(--typography-xs-letter-spacing, 0em);
 }
 
 .tritium-field__error {
   color: var(--destructive);
-  font-size: var(--typography-xs-font-size);
-  font-weight: var(--typography-xs-font-weight);
-  line-height: var(--typography-xs-line-height);
-  letter-spacing: var(--typography-xs-letter-spacing);
+  font-size: var(--typography-xs-font-size, 0.75rem);
+  font-weight: var(--typography-xs-font-weight, 400);
+  line-height: var(--typography-xs-line-height, calc(1 / 0.75));
+  letter-spacing: var(--typography-xs-letter-spacing, 0em);
 }
 
 .tritium-field[data-disabled] .tritium-field__label {

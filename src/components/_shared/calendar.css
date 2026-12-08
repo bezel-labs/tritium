@@ -10,10 +10,10 @@
   gap: var(--size-3);
   padding: var(--size-3);
   color: var(--foreground);
-  font-family: var(--typography-sm-font-family);
-  font-size: var(--typography-sm-font-size);
-  line-height: var(--typography-sm-line-height);
-  letter-spacing: var(--typography-sm-letter-spacing);
+  font-family: var(--typography-sm-font-family, var(--font-sans));
+  font-size: var(--typography-sm-font-size, 0.875rem);
+  line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
+  letter-spacing: var(--typography-sm-letter-spacing, 0em);
 }
 
 .tritium-calendar__header {
@@ -26,7 +26,7 @@
 .tritium-calendar__heading {
   flex: 1;
   margin: 0;
-  font-size: var(--typography-sm-font-size);
+  font-size: var(--typography-sm-font-size, 0.875rem);
   font-weight: var(--font-weight-semi-bold);
   text-align: center;
 }
@@ -79,8 +79,8 @@
   width: var(--tritium-calendar-cell-size);
   padding-bottom: var(--size-1);
   color: var(--muted-foreground);
-  font-size: var(--typography-sm-font-size);
-  font-weight: var(--typography-sm-font-weight);
+  font-size: var(--typography-sm-font-size, 0.875rem);
+  font-weight: var(--typography-sm-font-weight, 400);
   text-align: center;
 }
 

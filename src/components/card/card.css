@@ -1,5 +1,5 @@
 .tritium-card {
-  --tritium-card-padding: var(--size-6);
+  --tritium-card-padding: var(--size-4);
 
   box-sizing: border-box;
   display: flex;

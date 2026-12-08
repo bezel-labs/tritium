@@ -16,11 +16,7 @@
   --tritium-link-decoration: none;
 }
 
-/* States */
-
-.tritium-link[data-hovered]:not([data-disabled]) {
-  --tritium-link-decoration: underline;
-}
+/* States: hover changes the color only; links aren't underlined on hover. */
 
 .tritium-link--default[data-hovered]:not([data-disabled]) {
   --tritium-link-fg: var(--primary-hover);

@@ -137,10 +137,6 @@
   background: var(--tritium-button-bg-active);
 }
 
-.tritium-button--link[data-hovered]:not([data-disabled], [data-pending]) {
-  text-decoration: underline;
-}
-
 .tritium-button[data-focus-visible] {
   outline: var(--focus-ring-width) solid var(--ring);
   outline-offset: var(--focus-ring-offset);

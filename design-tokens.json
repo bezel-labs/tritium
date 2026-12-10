@@ -4674,7 +4674,7 @@
         "sans": {
           "$type": "fontFamily",
           "$root": {
-            "$value": "Outfit"
+            "$value": "Montserrat"
           },
           "$extensions": {
             "new.bezel.app": {
@@ -4687,7 +4687,7 @@
         "serif": {
           "$type": "fontFamily",
           "$root": {
-            "$value": "Source Serif 4"
+            "$value": "Crimson Text"
           },
           "$extensions": {
             "new.bezel.app": {
@@ -4700,7 +4700,7 @@
         "mono": {
           "$type": "fontFamily",
           "$root": {
-            "$value": "JetBrains Mono"
+            "$value": "Source Code Pro"
           },
           "$extensions": {
             "new.bezel.app": {
@@ -4936,6 +4936,19 @@
         }
       },
       "line-height": {
+        "1": {
+          "$type": "number",
+          "$root": {
+            "$value": 1
+          },
+          "$extensions": {
+            "new.bezel.app": {
+              "exportName": [
+                "line-height-1"
+              ]
+            }
+          }
+        },
         "$type": "number",
         "1-2": {
           "$type": "number",
@@ -4998,19 +5011,6 @@
             "new.bezel.app": {
               "exportName": [
                 "line-height-1-6"
-              ]
-            }
-          }
-        },
-        "1": {
-          "$type": "number",
-          "$root": {
-            "$value": 1
-          },
-          "$extensions": {
-            "new.bezel.app": {
-              "exportName": [
-                "line-height-1"
               ]
             }
           }
@@ -6317,7 +6317,7 @@
         "default": {
           "$type": "color",
           "$root": {
-            "$value": "{base.color.electric-violet.500.$root}"
+            "$value": "{base.color.digital-blue.500.$root}"
           },
           "$extensions": {
             "new.bezel.app": {
@@ -6766,7 +6766,6 @@
         }
       },
       "chart": {
-        "$type": "color",
         "1": {
           "$type": "color",
           "$root": {
@@ -6886,7 +6885,8 @@
           "dark": {
             "$value": "{base.color.neutral.500.dark}"
           }
-        }
+        },
+        "$type": "color"
       },
       "subtle": {
         "$type": "color",

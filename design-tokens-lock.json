@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "projectId": "e04bf696-308f-4ff8-af3b-a4454b3ec75a",
   "version": "latest",
-  "revision": 17,
+  "revision": 23,
   "tokens": {
     "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
     "base": {
@@ -4679,7 +4679,7 @@
           "sans": {
             "$type": "fontFamily",
             "$root": {
-              "$value": "Outfit"
+              "$value": "Montserrat"
             },
             "$extensions": {
               "new.bezel.app": {
@@ -4692,7 +4692,7 @@
           "serif": {
             "$type": "fontFamily",
             "$root": {
-              "$value": "Source Serif 4"
+              "$value": "Crimson Text"
             },
             "$extensions": {
               "new.bezel.app": {
@@ -4705,7 +4705,7 @@
           "mono": {
             "$type": "fontFamily",
             "$root": {
-              "$value": "JetBrains Mono"
+              "$value": "Source Code Pro"
             },
             "$extensions": {
               "new.bezel.app": {
@@ -6322,7 +6322,7 @@
           "default": {
             "$type": "color",
             "$root": {
-              "$value": "{base.color.electric-violet.500.$root}"
+              "$value": "{base.color.digital-blue.500.$root}"
             },
             "$extensions": {
               "new.bezel.app": {

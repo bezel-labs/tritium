@@ -2,31 +2,9 @@
 
 A React component library built on [React Aria Components](https://react-aria.adobe.com/), plain CSS and [Bezel](https://bezel.new) design tokens, documented in Storybook. The component set is modeled on [shadcn/ui](https://ui.shadcn.com/docs/components).
 
-Tritium is at an early stage (`0.1.0`), so expect breaking changes.
+Tritium is at an early stage (`0.1.x`), so expect breaking changes.
 
-## Quick start
-
-You need Node.js 22.13 or later.
-
-```sh
-git clone https://github.com/bezel-labs/tritium.git
-cd tritium
-npm install
-npm run dev
-```
-
-Storybook opens on http://localhost:6006 with every component, the design token pages and two example pages built with fictional data.
-
-## Scripts
-
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Generate tokens and start Storybook |
-| `npm run build` | Generate tokens and build a static Storybook |
-| `npm run build:lib` | Build the npm package into `dist/` |
-| `npm run lint` | Run ESLint |
-| `npm test` | Run the stories as tests in headless Chromium (first run `npx playwright install chromium`) |
-| `npm run tokens` | Regenerate `src/bezel/` from `design-tokens.json` |
+Browse the components in the live Storybook at https://tritium.bezel.new.
 
 ## Using Tritium in an app
 
@@ -88,6 +66,30 @@ Issues and pull requests are welcome. Run `npm run lint`, `npm run build` and `n
 - Each component lives in `src/components/<kebab-name>/` with its stories, and is exported from `src/index.ts`.
 - Build on React Aria Components where a suitable primitive exists.
 - Use plain CSS with `.tritium-<component>` class names, and token variables for values.
+
+### Development setup
+
+You need Node.js 22.13 or later.
+
+```sh
+git clone https://github.com/bezel-labs/tritium.git
+cd tritium
+npm install
+npm run dev
+```
+
+Storybook opens on http://localhost:6006 with every component, the design token pages and two example pages built with fictional data.
+
+### Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Generate tokens and start Storybook |
+| `npm run build` | Generate tokens and build a static Storybook |
+| `npm run build:lib` | Build the npm package into `dist/` |
+| `npm run lint` | Run ESLint |
+| `npm test` | Run the stories as tests in headless Chromium (first run `npx playwright install chromium`) |
+| `npm run tokens` | Regenerate `src/bezel/` from `design-tokens.json` |
 
 ## License
 

@@ -1,6 +1,5 @@
 {
-  "name": "tritium",
-  "private": true,
+  "name": "@bezel-labs/tritium",
   "version": "0.1.0",
   "description": "React component library built on React Aria Components, plain CSS and Bezel design tokens.",
   "license": "MIT",
@@ -12,39 +11,54 @@
     "node": ">=22.13"
   },
   "type": "module",
-  "main": "./src/index.ts",
-  "types": "./src/index.ts",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./src/index.ts",
-      "default": "./src/index.ts"
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
     },
-    "./variables.css": "./src/bezel/variables.css"
+    "./variables.css": "./dist/variables.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "dev": "npm run tokens && storybook dev -p 6006",
     "build": "npm run tokens && storybook build",
     "lint": "eslint .",
     "test": "npm run tokens && vitest run",
-    "tokens": "bezel build"
+    "tokens": "bezel build",
+    "build:lib": "npm run tokens && vite build -c vite.config.lib.ts && tsc -p tsconfig.lib.json && cp src/bezel/variables.css dist/variables.css",
+    "prepublishOnly": "npm run lint && npm test && npm run build:lib"
   },
   "dependencies": {
-    "@bezel-labs/crystal": "^1.0.0",
-    "@bezel-labs/loupe": "^0.2.0",
-    "@internationalized/date": "^3.12.4",
     "@tanstack/react-table": "^9.3.1",
     "embla-carousel-react": "^8.6.0",
     "input-otp": "^1.5.0",
-    "react": "^19.2.8",
-    "react-aria-components": "^1.22.1",
-    "react-dom": "^19.2.8",
     "react-resizable-panels": "^4.14.6",
     "recharts": "^3.10.1"
   },
+  "peerDependencies": {
+    "@internationalized/date": "^3.12.0",
+    "react": "^19.0.0",
+    "react-aria-components": "^1.22.0",
+    "react-dom": "^19.0.0"
+  },
   "devDependencies": {
     "@bezel-labs/bezel-kit": "^0.13.0",
+    "@bezel-labs/crystal": "^1.0.0",
+    "@bezel-labs/loupe": "^0.2.0",
     "@chromatic-com/storybook": "^5.4.0",
     "@eslint/js": "^10.0.1",
+    "@internationalized/date": "^3.12.4",
     "@storybook/addon-a11y": "^10.6.1",
     "@storybook/addon-docs": "^10.6.1",
     "@storybook/addon-mcp": "^10.6.1",
@@ -62,6 +76,9 @@
     "eslint-plugin-storybook": "^10.6.1",
     "globals": "^17.12.0",
     "playwright": "^1.64.0",
+    "react": "^19.2.8",
+    "react-aria-components": "^1.22.1",
+    "react-dom": "^19.2.8",
     "storybook": "^10.6.1",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.69.0",

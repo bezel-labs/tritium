@@ -1,3 +1,11 @@
+## [0.2.0](https://github.com/bezel-labs/tritium/compare/v0.1.1...v0.2.0) (2026-12-11)
+
+### Features
+
+* Turborepo monorepo, Next.js docs site, and borderless component defaults ([af395c0](https://github.com/bezel-labs/tritium/commit/af395c00ea2ff172a33195ec9302d70b7c6a2c7d))
+* Turborepo monorepo, Next.js docs site, and borderless component defaults ([9c51cda](https://github.com/bezel-labs/tritium/commit/9c51cdadbaec256ec446c06803d547733984d119))
+* Turborepo monorepo, Next.js docs site, and borderless component defaults ([7451be2](https://github.com/bezel-labs/tritium/commit/7451be2cbcfc25a7fb4e833930e2477cbaf6bda0))
+
 ## [0.1.1](https://github.com/bezel-labs/tritium/compare/v0.1.0...v0.1.1) (2026-12-11)
 
 ### Bug Fixes

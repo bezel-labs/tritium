@@ -1,0 +1,10 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "build": { "dependsOn": ["@bezel-labs/tritium#build"] },
+    "dev": { "dependsOn": ["@bezel-labs/tritium#build"] },
+    "lint": { "dependsOn": ["@bezel-labs/tritium#build"] },
+    "typecheck": { "dependsOn": ["@bezel-labs/tritium#build"] }
+  }
+}

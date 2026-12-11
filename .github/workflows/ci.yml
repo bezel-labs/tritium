@@ -19,10 +19,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # The Storybook story tests run in Chromium.
       - run: npx playwright install --with-deps chromium
-      # src/bezel/ is generated and gitignored; tsc needs it.
-      - run: npm run tokens
-      - run: npm run lint
-      - run: npx tsc -b
-      - run: npm test
-      - run: npm run build:lib
+      # Builds the library first (each task depends on ^build), then lints, typechecks, tests
+      # and builds Storybook and the Next.js site.
+      - run: npx turbo run lint typecheck test build

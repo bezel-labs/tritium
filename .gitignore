@@ -30,9 +30,11 @@ CLAUDE.local.md
 *storybook.log
 storybook-static
 
-# bezel:start (generated — do not edit)
-/src/bezel/variables.css
-/src/bezel/contexts.ts
-/src/bezel/fonts.ts
-/.bezel/sync.json
-# bezel:end
+# Turborepo and Next.js
+.turbo
+.next
+next-env.d.ts
+*.tsbuildinfo
+
+# Third-party reference screenshots (design inspiration, never shipped)
+apps/site/.impeccable/reference/

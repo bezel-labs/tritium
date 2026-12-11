@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "projectId": "e04bf696-308f-4ff8-af3b-a4454b3ec75a",
   "version": "latest",
-  "revision": 30,
+  "revision": 31,
   "tokens": {
     "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
     "base": {
@@ -6725,7 +6725,7 @@
                   0,
                   0
                 ],
-                "alpha": 0.5
+                "alpha": 0.75
               }
             },
             "$extensions": {

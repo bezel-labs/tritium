@@ -46,6 +46,10 @@ export default defineConfig({
         preserveModules: true,
         preserveModulesRoot: 'src',
         entryFileNames: '[name].js',
+        // Components use hooks and browser APIs. Marking every file as client
+        // code lets React Server Components frameworks (Next.js App Router)
+        // render them from server components.
+        banner: "'use client';",
       },
     },
   },

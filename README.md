@@ -1,10 +1,10 @@
 # Tritium
 
+**Live preview:** [tritium.bezel.new](https://tritium.bezel.new)
+
 A React component library built on [React Aria Components](https://react-aria.adobe.com/), plain CSS and [Bezel](https://bezel.new) design tokens, documented in Storybook. The component set is modeled on [shadcn/ui](https://ui.shadcn.com/docs/components).
 
 Tritium is at an early stage (`0.1.x`), so expect breaking changes.
-
-Browse the components in the live Storybook at https://tritium.bezel.new.
 
 ## Using Tritium in an app
 

@@ -1,0 +1,566 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T20:24:13.000Z",
+  "title": "Design System: Tritium",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Bezel Electric Blue",
+        "canonical": "oklch(0.6062 0.2076 263.803)",
+        "tonalRamp": [
+          "oklch(0.15 0.1038 263.803)",
+          "oklch(0.25 0.1730 263.803)",
+          "oklch(0.35 0.2076 263.803)",
+          "oklch(0.45 0.2076 263.803)",
+          "oklch(0.6 0.2076 263.803)",
+          "oklch(0.75 0.2076 263.803)",
+          "oklch(0.88 0.0996 263.803)",
+          "oklch(0.95 0.0415 263.803)"
+        ]
+      },
+      "primary-foreground": {
+        "role": "primary",
+        "displayName": "Primary Foreground",
+        "canonical": "oklch(0.9897 0.0041 301.839)",
+        "tonalRamp": [
+          "oklch(0.15 0.0021 301.839)",
+          "oklch(0.25 0.0034 301.839)",
+          "oklch(0.35 0.0041 301.839)",
+          "oklch(0.45 0.0041 301.839)",
+          "oklch(0.6 0.0041 301.839)",
+          "oklch(0.75 0.0041 301.839)",
+          "oklch(0.88 0.0020 301.839)",
+          "oklch(0.95 0.0008 301.839)"
+        ]
+      },
+      "secondary": {
+        "role": "secondary",
+        "displayName": "Acid Lime",
+        "canonical": "oklch(0.8706 0.2092 128.321)",
+        "tonalRamp": [
+          "oklch(0.15 0.1046 128.321)",
+          "oklch(0.25 0.1743 128.321)",
+          "oklch(0.35 0.2092 128.321)",
+          "oklch(0.45 0.2092 128.321)",
+          "oklch(0.6 0.2092 128.321)",
+          "oklch(0.75 0.2092 128.321)",
+          "oklch(0.88 0.1004 128.321)",
+          "oklch(0.95 0.0418 128.321)"
+        ]
+      },
+      "tertiary": {
+        "role": "tertiary",
+        "displayName": "Leaf Green",
+        "canonical": "oklch(0.8713 0.2389 136.525)",
+        "tonalRamp": [
+          "oklch(0.15 0.1195 136.525)",
+          "oklch(0.25 0.1991 136.525)",
+          "oklch(0.35 0.2389 136.525)",
+          "oklch(0.45 0.2389 136.525)",
+          "oklch(0.6 0.2389 136.525)",
+          "oklch(0.75 0.2389 136.525)",
+          "oklch(0.88 0.1147 136.525)",
+          "oklch(0.95 0.0478 136.525)"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Lavender Paper",
+        "canonical": "oklch(0.9897 0.0041 301.839)",
+        "tonalRamp": [
+          "oklch(0.15 0.0150 301.8)",
+          "oklch(0.25 0.0250 301.8)",
+          "oklch(0.35 0.0300 301.8)",
+          "oklch(0.45 0.0300 301.8)",
+          "oklch(0.6 0.0300 301.8)",
+          "oklch(0.75 0.0300 301.8)",
+          "oklch(0.88 0.0144 301.8)",
+          "oklch(0.95 0.0060 301.8)"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Violet Ink",
+        "canonical": "oklch(0.1846 0.0639 296.339)",
+        "tonalRamp": [
+          "oklch(0.15 0.0319 296.339)",
+          "oklch(0.25 0.0532 296.339)",
+          "oklch(0.35 0.0639 296.339)",
+          "oklch(0.45 0.0639 296.339)",
+          "oklch(0.6 0.0639 296.339)",
+          "oklch(0.75 0.0639 296.339)",
+          "oklch(0.88 0.0307 296.339)",
+          "oklch(0.95 0.0128 296.339)"
+        ]
+      },
+      "surface-subtle": {
+        "role": "neutral",
+        "displayName": "Raised Sheet",
+        "canonical": "oklch(0.9607 0.006 301.651)",
+        "tonalRamp": [
+          "oklch(0.15 0.0150 301.6)",
+          "oklch(0.25 0.0250 301.6)",
+          "oklch(0.35 0.0300 301.6)",
+          "oklch(0.45 0.0300 301.6)",
+          "oklch(0.6 0.0300 301.6)",
+          "oklch(0.75 0.0300 301.6)",
+          "oklch(0.88 0.0144 301.6)",
+          "oklch(0.95 0.0060 301.6)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Lilac Mist",
+        "canonical": "oklch(0.9252 0.0083 301.539)",
+        "tonalRamp": [
+          "oklch(0.15 0.0150 301.5)",
+          "oklch(0.25 0.0250 301.5)",
+          "oklch(0.35 0.0300 301.5)",
+          "oklch(0.45 0.0300 301.5)",
+          "oklch(0.6 0.0300 301.5)",
+          "oklch(0.75 0.0300 301.5)",
+          "oklch(0.88 0.0144 301.5)",
+          "oklch(0.95 0.0060 301.5)"
+        ]
+      },
+      "accent-active": {
+        "role": "neutral",
+        "displayName": "Pressed Lilac",
+        "canonical": "oklch(0.8595 0.0127 301.372)",
+        "tonalRamp": [
+          "oklch(0.15 0.0150 301.4)",
+          "oklch(0.25 0.0250 301.4)",
+          "oklch(0.35 0.0300 301.4)",
+          "oklch(0.45 0.0300 301.4)",
+          "oklch(0.6 0.0300 301.4)",
+          "oklch(0.75 0.0300 301.4)",
+          "oklch(0.88 0.0144 301.4)",
+          "oklch(0.95 0.0060 301.4)"
+        ]
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "oklch(0.5854 0.0297 302.268)",
+        "tonalRamp": [
+          "oklch(0.15 0.0149 302.268)",
+          "oklch(0.25 0.0248 302.268)",
+          "oklch(0.35 0.0297 302.268)",
+          "oklch(0.45 0.0297 302.268)",
+          "oklch(0.6 0.0297 302.268)",
+          "oklch(0.75 0.0297 302.268)",
+          "oklch(0.88 0.0143 302.268)",
+          "oklch(0.95 0.0059 302.268)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(0.7923 0.0159 302.579)",
+        "tonalRamp": [
+          "oklch(0.15 0.0080 302.579)",
+          "oklch(0.25 0.0133 302.579)",
+          "oklch(0.35 0.0159 302.579)",
+          "oklch(0.45 0.0159 302.579)",
+          "oklch(0.6 0.0159 302.579)",
+          "oklch(0.75 0.0159 302.579)",
+          "oklch(0.88 0.0076 302.579)",
+          "oklch(0.95 0.0032 302.579)"
+        ]
+      },
+      "ring": {
+        "role": "neutral",
+        "displayName": "Ring",
+        "canonical": "oklch(0.724 0.0207 302.14)",
+        "tonalRamp": [
+          "oklch(0.15 0.0103 302.14)",
+          "oklch(0.25 0.0173 302.14)",
+          "oklch(0.35 0.0207 302.14)",
+          "oklch(0.45 0.0207 302.14)",
+          "oklch(0.6 0.0207 302.14)",
+          "oklch(0.75 0.0207 302.14)",
+          "oklch(0.88 0.0099 302.14)",
+          "oklch(0.95 0.0041 302.14)"
+        ]
+      },
+      "overlay": {
+        "role": "neutral",
+        "displayName": "Overlay",
+        "canonical": "oklch(0 0 0 / 0.5)"
+      },
+      "selection": {
+        "role": "neutral",
+        "displayName": "Selection",
+        "canonical": "oklch(0.5413 0.2466 293.017 / 0.3)"
+      },
+      "dark-background": {
+        "role": "neutral",
+        "displayName": "Midnight Violet",
+        "canonical": "oklch(0.1439 0.0395 297.613)",
+        "tonalRamp": [
+          "oklch(0.15 0.0198 297.613)",
+          "oklch(0.25 0.0329 297.613)",
+          "oklch(0.35 0.0395 297.613)",
+          "oklch(0.45 0.0395 297.613)",
+          "oklch(0.6 0.0395 297.613)",
+          "oklch(0.75 0.0395 297.613)",
+          "oklch(0.88 0.0190 297.613)",
+          "oklch(0.95 0.0079 297.613)"
+        ]
+      },
+      "dark-foreground": {
+        "role": "neutral",
+        "displayName": "Near-White",
+        "canonical": "oklch(0.9973 0.0013 287.34)",
+        "tonalRamp": [
+          "oklch(0.15 0.0100 287.34)",
+          "oklch(0.25 0.0167 287.34)",
+          "oklch(0.35 0.0200 287.34)",
+          "oklch(0.45 0.0200 287.34)",
+          "oklch(0.6 0.0200 287.34)",
+          "oklch(0.75 0.0200 287.34)",
+          "oklch(0.88 0.0096 287.34)",
+          "oklch(0.95 0.0040 287.34)"
+        ]
+      },
+      "dark-surface-subtle": {
+        "role": "neutral",
+        "displayName": "Raised Sheet (dark)",
+        "canonical": "oklch(0.189 0.0356 297.942)",
+        "tonalRamp": [
+          "oklch(0.15 0.0178 297.942)",
+          "oklch(0.25 0.0297 297.942)",
+          "oklch(0.35 0.0356 297.942)",
+          "oklch(0.45 0.0356 297.942)",
+          "oklch(0.6 0.0356 297.942)",
+          "oklch(0.75 0.0356 297.942)",
+          "oklch(0.88 0.0171 297.942)",
+          "oklch(0.95 0.0071 297.942)"
+        ]
+      },
+      "dark-muted": {
+        "role": "neutral",
+        "displayName": "Lilac Mist (dark)",
+        "canonical": "oklch(0.2441 0.0307 298.46)",
+        "tonalRamp": [
+          "oklch(0.15 0.0154 298.46)",
+          "oklch(0.25 0.0256 298.46)",
+          "oklch(0.35 0.0307 298.46)",
+          "oklch(0.45 0.0307 298.46)",
+          "oklch(0.6 0.0307 298.46)",
+          "oklch(0.75 0.0307 298.46)",
+          "oklch(0.88 0.0147 298.46)",
+          "oklch(0.95 0.0061 298.46)"
+        ]
+      },
+      "dark-accent-active": {
+        "role": "neutral",
+        "displayName": "Pressed Lilac (dark)",
+        "canonical": "oklch(0.3325 0.0269 300.206)",
+        "tonalRamp": [
+          "oklch(0.15 0.0135 300.206)",
+          "oklch(0.25 0.0224 300.206)",
+          "oklch(0.35 0.0269 300.206)",
+          "oklch(0.45 0.0269 300.206)",
+          "oklch(0.6 0.0269 300.206)",
+          "oklch(0.75 0.0269 300.206)",
+          "oklch(0.88 0.0129 300.206)",
+          "oklch(0.95 0.0054 300.206)"
+        ]
+      },
+      "dark-muted-foreground": {
+        "role": "neutral",
+        "displayName": "Muted Ink (dark)",
+        "canonical": "oklch(0.6488 0.0136 301.238)",
+        "tonalRamp": [
+          "oklch(0.15 0.0068 301.238)",
+          "oklch(0.25 0.0113 301.238)",
+          "oklch(0.35 0.0136 301.238)",
+          "oklch(0.45 0.0136 301.238)",
+          "oklch(0.6 0.0136 301.238)",
+          "oklch(0.75 0.0136 301.238)",
+          "oklch(0.88 0.0065 301.238)",
+          "oklch(0.95 0.0027 301.238)"
+        ]
+      },
+      "dark-border": {
+        "role": "neutral",
+        "displayName": "Hairline (dark)",
+        "canonical": "oklch(0.4178 0.0219 299.532)",
+        "tonalRamp": [
+          "oklch(0.15 0.0109 299.532)",
+          "oklch(0.25 0.0182 299.532)",
+          "oklch(0.35 0.0219 299.532)",
+          "oklch(0.45 0.0219 299.532)",
+          "oklch(0.6 0.0219 299.532)",
+          "oklch(0.75 0.0219 299.532)",
+          "oklch(0.88 0.0105 299.532)",
+          "oklch(0.95 0.0044 299.532)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero \"Tritium\" wordmark only, on its own full-width hero row, filled with the Bezel gradient image; decorative, aria-hidden."
+      },
+      "headline-lg": {
+        "displayName": "Headline Large",
+        "purpose": "Doc H1 and closing-panel title (--text-9xl)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Landing section titles and the hero H1 (first line regular, second line semibold) (--text-8xl)."
+      },
+      "headline-sm": {
+        "displayName": "Headline Small",
+        "purpose": "Doc H2 anchors (--text-7xl)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel and principle titles, doc H3, the contrast ratio figure (--text-4xl)."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Doc lead, closing-panel paragraph, header wordmark (--text-3xl)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text; max 70ch in docs, line-height 1.7 there (--text-2xl)."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Nav, pills, panel copy, TOC, meta line (--text-xl)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Small pills, doc chips, code labels, swatch names, footer (--text-lg)."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Code blocks, inline code and code-block labels (--font-mono)."
+      }
+    },
+    "contexts": {
+      "default": ":root",
+      "dark": ".dark",
+      "source": "packages/tritium/src/bezel/variables.css (generated by Bezel; edit design-tokens.json, never this file)"
+    },
+    "shadows": [
+      {
+        "name": "float",
+        "value": "0 24px 48px -24px var(--overlay), 0 2px 6px -2px var(--overlay)",
+        "purpose": "Hero token cards floating over the page."
+      },
+      {
+        "name": "fan",
+        "value": "0 32px 64px -24px var(--overlay)",
+        "purpose": "Rotated live cards in the closing panel."
+      },
+      {
+        "name": "swatch-hairline",
+        "value": "inset 0 0 0 var(--border-default) var(--border)",
+        "purpose": "Keeps pale swatch chips visible on light grounds."
+      }
+    ],
+    "motion": [
+      {
+        "name": "site-ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All site transitions and the hero settle (--ease-out-expo)."
+      },
+      {
+        "name": "duration-fast",
+        "value": "150ms",
+        "purpose": "Hover color, fill and press transitions (--duration-fast)."
+      },
+      {
+        "name": "press",
+        "value": "transform: scale(0.97)",
+        "purpose": "Pill pressed state."
+      },
+      {
+        "name": "arrow-nudge",
+        "value": "translateX(3px)",
+        "purpose": "Arrow-link icon on hover."
+      },
+      {
+        "name": "hero-settle",
+        "value": "1.1s; from translateY(32px) scale(0.97) blur(6px) to rest; delay index * 110ms + 120ms; opacity stays 1",
+        "purpose": "The single staggered entrance of the four hero cards; disabled under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "header-pill",
+        "value": "520px"
+      },
+      {
+        "name": "sm",
+        "value": "720px"
+      },
+      {
+        "name": "menu",
+        "value": "768px"
+      },
+      {
+        "name": "nav",
+        "value": "1024px"
+      },
+      {
+        "name": "toc",
+        "value": "1240px"
+      },
+      {
+        "name": "hero",
+        "value": "1280px"
+      }
+    ],
+    "layout": {
+      "headerHeight": "56px (--size-14)",
+      "docColumn": "46rem",
+      "tocRail": "208px (--size-52)",
+      "bandMaxWidth": "76rem",
+      "hero": "Three-column grid (minmax(--size-72,1fr) / minmax(0,36rem) / minmax(--size-72,1fr)), align-items start, padding-block --size-10 / --size-20. Wordmark spans grid-column 1 / -1, centered, margin-bottom --size-2; both card stacks start level under it beside the centre column. Under 1280px: one column, order wordmark, centre, stacks.",
+      "heroGlow": "Pixel raster plate, inset 40% -10% 4%, masked top and bottom; opacity 0.55 in dark, 0.28 in light.",
+      "bento": "3 columns, rows stretch; areas intro/components/palette over themes/agent/palette. 2 columns under 1280px, 1 under 720px.",
+      "paletteRamps": "sky-blue, emerald-green, electric-violet, deep-orange, hot-pink, lime-green at 100/300/500/700/900"
+    }
+  },
+  "components": [
+    {
+      "name": "Solid Pill",
+      "kind": "button",
+      "refersTo": "pill-solid",
+      "description": "Inverted-ink pill for the single primary action in a group (\"Get started\").",
+      "html": "<a class=\"ds-pill-solid\" href=\"#\">Get started</a>",
+      "css": ".ds-pill-solid { display: inline-flex; align-items: center; gap: var(--size-1-5); height: var(--size-10); padding-inline: var(--size-5); border: 0; border-radius: var(--radius-full); font-family: var(--font-sans); font-size: var(--text-xl); font-weight: var(--font-weight-semi-bold); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--duration-fast) cubic-bezier(var(--ease-out-expo)), transform var(--duration-fast) cubic-bezier(var(--ease-out-expo)); background: var(--foreground); color: var(--background); } .ds-pill-solid:hover { background: var(--muted-foreground); } .ds-pill-solid:active { transform: scale(0.97); } .ds-pill-solid:focus-visible { outline: var(--focus-ring-width) solid var(--ring); outline-offset: var(--focus-ring-offset); }"
+    },
+    {
+      "name": "Quiet Pill",
+      "kind": "button",
+      "refersTo": "pill",
+      "description": "Muted pill for secondary site actions (\"Browse components\", Storybook).",
+      "html": "<a class=\"ds-pill\" href=\"#\">Browse components</a>",
+      "css": ".ds-pill { display: inline-flex; align-items: center; gap: var(--size-1-5); height: var(--size-10); padding-inline: var(--size-5); border: 0; border-radius: var(--radius-full); font-family: var(--font-sans); font-size: var(--text-xl); font-weight: var(--font-weight-semi-bold); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--duration-fast) cubic-bezier(var(--ease-out-expo)), transform var(--duration-fast) cubic-bezier(var(--ease-out-expo)); background: var(--muted); color: var(--foreground); } .ds-pill:hover { background: var(--accent-active); } .ds-pill:active { transform: scale(0.97); } .ds-pill:focus-visible { outline: var(--focus-ring-width) solid var(--ring); outline-offset: var(--focus-ring-offset); }"
+    },
+    {
+      "name": "Arrow Link",
+      "kind": "button",
+      "refersTo": "pill",
+      "description": "Inline action inside panels and principles; a 14px authored arrow SVG slides on hover.",
+      "html": "<a class=\"ds-arrow-link\" href=\"#\">Browse components <svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8h10M9 4l4 4-4 4\"/></svg></a>",
+      "css": ".ds-arrow-link { display: inline-flex; gap: var(--size-1); color: var(--foreground); font-family: var(--font-sans); font-size: var(--text-xl); font-weight: var(--font-weight-semi-bold); text-decoration: none; border-radius: var(--radius-xs); } .ds-arrow-link svg { align-self: center; transition: transform var(--duration-fast) cubic-bezier(var(--ease-out-expo)); } .ds-arrow-link:hover svg { transform: translateX(3px); } .ds-arrow-link:focus-visible { outline: var(--focus-ring-width) solid var(--ring); outline-offset: var(--focus-ring-offset); }"
+    },
+    {
+      "name": "Header Nav",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Centered pill links in the sticky header; current page in ink and semibold.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link\" aria-current=\"page\" href=\"#\">Docs</a><a class=\"ds-nav-link\" href=\"#\">Foundations</a><a class=\"ds-nav-link\" href=\"#\">Components</a></nav>",
+      "css": ".ds-nav { display: flex; gap: var(--size-1); background: var(--background); padding: var(--size-2); } .ds-nav-link { padding: var(--size-1-5) var(--size-3); border-radius: var(--radius-full); color: var(--muted-foreground); font-family: var(--font-sans); font-size: var(--text-xl); text-decoration: none; transition: color var(--duration-fast) cubic-bezier(var(--ease-out-expo)); } .ds-nav-link:hover, .ds-nav-link[aria-current=\"page\"] { color: var(--foreground); } .ds-nav-link[aria-current=\"page\"] { font-weight: var(--font-weight-semi-bold); } .ds-nav-link:focus-visible { outline: var(--focus-ring-width) solid var(--ring); outline-offset: var(--focus-ring-offset); }"
+    },
+    {
+      "name": "Doc Chip",
+      "kind": "chip",
+      "refersTo": "pill-sm",
+      "description": "Small muted pill linking a component page to Storybook or source.",
+      "html": "<a class=\"ds-chip\" href=\"#\">Storybook</a>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: var(--size-1); height: var(--size-8); padding-inline: var(--size-3-5); border-radius: var(--radius-full); background: var(--muted); color: var(--foreground); font-family: var(--font-sans); font-size: var(--text-lg); font-weight: var(--font-weight-semi-bold); text-decoration: none; } .ds-chip:hover { background: var(--border); } .ds-chip:focus-visible { outline: var(--focus-ring-width) solid var(--ring); outline-offset: var(--focus-ring-offset); }"
+    },
+    {
+      "name": "Bento Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Muted panel on the raised sheet: title, muted copy, arrow link, then a live demo set directly on the panel (no inner box), pinned to the bottom.",
+      "html": "<div class=\"ds-sheet\"><article class=\"ds-panel\"><div><h3>Foundations, straight from the token file</h3><p>Colors, type, spacing, radius and borders, each read live from the page.</p><a href=\"#\">Explore <svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8h10M9 4l4 4-4 4\"/></svg></a></div><div class=\"ds-panel__demo\"><div class=\"ds-palette\"><span style=\"background:var(--sky-blue-100)\"></span><span style=\"background:var(--sky-blue-300)\"></span><span style=\"background:var(--sky-blue-500)\"></span><span style=\"background:var(--sky-blue-700)\"></span><span style=\"background:var(--sky-blue-900)\"></span><span style=\"background:var(--hot-pink-100)\"></span><span style=\"background:var(--hot-pink-300)\"></span><span style=\"background:var(--hot-pink-500)\"></span><span style=\"background:var(--hot-pink-700)\"></span><span style=\"background:var(--hot-pink-900)\"></span></div></div></article></div>",
+      "css": ".ds-sheet { padding: var(--size-10); border-radius: var(--radius-4xl) var(--radius-4xl) 0 0; background: var(--surface-subtle); } .ds-panel { display: flex; flex-direction: column; gap: var(--size-8); padding: var(--size-8); border-radius: var(--radius-3xl); background: var(--muted); color: var(--foreground); font-family: var(--font-sans); } .ds-panel h3 { margin: 0; font-size: var(--text-4xl); line-height: 1.3; font-weight: var(--font-weight-semi-bold); } .ds-panel p { margin: var(--size-2) 0 var(--size-4); color: var(--muted-foreground); font-size: var(--text-xl); line-height: 1.6; } .ds-panel a { display: inline-flex; gap: var(--size-1); align-items: center; color: var(--foreground); font-size: var(--text-xl); font-weight: var(--font-weight-semi-bold); text-decoration: none; } .ds-panel a svg { transition: transform var(--duration-fast) cubic-bezier(var(--ease-out-expo)); } .ds-panel a:hover svg { transform: translateX(3px); } .ds-panel a:focus-visible { outline: var(--focus-ring-width) solid var(--ring); outline-offset: var(--focus-ring-offset); } .ds-panel__demo { margin-top: auto; } .ds-palette { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--size-2); } .ds-palette span { min-height: var(--size-10); border-radius: var(--radius-lg); }"
+    },
+    {
+      "name": "Code Block",
+      "kind": "custom",
+      "refersTo": "code-block",
+      "description": "Labelled reading surface: mono label bar over a hairline, then code.",
+      "html": "<div class=\"ds-code\"><div class=\"ds-code__bar\"><span>Terminal</span><button type=\"button\">Copy</button></div><pre>npm install @bezel-labs/tritium</pre></div>",
+      "css": ".ds-code { border: var(--border-default) solid var(--border); border-radius: var(--radius-xl); background: var(--surface-subtle); color: var(--foreground); font-size: var(--text-xl); overflow: hidden; } .ds-code__bar { display: flex; align-items: center; justify-content: space-between; padding: var(--size-1) var(--size-1) var(--size-1) var(--size-4); border-bottom: var(--border-default) solid var(--border); color: var(--muted-foreground); font-family: var(--font-mono); font-size: var(--text-lg); } .ds-code__bar button { border: 0; background: transparent; color: var(--muted-foreground); font: inherit; padding: var(--size-1-5) var(--size-2); border-radius: var(--radius-sm); cursor: pointer; } .ds-code__bar button:hover { background: var(--muted); color: var(--foreground); } .ds-code__bar button:focus-visible { outline: var(--focus-ring-width) solid var(--ring); outline-offset: var(--focus-ring-offset); } .ds-code pre { margin: 0; padding: var(--size-4); font-family: var(--font-mono); line-height: 1.7; }"
+    },
+    {
+      "name": "On This Page Rail",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "\"On this page\" title over a hairline rail; the current section gets a 2px ink marker.",
+      "html": "<nav class=\"ds-toc-wrap\" aria-label=\"On this page\"><p class=\"ds-toc-title\">On this page</p><ul class=\"ds-toc\"><li><a href=\"#\">Installation</a></li><li><a aria-current=\"location\" href=\"#\">Theming</a></li><li><a href=\"#\">Contexts</a></li></ul></nav>",
+      "css": ".ds-toc-title { margin: 0 0 var(--size-3); font-family: var(--font-sans); font-size: var(--text-xl); font-weight: var(--font-weight-semi-bold); color: var(--foreground); } .ds-toc { margin: 0; padding: 0; list-style: none; border-inline-start: var(--border-default) solid var(--border); font-family: var(--font-sans); font-size: var(--text-xl); } .ds-toc a { display: block; margin-inline-start: -1px; padding: var(--size-1-5) 0 var(--size-1-5) var(--size-4); border-inline-start: 2px solid transparent; color: var(--muted-foreground); text-decoration: none; transition: color var(--duration-fast) cubic-bezier(var(--ease-out-expo)), border-color var(--duration-fast) cubic-bezier(var(--ease-out-expo)); } .ds-toc a:hover { color: var(--foreground); } .ds-toc a[aria-current=\"location\"] { color: var(--foreground); border-inline-start-color: var(--foreground); font-weight: var(--font-weight-semi-bold); } .ds-toc a:focus-visible { outline: var(--focus-ring-width) solid var(--ring); outline-offset: var(--focus-ring-offset); }"
+    },
+    {
+      "name": "Principle Icon Tile",
+      "kind": "custom",
+      "refersTo": "icon-tile",
+      "description": "40px rounded square filled with a semantic tone, marking each principle.",
+      "html": "<span class=\"ds-tile\" data-tone=\"primary\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"6\"/></svg></span><span class=\"ds-tile\" data-tone=\"secondary\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"12\" height=\"12\" rx=\"2\"/></svg></span><span class=\"ds-tile\" data-tone=\"foreground\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 10h12\"/></svg></span>",
+      "css": ".ds-tile { display: inline-grid; place-items: center; width: var(--size-10); height: var(--size-10); margin-inline-end: var(--size-2); border-radius: var(--radius-lg); } .ds-tile[data-tone=\"primary\"] { background: var(--primary); color: var(--primary-foreground); } .ds-tile[data-tone=\"secondary\"] { background: var(--secondary); color: var(--secondary-foreground); } .ds-tile[data-tone=\"tertiary\"] { background: var(--tertiary); color: var(--tertiary-foreground); } .ds-tile[data-tone=\"foreground\"] { background: var(--foreground); color: var(--background); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Living Specimen",
+    "overview": "The site is the library running on its own tokens. Every card, toggle, badge and meter a visitor sees is a working @bezel-labs/tritium component wired to Bezel CSS variables, so flipping the context in the header (or in the hero's Context card) re-dresses the whole page at once. The composition takes its layout and feel from astryx.atmeta.com as inspiration only; nothing is imported from it. Components, code, assets and copy are all Tritium's own.\n\nThe ground is a quiet, violet-tinted neutral that reads as paper in the default context and as midnight in dark. Depth comes from stepping tones, not from lines or shadows: the page ground, a raised surface-subtle sheet with very round top corners, and muted panels inside it. Saturation is rationed. The Bezel brand gradient appears as a masked atmospheric plate under the hero cards and the closing panel (the hero plate is the pixel raster, inset 40% from the top), and once as type in the giant \"Tritium\" wordmark. Everything else is ink on neutral, with the semantic colors shown as specimens.\n\nDensity is relaxed on the landing (generous 64 to 96px section padding, a 76rem max width) and reading-first in the docs (a 46rem column, a muted lead, a sticky \"On this page\" rail).",
+    "keyCharacteristics": [
+      "Every visual value is a Bezel CSS variable and follows the active context (`default` on `:root`, `dark` on `.dark`).",
+      "Tonal layering: ground, then sheet, then panel; hairline `border` only for code, previews, rules and the TOC rail.",
+      "Montserrat throughout, Source Code Pro for code and code labels.",
+      "Site actions are pills; showcased components keep their own shapes.",
+      "One staggered settle on the hero cards; nothing loops."
+    ],
+    "rules": [
+      {
+        "name": "The Token-Only Rule",
+        "body": "Every color, size, radius, weight, duration and easing is a Bezel variable from `@bezel-labs/tritium/variables.css`. Site-local custom properties (`--site-text`, `--site-ease`, `--site-header-height`) only alias Bezel tokens. To change a value, change the token in Bezel, never the site CSS.",
+        "section": "colors"
+      },
+      {
+        "name": "The Rationed Gradient Rule",
+        "body": "The Bezel brand gradient rasters (`public/brand/*.webp`, from the bezel.new site) appear only as masked, low-opacity atmospheric plates (hero glow at 0.55 in dark and 0.28 in light; the discover panel at 0.5) and as the hero wordmark's fill. They are never card fills, button fills or section backgrounds at full strength.",
+        "section": "colors"
+      },
+      {
+        "name": "The Shifted Scale Rule",
+        "body": "Bezel's `--text-*` names run small, so the site maps roles onto them deliberately: `--text-2xl` (16px) is body, `--text-3xl` is lead, `--text-4xl` is panel titles, `--text-7xl` to `--text-9xl` are headings. Never use `--text-base`/`--text-sm` assuming Tailwind-like sizes.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Gradient Word Rule",
+        "body": "Gradient-filled type is reserved for the hero wordmark (a user decision). No other heading, number or label is gradient-filled.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lifted Specimen Rule",
+        "body": "Only floating live components cast shadows. Panels, sheets, pills and code blocks stay flat.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Pill-for-Site-Actions Rule",
+        "body": "The site's own actions (pills, nav links, doc chips, icon links) are fully rounded. Showcased Tritium components keep the shapes their own tokens give them; never restyle a demo component to match the site chrome.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** take every value from a Bezel variable, and alias it under `--site-*` only when a site role needs a name.",
+      "**Do** map type roles through the shifted scale: `--text-2xl` body, `--text-3xl` lead, `--text-4xl` titles, `--text-7xl` to `--text-9xl` headings.",
+      "**Do** build depth by stepping tone (ground, `surface-subtle`, `muted`) before reaching for a border or shadow.",
+      "**Do** make site actions full pills, with the solid ink pill for the single primary action in a group.",
+      "**Do** show real, interactive Tritium components wherever a visual is needed, and let them keep their own shapes.",
+      "**Do** give every focusable element the 2px `ring` outline at 2px offset.",
+      "**Do** keep motion to one settle, transform and blur only, disabled under reduced motion."
+    ],
+    "donts": [
+      "**Don't** hard-code colors, sizes or radii in site CSS; change the token in Bezel instead.",
+      "**Don't** use gradient-filled type anywhere but the hero wordmark.",
+      "**Don't** use the Bezel gradient rasters as full-strength fills; they are masked, low-opacity plates.",
+      "**Don't** put shadows on panels, sheets, pills or code blocks; only floating live cards cast them.",
+      "**Don't** show screenshots or static mockups of components.",
+      "**Don't** animate opacity on entrance or add looping motion.",
+      "**Don't** import components, code, assets or copy from astryx.atmeta.com; it was layout and feel inspiration only."
+    ]
+  }
+}

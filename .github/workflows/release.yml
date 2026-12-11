@@ -24,8 +24,13 @@ jobs:
           cache: npm
       - run: npm install -g npm@latest # OIDC Trusted Publishing needs npm >= 11.5.1
       - run: npm ci
-      # npm publish runs prepublishOnly (lint, Storybook tests, build:lib); the tests need Chromium.
+      # The story tests (apps/storybook) need Chromium; they run before anything is published.
       - run: npx playwright install --with-deps chromium
+      - run: npx turbo run test --filter=@tritium/storybook
+      # Only the library is published. npm publish runs its prepublishOnly (lint, build).
+      # semantic-release reads every commit in the repo, so site-only changes should use
+      # docs: or chore(site): to avoid a library release.
       - run: npx semantic-release
+        working-directory: packages/tritium
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

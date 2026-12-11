@@ -1,0 +1,8 @@
+# Netlify site "tritium-lib" (tritium.bezel.new): deploys the static Storybook.
+# Settings here override the Netlify UI. Netlify installs the npm workspaces at the root first.
+[build]
+  command = "npx turbo run build --filter=@tritium/storybook"
+  publish = "apps/storybook/storybook-static"
+
+[build.environment]
+  NODE_VERSION = "22"

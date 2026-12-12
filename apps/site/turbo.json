@@ -1,10 +1,37 @@
 {
   "$schema": "https://turborepo.com/schema.json",
-  "extends": ["//"],
+  "extends": [
+    "//"
+  ],
   "tasks": {
-    "build": { "dependsOn": ["@bezel-labs/tritium#build"] },
-    "dev": { "dependsOn": ["@bezel-labs/tritium#build"] },
-    "lint": { "dependsOn": ["@bezel-labs/tritium#build"] },
-    "typecheck": { "dependsOn": ["@bezel-labs/tritium#build"] }
+    "build": {
+      "dependsOn": [
+        "@bezel-labs/tritium#build",
+        "@tritium/storybook#build"
+      ],
+      "env": [
+        "NEXT_PUBLIC_*"
+      ],
+      "outputs": [
+        ".next/**",
+        "!.next/cache/**",
+        "out/**"
+      ]
+    },
+    "dev": {
+      "dependsOn": [
+        "@bezel-labs/tritium#build"
+      ]
+    },
+    "lint": {
+      "dependsOn": [
+        "@bezel-labs/tritium#build"
+      ]
+    },
+    "typecheck": {
+      "dependsOn": [
+        "@bezel-labs/tritium#build"
+      ]
+    }
   }
 }

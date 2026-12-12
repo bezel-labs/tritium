@@ -38,3 +38,4 @@ next-env.d.ts
 
 # Third-party reference screenshots (design inspiration, never shipped)
 apps/site/.impeccable/reference/
+out

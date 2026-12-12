@@ -1,3 +1,9 @@
+## [0.3.0](https://github.com/bezel-labs/tritium/compare/v0.2.0...v0.3.0) (2026-12-12)
+
+### Features
+
+* **site:** apply live token edits from Bezel ([3e6dfce](https://github.com/bezel-labs/tritium/commit/3e6dfcead863b71dedc07f948fab98c2d95679fb))
+
 ## [0.2.0](https://github.com/bezel-labs/tritium/compare/v0.1.1...v0.2.0) (2026-12-11)
 
 ### Features

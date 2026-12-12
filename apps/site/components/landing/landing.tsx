@@ -416,7 +416,6 @@ const FOOTER_LINKS = [
   { href: '/docs/introduction', label: 'Docs' },
   { href: '/foundations/colors', label: 'Foundations' },
   { href: '/components/accordion', label: 'Components' },
-  { href: STORYBOOK_URL, label: 'Storybook' },
   { href: 'https://bezel.new', label: 'Bezel' },
   { href: 'https://www.npmjs.com/package/@bezel-labs/tritium', label: 'npm' },
 ];
@@ -430,7 +429,7 @@ function SiteFooter() {
           <span className="site-logo__word">Tritium</span>
         </AriaLink>
         <nav aria-label="Footer" className="site-footer__links">
-          {FOOTER_LINKS.map(({ href, label }) => (
+          {[...FOOTER_LINKS, ...(STORYBOOK_URL ? [{ href: STORYBOOK_URL, label: 'Storybook' }] : [])].map(({ href, label }) => (
             <AriaLink key={label} href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}>
               {label}
             </AriaLink>

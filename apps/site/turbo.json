@@ -6,8 +6,7 @@
   "tasks": {
     "build": {
       "dependsOn": [
-        "@bezel-labs/tritium#build",
-        "@tritium/storybook#build"
+        "@bezel-labs/tritium#build"
       ],
       "env": [
         "NEXT_PUBLIC_*"

@@ -1,7 +1,10 @@
 export const GITHUB_URL = 'https://github.com/bezel-labs/tritium';
 
-/** Where the Storybook app runs. Set NEXT_PUBLIC_STORYBOOK_URL for deployed builds. */
-export const STORYBOOK_URL = (process.env.NEXT_PUBLIC_STORYBOOK_URL ?? 'http://localhost:6006').replace(/\/$/, '');
+/**
+ * Storybook is for local development only (`npm run dev` serves it on :6006). The deployed site
+ * has no Storybook, so its links exist only in development.
+ */
+export const STORYBOOK_URL: string | null = process.env.NODE_ENV === 'development' ? 'http://localhost:6006' : null;
 
 /** Storybook's id for a title or story name: lowercase words joined by dashes. */
 const toIdPart = (value: string) =>
@@ -11,12 +14,9 @@ const toIdPart = (value: string) =>
     .replace(/^-|-$/g, '')
     .toLowerCase();
 
-/** Link to a component's docs page in Storybook. */
-export const storybookDocsUrl = (title: string) => `${STORYBOOK_URL}/?path=/docs/components-${toIdPart(title)}--docs`;
-
-/** Link to one story in Storybook. */
-export const storybookStoryUrl = (title: string, exportName: string) =>
-  `${STORYBOOK_URL}/?path=/story/components-${toIdPart(title)}--${toIdPart(exportName)}`;
+/** Link to a component's docs page in the local Storybook, or null on the deployed site. */
+export const storybookDocsUrl = (title: string) =>
+  STORYBOOK_URL ? `${STORYBOOK_URL}/?path=/docs/components-${toIdPart(title)}--docs` : null;
 
 /** Link to a component's source folder on GitHub. */
 export const githubComponentUrl = (slug: string) =>

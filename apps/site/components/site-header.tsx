@@ -21,7 +21,7 @@ export function SiteHeader() {
         <SidebarTrigger className="site-header__menu" aria-label="Open navigation" />
         <AriaLink href="/" className="site-logo" aria-label="Tritium home">
           <TritiumMark className="site-logo__mark" />
-          <span className="site-logo__word">Tritium</span>
+          <span className="site-logo__word">tritium</span>
         </AriaLink>
       </div>
       <nav aria-label="Main" className="site-header__nav">

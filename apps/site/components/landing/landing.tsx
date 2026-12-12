@@ -66,7 +66,7 @@ function Hero() {
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero__glow" aria-hidden="true" />
       <p className="hero__wordmark" aria-hidden="true">
-        Tritium
+        tritium
       </p>
       <div className="hero__side hero__side--start">
         <div className="hero__float" style={{ '--i': 0 } as CSSProperties}>
@@ -416,7 +416,6 @@ const FOOTER_LINKS = [
   { href: '/docs/introduction', label: 'Docs' },
   { href: '/foundations/colors', label: 'Foundations' },
   { href: '/components/accordion', label: 'Components' },
-  { href: STORYBOOK_URL, label: 'Storybook' },
   { href: 'https://bezel.new', label: 'Bezel' },
   { href: 'https://www.npmjs.com/package/@bezel-labs/tritium', label: 'npm' },
 ];
@@ -427,10 +426,10 @@ function SiteFooter() {
       <div className="site-footer__row">
         <AriaLink href="/" className="site-logo" aria-label="Tritium home">
           <TritiumMark className="site-logo__mark" />
-          <span className="site-logo__word">Tritium</span>
+          <span className="site-logo__word">tritium</span>
         </AriaLink>
         <nav aria-label="Footer" className="site-footer__links">
-          {FOOTER_LINKS.map(({ href, label }) => (
+          {[...FOOTER_LINKS, ...(STORYBOOK_URL ? [{ href: STORYBOOK_URL, label: 'Storybook' }] : [])].map(({ href, label }) => (
             <AriaLink key={label} href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}>
               {label}
             </AriaLink>

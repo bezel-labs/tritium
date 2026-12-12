@@ -21,7 +21,7 @@ export function SiteHeader() {
         <SidebarTrigger className="site-header__menu" aria-label="Open navigation" />
         <AriaLink href="/" className="site-logo" aria-label="Tritium home">
           <TritiumMark className="site-logo__mark" />
-          <span className="site-logo__word">Tritium</span>
+          <span className="site-logo__word">tritium</span>
         </AriaLink>
       </div>
       <nav aria-label="Main" className="site-header__nav">
@@ -39,9 +39,11 @@ export function SiteHeader() {
         <AriaLink href={GITHUB_URL} target="_blank" rel="noreferrer" className="site-icon-link" aria-label="Tritium on GitHub">
           <GitHubIcon width={18} height={18} />
         </AriaLink>
-        <AriaLink href={STORYBOOK_URL} target="_blank" rel="noreferrer" className="pill pill--solid pill--sm">
-          Storybook <ArrowUpRight width={14} height={14} />
-        </AriaLink>
+        {STORYBOOK_URL && (
+          <AriaLink href={STORYBOOK_URL} target="_blank" rel="noreferrer" className="pill pill--solid pill--sm">
+            Storybook <ArrowUpRight width={14} height={14} />
+          </AriaLink>
+        )}
       </div>
     </header>
   );

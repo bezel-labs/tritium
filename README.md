@@ -35,13 +35,15 @@ npm run dev
 
 Design tokens: edit `packages/tritium/design-tokens.json`, then run `npm run tokens -w @bezel-labs/tritium`. The files in `packages/tritium/src/bezel/` are generated and not checked in.
 
-Set `NEXT_PUBLIC_STORYBOOK_URL` when building the site for deployment so its Storybook links point at the deployed Storybook.
-
 ### Adding a component
 
 1. Add `packages/tritium/src/components/<name>/` and export it from `src/index.ts`.
 2. Add `apps/storybook/stories/<name>.stories.tsx`, importing from `@bezel-labs/tritium`.
 3. Add a line for it to `apps/storybook/stories/registry.ts` and `loaders.ts`. The docs site picks up the page, its live examples and their code from the stories.
+
+## Deployment
+
+Netlify builds the docs site from `netlify.toml` as a static export (`apps/site/out`) and serves it at https://tritium.bezel.new. Storybook is not deployed: it is a local development tool, served on http://localhost:6006 by `npm run dev`. The site shows its Storybook links only in development.
 
 ## Releases
 

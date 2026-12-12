@@ -4,7 +4,7 @@ A React component library built on [React Aria Components](https://react-aria.ad
 
 Tritium is at an early stage (`0.1.x`), so expect breaking changes.
 
-Browse the components in the live Storybook at https://tritium.bezel.new.
+Browse the docs and live components at https://tritium.bezel.new.
 
 ## Using Tritium in an app
 

@@ -33,7 +33,7 @@ class StoryErrorBoundary extends Component<{ children: ReactNode }, { error?: Er
     return { error };
   }
   render() {
-    if (this.state.error) return <p className="component-preview__error">This example could not render here. Open it in Storybook.</p>;
+    if (this.state.error) return <p className="component-preview__error">This example could not render here.</p>;
     return this.props.children;
   }
 }

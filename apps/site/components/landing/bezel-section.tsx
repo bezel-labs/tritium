@@ -44,7 +44,7 @@ const STEPS = [
   },
   {
     title: 'Preview live',
-    text: 'Bezel streams each edit into Tritium’s Storybook as you make it, before anything reaches the repo.',
+    text: 'During development, Bezel streams each edit into Tritium’s local Storybook as you make it, before anything reaches the repo.',
     detail: 'Live preview',
   },
   {
@@ -94,9 +94,11 @@ export function BezelSection() {
             <CopyButton text={INSTALL_MCP} className="agent-row__copy-button" />
           </div>
           <div className="agent-row__links">
-            <AriaLink href={STORYBOOK_URL} target="_blank" rel="noreferrer" className="arrow-link">
-              Open Storybook <ArrowRight width={14} height={14} />
-            </AriaLink>
+            {STORYBOOK_URL && (
+              <AriaLink href={STORYBOOK_URL} target="_blank" rel="noreferrer" className="arrow-link">
+                Open Storybook <ArrowRight width={14} height={14} />
+              </AriaLink>
+            )}
             <AriaLink href="https://bezel.new" target="_blank" rel="noreferrer" className="arrow-link">
               Meet Bezel <ArrowRight width={14} height={14} />
             </AriaLink>

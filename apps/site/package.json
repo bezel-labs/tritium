@@ -10,6 +10,7 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
+    "@bezel-labs/crystal": "^1.0.0",
     "@bezel-labs/loupe": "^0.2.0",
     "@bezel-labs/tritium": "*",
     "@internationalized/date": "^3.12.4",

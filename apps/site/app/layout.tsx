@@ -5,6 +5,7 @@ import { fontsHref } from '@bezel-labs/loupe';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { contextScript } from '@/components/apply-context';
+import { LivePreview } from '@/components/live-preview';
 import { Providers } from '@/components/providers';
 import { SiteShell } from '@/components/site-shell';
 
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="stylesheet" href={fontsHref(FONTS)} />
       </head>
       <body>
+        <LivePreview />
         <Providers>
           <SiteShell>{children}</SiteShell>
         </Providers>

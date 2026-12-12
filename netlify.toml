@@ -8,10 +8,3 @@
 [build.environment]
   NODE_VERSION = "22"
   NEXT_PUBLIC_STORYBOOK_URL = "/storybook"
-
-# Storybook's assets are relative, so it must load from /storybook/ with the trailing slash.
-[[redirects]]
-  from = "/storybook"
-  to = "/storybook/"
-  status = 301
-  force = true

@@ -19,6 +19,7 @@ export const NAV: NavSection[] = [
     items: [
       { href: '/docs/introduction', label: 'Introduction' },
       { href: '/docs/installation', label: 'Installation' },
+      { href: '/docs/code-of-conduct', label: 'Code of conduct' },
     ],
   },
   { label: 'Foundations', items: FOUNDATIONS.map(({ slug, label }) => ({ href: `/foundations/${slug}`, label })) },

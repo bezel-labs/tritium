@@ -416,6 +416,7 @@ const FOOTER_LINKS = [
   { href: '/docs/introduction', label: 'Docs' },
   { href: '/foundations/colors', label: 'Foundations' },
   { href: '/components/accordion', label: 'Components' },
+  { href: '/docs/code-of-conduct', label: 'Code of conduct' },
   { href: 'https://bezel.new', label: 'Bezel' },
   { href: 'https://www.npmjs.com/package/@bezel-labs/tritium', label: 'npm' },
 ];

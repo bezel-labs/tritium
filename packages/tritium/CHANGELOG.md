@@ -1,3 +1,9 @@
+## [0.4.0](https://github.com/bezel-labs/tritium/compare/v0.3.0...v0.4.0) (2026-12-18)
+
+### Features
+
+* publish Storybook and add optional sidebar borders and live project themes ([#17](https://github.com/bezel-labs/tritium/issues/17)) ([cf918fe](https://github.com/bezel-labs/tritium/commit/cf918fe64b81e8279add6c32a66c9f9ee40db9b1))
+
 ## [0.3.0](https://github.com/bezel-labs/tritium/compare/v0.2.0...v0.3.0) (2026-12-12)
 
 ### Features

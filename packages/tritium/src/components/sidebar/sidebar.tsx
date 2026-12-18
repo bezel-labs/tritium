@@ -102,6 +102,8 @@ export function SidebarProvider({
 
 export type SidebarProps = Omit<ComponentProps<'aside'>, 'children'> & {
   children?: ReactNode;
+  /** Show a divider between the sidebar and the page. Does not affect the mobile sheet. */
+  bordered?: boolean;
   /** Which edge the sidebar sits on. */
   side?: 'left' | 'right';
   /**
@@ -119,6 +121,7 @@ export type SidebarProps = Omit<ComponentProps<'aside'>, 'children'> & {
  */
 export function Sidebar({
   side = 'left',
+  bordered = false,
   collapsible = 'offcanvas',
   className,
   children,
@@ -143,6 +146,7 @@ export function Sidebar({
       {...props}
       data-state={collapsible === 'none' ? 'expanded' : state}
       data-collapsible={collapsible}
+      data-bordered={bordered || undefined}
       data-side={side}
       className={cx('tritium-sidebar', className)}
     >

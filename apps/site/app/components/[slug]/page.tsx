@@ -80,11 +80,9 @@ export default async function ComponentPage({ params }: Props) {
           </p>
         )}
         <div className="doc-header__links">
-          {storybookDocsUrl(entry.title) && (
-            <a href={storybookDocsUrl(entry.title)!} target="_blank" rel="noreferrer" className="doc-chip">
-              Storybook <ArrowUpRight width={14} height={14} />
-            </a>
-          )}
+          <a href={storybookDocsUrl(slug)} target="_blank" rel="noreferrer" className="doc-chip">
+            Storybook <ArrowUpRight width={14} height={14} />
+          </a>
           <a href={githubComponentUrl(slug)} target="_blank" rel="noreferrer" className="doc-chip">
             Source <ArrowUpRight width={14} height={14} />
           </a>

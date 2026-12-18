@@ -1,20 +1,27 @@
 'use client';
 
-import { DEFAULT_PARENT_ORIGINS, startLivePreviewReceiver } from '@bezel-labs/crystal';
+import { DEFAULT_PARENT_ORIGINS, isOriginAllowed, startLivePreviewReceiver } from '@bezel-labs/crystal';
+import { scopeLiveThemes } from '@tritium/storybook/foundations/live-theme';
 import { useEffect } from 'react';
+import { bindTheme, selector } from './use-context';
 
-// Extra hosts allowed to stream tokens in (comma-separated), e.g. a local Bezel app.
 const extraOrigins = (process.env.NEXT_PUBLIC_LIVE_PREVIEW_ORIGINS ?? '').split(',').filter(Boolean);
+const allowedOrigins = [...DEFAULT_PARENT_ORIGINS, ...extraOrigins];
+if (process.env.NODE_ENV === 'development') allowedOrigins.push('http://localhost:4207');
 
-/**
- * Lets Bezel restyle this page live. When Bezel embeds the site, it posts the edited tokens as CSS
- * (and any new Google Fonts); the receiver validates them and injects a <style> that overrides
- * variables.css until the page reloads. Same receiver Storybook runs.
- */
 export function LivePreview() {
   useEffect(() => {
-    const receiver = startLivePreviewReceiver({ allowedOrigins: [...DEFAULT_PARENT_ORIGINS, ...extraOrigins] });
-    return () => receiver.stop();
+    const unbind = bindTheme();
+    const disconnect = selector.connect((origin) => isOriginAllowed(origin, allowedOrigins));
+    const receiver = startLivePreviewReceiver({
+      allowedOrigins,
+      onApply: () => selector.setFallbackThemes(scopeLiveThemes()),
+    });
+    return () => {
+      receiver.stop();
+      disconnect();
+      unbind();
+    };
   }, []);
   return null;
 }

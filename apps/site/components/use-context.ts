@@ -1,24 +1,28 @@
 'use client';
 
+import { createThemeSelector } from '@bezel-labs/loupe';
 import { CONTEXTS } from '@bezel-labs/tritium';
+import { setLiveTheme } from '@tritium/storybook/foundations/live-theme';
 import { useSyncExternalStore } from 'react';
+import { CONTEXT_STORAGE_KEY } from '@/lib/site';
 
-/** The active Bezel context: the class on <html> that names one, else "default". */
-function readContext() {
-  const classes = document.documentElement.classList;
-  return CONTEXTS.find((name) => name !== 'default' && classes.contains(name)) ?? 'default';
+export const selector = createThemeSelector(CONTEXTS);
+const serverSnapshot = { ...selector.getSnapshot(), selected: 'default' };
+
+export function useTheme() {
+  return useSyncExternalStore(selector.subscribe, selector.getSnapshot, () => serverSnapshot);
 }
 
-function subscribe(onChange: () => void) {
-  const observer = new MutationObserver(onChange);
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-  return () => observer.disconnect();
-}
-
-/**
- * The live context, shared by every control that switches it (header, hero card). Each one
- * writes the <html> class through applyContext; this reads it back, so they never disagree.
- */
-export function useActiveContext() {
-  return useSyncExternalStore(subscribe, readContext, () => 'default');
+export function bindTheme() {
+  return selector.subscribe(({ selected, live }) => {
+    if (live) return setLiveTheme(selected);
+    const classes = document.documentElement.classList;
+    CONTEXTS.forEach((name) => name !== 'default' && classes.toggle(name, name === selected));
+    if (window.parent !== window) return;
+    try {
+      window.localStorage.setItem(CONTEXT_STORAGE_KEY, selected);
+    } catch {
+      // Storage can be unavailable in private mode.
+    }
+  });
 }

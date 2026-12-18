@@ -1,12 +1,10 @@
 'use client';
 
-import { CONTEXTS, Toggle, ToggleGroup } from '@bezel-labs/tritium';
+import { Toggle, ToggleGroup } from '@bezel-labs/tritium';
 import { readToken, toRgba, useTokenVersion } from '@tritium/storybook/foundations/token-environment';
 import { useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import { Button as AriaButton } from 'react-aria-components';
-import { applyContext } from '../apply-context';
-import { contextLabel } from '../theme-switcher';
-import { useActiveContext } from '../use-context';
+import { selector, useTheme } from '../use-context';
 
 const subscribeNothing = () => () => {};
 
@@ -81,7 +79,7 @@ export function CopyToken({
 
 /** Switch the context from the page itself; everything on it re-reads its values. */
 export function ContextToggle() {
-  const context = useActiveContext();
+  const { themes, selected: context } = useTheme();
   return (
     <div className="context-toggle">
       <span className="context-toggle__label">Viewing</span>
@@ -93,12 +91,12 @@ export function ContextToggle() {
         selectedKeys={[context]}
         onSelectionChange={(keys) => {
           const [next] = [...keys];
-          if (next != null) applyContext(String(next));
+          if (next != null) selector.select(String(next));
         }}
       >
-        {CONTEXTS.map((name) => (
+        {themes.map(({ id: name, label }) => (
           <Toggle key={name} id={name}>
-            {contextLabel(name)}
+            {label}
           </Toggle>
         ))}
       </ToggleGroup>

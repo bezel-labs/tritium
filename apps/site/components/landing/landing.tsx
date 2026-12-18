@@ -12,7 +12,6 @@ import {
   CardHeader,
   CardTitle,
   Checkbox,
-  CONTEXTS,
   Kbd,
   Meter,
   Select,
@@ -37,7 +36,7 @@ import { Link as AriaLink } from 'react-aria-components';
 import { GITHUB_URL, STORYBOOK_URL } from '@/lib/site';
 import { ContextScope } from '../context-scope';
 import { Pill } from '../pill';
-import { contextLabel } from '../theme-switcher';
+import { useTheme } from '../use-context';
 import { AccessIcon, AgentIcon, ArrowRight, CssIcon, GitHubIcon, TokenIcon, TritiumMark } from '../icons';
 import { ContextCard, ContrastCard, SemanticColorsCard, TryTokenCard } from './token-cards';
 import { asStyle, previewVars, usePreview } from './token-preview';
@@ -119,6 +118,7 @@ const FACES = [
 ] as const;
 
 function Sheet({ componentCount }: { componentCount: number }) {
+  const { themes } = useTheme();
   return (
     <section className="sheet" aria-labelledby="sheet-title">
       <div className="bento">
@@ -141,16 +141,16 @@ function Sheet({ componentCount }: { componentCount: number }) {
         <Panel
           className="bento__themes"
           title="One card, every context"
-          text="Each Bezel context is a CSS class, so the same card can render in every context at once."
+          text="Compare the same card across your Bezel themes. Each theme inherits any tokens it leaves unchanged."
           link={{ href: '/foundations/colors', label: 'See the colors' }}
         >
           <div className="context-pair">
-            {CONTEXTS.map((name) => (
+            {themes.map(({ id: name, label }) => (
               <ContextScope key={name} context={name} className="context-pair__item">
                 <Card className="mini-card">
                   <CardHeader>
                     <CardTitle>Invite</CardTitle>
-                    <CardDescription>{contextLabel(name)}</CardDescription>
+                    <CardDescription>{label}</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <Button size="sm" isFullWidth>
@@ -430,7 +430,7 @@ function SiteFooter() {
           <span className="site-logo__word">tritium</span>
         </AriaLink>
         <nav aria-label="Footer" className="site-footer__links">
-          {[...FOOTER_LINKS, ...(STORYBOOK_URL ? [{ href: STORYBOOK_URL, label: 'Storybook' }] : [])].map(({ href, label }) => (
+          {[...FOOTER_LINKS, { href: STORYBOOK_URL, label: 'Storybook' }].map(({ href, label }) => (
             <AriaLink key={label} href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}>
               {label}
             </AriaLink>

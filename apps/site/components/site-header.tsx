@@ -36,14 +36,12 @@ export function SiteHeader() {
       </nav>
       <div className="site-header__end">
         <ThemeSwitcher />
+        <AriaLink href={STORYBOOK_URL} target="_blank" rel="noreferrer" className="pill pill--solid pill--sm">
+          Storybook <ArrowUpRight width={14} height={14} />
+        </AriaLink>
         <AriaLink href={GITHUB_URL} target="_blank" rel="noreferrer" className="site-icon-link" aria-label="Tritium on GitHub">
           <GitHubIcon width={18} height={18} />
         </AriaLink>
-        {STORYBOOK_URL && (
-          <AriaLink href={STORYBOOK_URL} target="_blank" rel="noreferrer" className="pill pill--solid pill--sm">
-            Storybook <ArrowUpRight width={14} height={14} />
-          </AriaLink>
-        )}
       </div>
     </header>
   );

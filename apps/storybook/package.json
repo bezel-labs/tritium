@@ -5,6 +5,7 @@
   "exports": {
     "./stories/registry": "./stories/registry.ts",
     "./stories/loaders": "./stories/loaders.ts",
+    "./foundations/live-theme": "./foundations/live-theme.ts",
     "./foundations/token-source": "./foundations/token-source.ts",
     "./foundations/token-environment": "./foundations/token-environment.ts",
     "./foundations/*": "./foundations/*.tsx"
@@ -21,7 +22,7 @@
   },
   "devDependencies": {
     "@bezel-labs/crystal": "^1.0.0",
-    "@bezel-labs/loupe": "^0.2.0",
+    "@bezel-labs/loupe": "^0.3.0",
     "@chromatic-com/storybook": "^5.4.0",
     "@eslint/js": "^10.0.1",
     "@internationalized/date": "^3.12.4",

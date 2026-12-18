@@ -1,0 +1,384 @@
+/* Only page layout lives here. Tritium controls own their appearance. */
+.wave {
+  min-height: 100svh;
+}
+.wave-brand,
+.wave-inline,
+.wave-row,
+.wave-actions,
+.wave-bar,
+.wave-logos,
+.wave-notice,
+.wave-delta {
+  display: flex;
+  align-items: center;
+  gap: var(--size-2);
+}
+.wave-brand,
+.wave-scroll {
+  white-space: nowrap;
+}
+.wave-brand svg,
+.wave-inline .tritium-avatar {
+  flex-shrink: 0;
+}
+.wave-row,
+.wave-logos {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.wave-actions,
+.wave-notice {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.wave-center,
+.wave-notice {
+  text-align: center;
+}
+.wave-stack,
+.wave-pair,
+.wave-three,
+.wave-metrics,
+.wave-charts {
+  display: grid;
+  gap: var(--size-4);
+  grid-template-columns: minmax(0, 1fr);
+}
+.wave-stack {
+  align-content: start;
+}
+.wave-stack > *,
+.wave-pair > *,
+.wave-three > *,
+.wave-metrics > *,
+.wave-charts > *,
+.wave .tritium-card__content {
+  min-width: 0;
+}
+.wave-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.wave-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Account form */
+.wave-auth {
+  display: grid;
+  grid-template-columns: 1fr minmax(var(--size-96), 40%);
+  align-items: center;
+}
+.wave-auth > section {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--size-16);
+}
+.wave-art {
+  width: 100%;
+  margin-block: var(--size-12);
+}
+.wave-auth > section p {
+  margin-top: var(--size-4);
+  max-width: var(--size-96);
+}
+.wave-auth > .wave-stack {
+  width: min(calc(100% - 2 * var(--size-4)), var(--size-96));
+  margin: var(--size-8) auto;
+}
+.wave-auth > .wave-stack > .wave-brand,
+.wave-auth [role='status']:empty {
+  display: none;
+}
+.wave-sample {
+  margin-bottom: var(--size-4);
+}
+.wave-submit {
+  width: 100%;
+}
+.tritium-dialog .wave-auth {
+  display: block;
+  min-height: 0;
+}
+.tritium-dialog .wave-auth > section {
+  display: none;
+}
+.tritium-dialog .wave-auth > .wave-stack {
+  width: 100%;
+  margin: var(--size-0);
+}
+
+/* Dashboard and embedded report */
+.wave-dashboard {
+  container-type: inline-size;
+}
+.wave-dashboard .tritium-sidebar {
+  position: sticky;
+  top: var(--size-0);
+  height: 100svh;
+}
+.wave-dashboard .wave-brand {
+  padding: var(--size-1);
+}
+.wave-bar {
+  padding: var(--size-3-5) var(--size-5);
+}
+.wave-search {
+  margin-left: auto;
+  width: var(--size-72);
+}
+.wave-content {
+  padding: var(--size-6);
+  container-type: inline-size;
+}
+.wave-metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.wave-charts {
+  grid-template-columns: minmax(0, 2fr) minmax(var(--size-60), 1fr);
+}
+.wave .wave-chart {
+  min-height: 0;
+  aspect-ratio: auto;
+  width: 100%;
+}
+.wave-spark {
+  height: var(--size-10);
+}
+.wave-history {
+  height: var(--size-60);
+}
+.wave-devices {
+  height: var(--size-40);
+}
+.wave-trend {
+  width: var(--size-16);
+}
+.wave-scroll,
+.wave-ranges {
+  overflow: auto;
+}
+.wave-ranges {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.wave-empty {
+  overflow-wrap: anywhere;
+}
+.wave-preview-bar {
+  padding: var(--size-2) var(--size-4);
+}
+.wave-delta {
+  margin-block: var(--size-2);
+  flex-wrap: wrap;
+}
+.wave-content > .wave-pair:has(> :only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+@container (max-width:1100px) {
+  .wave-content > .wave-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (max-width:890px) {
+  .wave-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width:740px) {
+  .wave-content {
+    padding: var(--size-3);
+  }
+  .wave-charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wave-bar .tritium-breadcrumbs {
+    display: none;
+  }
+  .wave-search {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+  }
+}
+@container (max-width:600px) {
+  .wave-metrics {
+    gap: var(--size-2);
+  }
+  .wave-metrics .wave-spark {
+    display: none;
+  }
+  .wave-bar {
+    padding: var(--size-2);
+  }
+  .wave-delta {
+    gap: var(--size-1);
+    margin-bottom: var(--size-0);
+  }
+}
+@container (max-width:335px) {
+  .wave-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Marketing */
+.wave-market > header,
+.wave-market > main,
+.wave-market > footer {
+  width: calc(100% - 2 * var(--size-8));
+  max-width: calc(3 * var(--size-96));
+  margin: auto;
+}
+.wave-market > header {
+  padding-block: var(--size-5);
+}
+.wave-market .wave-mobile {
+  display: none;
+}
+.wave-notice {
+  padding: var(--size-1) var(--size-2);
+  flex-wrap: nowrap;
+}
+.wave-market main > section {
+  padding-block: var(--size-20);
+}
+.wave-market main > section h2 {
+  margin-bottom: var(--size-8);
+  text-wrap: balance;
+}
+.wave-market main > section p {
+  max-width: calc(2 * var(--size-72));
+  margin-block: var(--size-4);
+  text-wrap: pretty;
+}
+.wave-market main > .wave-hero {
+  padding-block: var(--size-16);
+}
+.wave-hero h1 {
+  max-width: calc(2 * var(--size-96));
+  margin: var(--size-0) auto var(--size-5);
+  text-wrap: balance;
+}
+.wave-market main > .wave-hero p,
+.wave-market main > .wave-center p {
+  margin-inline: auto;
+  text-wrap: balance;
+}
+.wave-actions {
+  margin-top: var(--size-8);
+}
+.wave-market .wave-dashboard {
+  min-height: 0;
+}
+.wave-market #example .wave-content {
+  padding: var(--size-2);
+}
+.wave-logos {
+  justify-content: space-evenly;
+  margin-top: var(--size-8);
+}
+.wave-market .wave-three {
+  margin-top: var(--size-4);
+}
+.wave-illustration {
+  width: 100%;
+  height: var(--size-32);
+}
+.wave-market main > section.wave-pair {
+  gap: var(--size-12);
+  align-items: center;
+}
+.wave-market blockquote {
+  margin-block: var(--size-8);
+  margin-inline: var(--size-0);
+}
+.wave-market #study h2 {
+  margin-top: var(--size-5);
+}
+.wave-market #security .wave-three {
+  margin-top: var(--size-8);
+}
+.wave-market #security .wave-inline,
+.wave-market #faq .wave-inline {
+  flex-wrap: wrap;
+}
+.wave-end {
+  display: grid;
+  gap: var(--size-6);
+  padding-block: var(--size-12);
+}
+.wave-end h2 {
+  text-wrap: balance;
+}
+.wave-end .wave-actions {
+  margin: var(--size-0);
+  gap: var(--size-3);
+}
+.wave-market footer {
+  padding-block: var(--size-16);
+  align-items: flex-start;
+  gap: var(--size-8);
+}
+@media (max-width: 950px) {
+  .wave-market .tritium-navigation-menu,
+  .wave-auth > section {
+    display: none;
+  }
+  .wave-market .wave-mobile,
+  .wave-auth > .wave-stack > .wave-brand {
+    display: inline-flex;
+  }
+  .wave-auth,
+  .wave-market main > section.wave-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 720px) {
+  .wave-market > header,
+  .wave-market > main,
+  .wave-market > footer {
+    width: calc(100% - 2 * var(--size-4));
+  }
+  .wave-market main > section {
+    padding-block: var(--size-12);
+  }
+  .wave-market main > .wave-hero {
+    padding-block: var(--size-10);
+  }
+  .wave-end {
+    padding-block: var(--size-6);
+  }
+  .wave-three,
+  .wave-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wave-market > header .wave-inline > [aria-label='Account'] {
+    display: none;
+  }
+  .wave-market > header .wave-inline {
+    gap: var(--size-1);
+  }
+}
+@media (max-width: 520px) {
+  .wave-preview-bar {
+    padding: var(--size-2);
+  }
+  .wave-market .wave-actions {
+    margin-top: var(--size-5);
+  }
+  .wave-sample {
+    gap: var(--size-0);
+  }
+}
+@media (max-width: 380px) {
+  .wave-market #example .wave-content {
+    padding-inline: var(--size-0);
+  }
+  .wave-end .wave-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

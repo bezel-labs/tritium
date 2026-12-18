@@ -8,7 +8,6 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-  CONTEXTS,
   Meter,
   Toggle,
   ToggleGroup,
@@ -16,9 +15,7 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import { isPreviewing, PreviewControl, primaryContrast, resetPreview, usePreview } from './token-preview';
 import { ResetIcon } from '../icons';
-import { applyContext } from '../apply-context';
-import { contextLabel } from '../theme-switcher';
-import { useActiveContext } from '../use-context';
+import { selector, useTheme } from '../use-context';
 
 const SEMANTIC = ['primary', 'secondary', 'tertiary', 'success', 'warning', 'destructive'] as const;
 
@@ -76,7 +73,7 @@ export function TryTokenCard() {
 
 /** Switches the live site context, the same as the header switcher. */
 export function ContextCard() {
-  const context = useActiveContext();
+  const { themes, selected: context } = useTheme();
   return (
     <Card className="token-card">
       <CardHeader>
@@ -91,12 +88,12 @@ export function ContextCard() {
           selectedKeys={[context]}
           onSelectionChange={(keys) => {
             const [next] = [...keys];
-            if (next != null) applyContext(String(next));
+            if (next != null) selector.select(String(next));
           }}
         >
-          {CONTEXTS.map((name) => (
+          {themes.map(({ id: name, label }) => (
             <Toggle key={name} id={name}>
-              {contextLabel(name)}
+              {label}
             </Toggle>
           ))}
         </ToggleGroup>
@@ -107,7 +104,7 @@ export function ContextCard() {
 
 /** WCAG contrast of the primary button's text on its fill, measured from the live tokens. */
 export function ContrastCard() {
-  const context = useActiveContext();
+  const { selected: context } = useTheme();
   const preview = usePreview();
   const ref = useRef<HTMLDivElement>(null);
   const [ratio, setRatio] = useState<number | null>(null);

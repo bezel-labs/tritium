@@ -15,8 +15,7 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import { isPreviewing, PreviewControl, primaryContrast, resetPreview, usePreview } from './token-preview';
 import { ResetIcon } from '../icons';
-import { contextLabel } from '../theme-switcher';
-import { applyContext, useActiveContext, useContexts } from '../use-context';
+import { applyContext, contextLabel, useActiveContext, useContexts } from '../use-context';
 
 const SEMANTIC = ['primary', 'secondary', 'tertiary', 'success', 'warning', 'destructive'] as const;
 

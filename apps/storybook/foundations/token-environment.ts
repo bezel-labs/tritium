@@ -16,7 +16,7 @@ function notify() {
   listeners.forEach((listener) => listener())
 }
 
-function subscribe(listener: () => void) {
+export function subscribeTokens(listener: () => void) {
   if (listeners.size === 0) {
     observer = new MutationObserver(notify)
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-bezel-theme'] })
@@ -31,7 +31,7 @@ function subscribe(listener: () => void) {
 
 /** Changes whenever the active context or the token CSS changes. Use it to re-read values. */
 export function useTokenVersion() {
-  return useSyncExternalStore(subscribe, () => version, () => 0)
+  return useSyncExternalStore(subscribeTokens, () => version, () => 0)
 }
 
 /** The active Bezel context: the class on <html> that matches a known context, else "default". */

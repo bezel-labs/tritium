@@ -4,8 +4,9 @@ import { DEFAULT_PARENT_ORIGINS, isOriginAllowed, startLivePreviewReceiver } fro
 import { resolveInitialContext } from '@bezel-labs/loupe';
 import { CONTEXTS } from '@bezel-labs/tritium';
 import { scopeLiveThemes } from '@tritium/storybook/foundations/live-theme';
+import { readActiveContext } from '@tritium/storybook/foundations/token-environment';
 import { useEffect } from 'react';
-import { applyContext, readContext, syncContexts, type Theme } from './use-context';
+import { applyContext, syncContexts, type Theme } from './use-context';
 
 const extraOrigins = (process.env.NEXT_PUBLIC_LIVE_PREVIEW_ORIGINS ?? '').split(',').filter(Boolean);
 const allowedOrigins = [...DEFAULT_PARENT_ORIGINS, ...extraOrigins];
@@ -45,7 +46,7 @@ export function LivePreview() {
         const cssNames = scopeLiveThemes();
         if (hasProjectList) return;
         names = cssNames;
-        syncContexts(names, pending ?? readContext());
+        syncContexts(names, pending ?? readActiveContext());
         pending = undefined;
       },
     });

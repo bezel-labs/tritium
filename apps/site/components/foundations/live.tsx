@@ -4,8 +4,7 @@ import { Toggle, ToggleGroup } from '@bezel-labs/tritium';
 import { readToken, toRgba, useTokenVersion } from '@tritium/storybook/foundations/token-environment';
 import { useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import { Button as AriaButton } from 'react-aria-components';
-import { contextLabel } from '../theme-switcher';
-import { applyContext, useActiveContext, useContexts } from '../use-context';
+import { applyContext, contextLabel, useActiveContext, useContexts } from '../use-context';
 
 const subscribeNothing = () => () => {};
 

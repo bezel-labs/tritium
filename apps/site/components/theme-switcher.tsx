@@ -3,8 +3,6 @@
 import { Select, SelectItem } from '@bezel-labs/tritium';
 import { applyContext, contextLabel, useActiveContext, useContexts } from './use-context';
 
-export { contextLabel } from './use-context';
-
 /** Lists the contexts (themes) from the Bezel project, so a context added in Bezel shows up here. */
 export function ThemeSwitcher() {
   const contexts = useContexts();

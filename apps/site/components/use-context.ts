@@ -2,6 +2,7 @@
 
 import { CONTEXTS } from '@bezel-labs/tritium';
 import { setLiveTheme } from '@tritium/storybook/foundations/live-theme';
+import { readActiveContext, subscribeTokens } from '@tritium/storybook/foundations/token-environment';
 import { useSyncExternalStore } from 'react';
 import { CONTEXT_STORAGE_KEY } from '@/lib/site';
 
@@ -16,11 +17,8 @@ const listeners = new Set<() => void>();
 
 function subscribe(onChange: () => void) {
   listeners.add(onChange);
-  const observer = new MutationObserver(onChange);
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-bezel-theme'] });
   return () => {
     listeners.delete(onChange);
-    observer.disconnect();
   };
 }
 
@@ -28,15 +26,8 @@ export function useContexts() {
   return useSyncExternalStore(subscribe, () => contexts, () => CONTEXTS);
 }
 
-export function readContext() {
-  const live = document.documentElement.dataset.bezelTheme;
-  if (live) return live;
-  const classes = document.documentElement.classList;
-  return contexts.find((name) => name !== 'default' && classes.contains(name)) ?? 'default';
-}
-
 export function useActiveContext() {
-  return useSyncExternalStore(subscribe, readContext, () => 'default');
+  return useSyncExternalStore(subscribeTokens, readActiveContext, () => 'default');
 }
 
 export function applyContext(context: string) {

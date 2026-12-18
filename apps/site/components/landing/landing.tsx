@@ -31,13 +31,12 @@ import {
   Toggle,
   ToggleGroup,
 } from '@bezel-labs/tritium';
-import { useContexts } from '../use-context';
 import type { ComponentType, CSSProperties, ReactNode, SVGProps } from 'react';
 import { Link as AriaLink } from 'react-aria-components';
 import { GITHUB_URL, STORYBOOK_URL } from '@/lib/site';
 import { ContextScope } from '../context-scope';
 import { Pill } from '../pill';
-import { contextLabel } from '../theme-switcher';
+import { contextLabel, useContexts } from '../use-context';
 import { AccessIcon, AgentIcon, ArrowRight, CssIcon, GitHubIcon, TokenIcon, TritiumMark } from '../icons';
 import { ContextCard, ContrastCard, SemanticColorsCard, TryTokenCard } from './token-cards';
 import { asStyle, previewVars, usePreview } from './token-preview';

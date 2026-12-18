@@ -323,8 +323,27 @@ pre {
 }
 
 @media (max-width: 520px) {
-  .site-header__end .pill {
+  .site-header {
+    padding-inline: var(--size-2);
+  }
+
+  .site-header,
+  .site-header__start,
+  .site-header__end {
+    gap: var(--size-1);
+  }
+
+  .site-header .site-logo__word,
+  .site-header__end .pill svg {
     display: none;
+  }
+
+  .site-header .theme-switcher {
+    min-width: 0;
+  }
+
+  .site-header__end .pill {
+    padding-inline: var(--size-2);
   }
 }
 

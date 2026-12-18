@@ -43,7 +43,7 @@ Design tokens: edit `packages/tritium/design-tokens.json`, then run `npm run tok
 
 ## Deployment
 
-Netlify builds the docs site from `netlify.toml` as a static export (`apps/site/out`) and serves it at https://tritium.bezel.new. Storybook is not deployed: it is a local development tool, served on http://localhost:6006 by `npm run dev`. The site shows its Storybook links only in development.
+Netlify runs `npm run build` and copies the static Storybook into `apps/site/out/storybook/` before publishing `apps/site/out`. The [docs site](https://tritium.bezel.new) links to [Storybook](https://tritium.bezel.new/storybook/). In development, those links use http://localhost:6006.
 
 ## Releases
 

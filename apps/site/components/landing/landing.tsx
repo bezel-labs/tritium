@@ -430,7 +430,7 @@ function SiteFooter() {
           <span className="site-logo__word">tritium</span>
         </AriaLink>
         <nav aria-label="Footer" className="site-footer__links">
-          {[...FOOTER_LINKS, ...(STORYBOOK_URL ? [{ href: STORYBOOK_URL, label: 'Storybook' }] : [])].map(({ href, label }) => (
+          {[...FOOTER_LINKS, { href: STORYBOOK_URL, label: 'Storybook' }].map(({ href, label }) => (
             <AriaLink key={label} href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}>
               {label}
             </AriaLink>

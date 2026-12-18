@@ -94,11 +94,9 @@ export function BezelSection() {
             <CopyButton text={INSTALL_MCP} className="agent-row__copy-button" />
           </div>
           <div className="agent-row__links">
-            {STORYBOOK_URL && (
-              <AriaLink href={STORYBOOK_URL} target="_blank" rel="noreferrer" className="arrow-link">
-                Open Storybook <ArrowRight width={14} height={14} />
-              </AriaLink>
-            )}
+            <AriaLink href={STORYBOOK_URL} target="_blank" rel="noreferrer" className="arrow-link">
+              Open Storybook <ArrowRight width={14} height={14} />
+            </AriaLink>
             <AriaLink href="https://bezel.new" target="_blank" rel="noreferrer" className="arrow-link">
               Meet Bezel <ArrowRight width={14} height={14} />
             </AriaLink>

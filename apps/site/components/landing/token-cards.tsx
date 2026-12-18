@@ -8,7 +8,6 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-  CONTEXTS,
   Meter,
   Toggle,
   ToggleGroup,
@@ -16,9 +15,8 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import { isPreviewing, PreviewControl, primaryContrast, resetPreview, usePreview } from './token-preview';
 import { ResetIcon } from '../icons';
-import { applyContext } from '../apply-context';
 import { contextLabel } from '../theme-switcher';
-import { useActiveContext } from '../use-context';
+import { applyContext, useActiveContext, useContexts } from '../use-context';
 
 const SEMANTIC = ['primary', 'secondary', 'tertiary', 'success', 'warning', 'destructive'] as const;
 
@@ -76,6 +74,7 @@ export function TryTokenCard() {
 
 /** Switches the live site context, the same as the header switcher. */
 export function ContextCard() {
+  const contexts = useContexts();
   const context = useActiveContext();
   return (
     <Card className="token-card">
@@ -94,7 +93,7 @@ export function ContextCard() {
             if (next != null) applyContext(String(next));
           }}
         >
-          {CONTEXTS.map((name) => (
+          {contexts.map((name) => (
             <Toggle key={name} id={name}>
               {contextLabel(name)}
             </Toggle>

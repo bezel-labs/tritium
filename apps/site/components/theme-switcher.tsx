@@ -1,13 +1,13 @@
 'use client';
 
-import { CONTEXTS, Select, SelectItem } from '@bezel-labs/tritium';
-import { applyContext } from './apply-context';
-import { useActiveContext } from './use-context';
+import { Select, SelectItem } from '@bezel-labs/tritium';
+import { applyContext, contextLabel, useActiveContext, useContexts } from './use-context';
 
-export const contextLabel = (context: string) => context.charAt(0).toUpperCase() + context.slice(1);
+export { contextLabel } from './use-context';
 
 /** Lists the contexts (themes) from the Bezel project, so a context added in Bezel shows up here. */
 export function ThemeSwitcher() {
+  const contexts = useContexts();
   const context = useActiveContext();
   return (
     <Select
@@ -17,7 +17,7 @@ export function ThemeSwitcher() {
       value={context}
       onChange={(key) => key != null && applyContext(String(key))}
     >
-      {CONTEXTS.map((name) => (
+      {contexts.map((name) => (
         <SelectItem key={name} id={name}>
           {contextLabel(name)}
         </SelectItem>

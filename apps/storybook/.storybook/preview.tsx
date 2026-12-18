@@ -6,6 +6,8 @@ import { Controls, Description, Heading, Stories, Title } from '@storybook/addon
 import '@bezel-labs/tritium/variables.css'
 import './preview.css'
 import { CONTEXTS, FONTS } from '@bezel-labs/tritium'
+import { scopeLiveThemes, setLiveTheme } from '../foundations/live-theme'
+import { readActiveContext } from '../foundations/token-environment'
 import { applyContext } from '../foundations/apply-context'
 
 // Load the fonts Bezel generated (packages/tritium/src/bezel/fonts.ts). Re-runs on HMR when `npm run tokens`
@@ -15,7 +17,13 @@ loadGoogleFonts(FONTS.map(({ family, weights }) => ({ family, weights: [...weigh
 // Receives live token CSS from Bezel (relayed by .storybook/manager.ts).
 // The manager re-posts each message to this iframe, so the message arrives with the
 // manager's origin (this same origin), not Bezel's. Allow both.
-startLivePreviewReceiver({ allowedOrigins: ['https://app.bezel.new', window.location.origin] })
+startLivePreviewReceiver({
+  allowedOrigins: ['https://app.bezel.new', window.location.origin],
+  onApply() {
+    scopeLiveThemes()
+    setLiveTheme(readActiveContext())
+  },
+})
 
 // The decorator below only runs for stories rendered into this document. Docs pages with no inline
 // story (the Foundations MDX pages) need the context too,

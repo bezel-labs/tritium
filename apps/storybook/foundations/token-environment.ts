@@ -19,7 +19,7 @@ function notify() {
 function subscribe(listener: () => void) {
   if (listeners.size === 0) {
     observer = new MutationObserver(notify)
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style'] })
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-bezel-theme'] })
     observer.observe(document.head, { childList: true, characterData: true, subtree: true })
   }
   listeners.add(listener)
@@ -36,6 +36,8 @@ export function useTokenVersion() {
 
 /** The active Bezel context: the class on <html> that matches a known context, else "default". */
 export function readActiveContext(): string {
+  const live = document.documentElement.dataset.bezelTheme
+  if (live) return live
   const classes = document.documentElement.classList
   return CONTEXTS.find((name) => name !== 'default' && classes.contains(name)) ?? 'default'
 }

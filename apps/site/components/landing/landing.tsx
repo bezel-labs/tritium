@@ -12,7 +12,6 @@ import {
   CardHeader,
   CardTitle,
   Checkbox,
-  CONTEXTS,
   Kbd,
   Meter,
   Select,
@@ -32,6 +31,7 @@ import {
   Toggle,
   ToggleGroup,
 } from '@bezel-labs/tritium';
+import { useContexts } from '../use-context';
 import type { ComponentType, CSSProperties, ReactNode, SVGProps } from 'react';
 import { Link as AriaLink } from 'react-aria-components';
 import { GITHUB_URL, STORYBOOK_URL } from '@/lib/site';
@@ -119,6 +119,7 @@ const FACES = [
 ] as const;
 
 function Sheet({ componentCount }: { componentCount: number }) {
+  const contexts = useContexts();
   return (
     <section className="sheet" aria-labelledby="sheet-title">
       <div className="bento">
@@ -141,11 +142,11 @@ function Sheet({ componentCount }: { componentCount: number }) {
         <Panel
           className="bento__themes"
           title="One card, every context"
-          text="Each Bezel context is a CSS class, so the same card can render in every context at once."
+          text="Compare the same card across your Bezel themes. Each theme inherits any tokens it leaves unchanged."
           link={{ href: '/foundations/colors', label: 'See the colors' }}
         >
           <div className="context-pair">
-            {CONTEXTS.map((name) => (
+            {contexts.map((name) => (
               <ContextScope key={name} context={name} className="context-pair__item">
                 <Card className="mini-card">
                   <CardHeader>

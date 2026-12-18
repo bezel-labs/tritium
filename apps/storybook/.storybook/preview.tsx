@@ -100,11 +100,12 @@ const preview: Preview = {
       ),
     },
     options: {
-      // Foundations first, then the components. Anything else keeps Storybook's default order.
       storySort: {
         order: [
           'Foundations',
           ['Colors', 'Typography', 'Spacing', 'Border Radius', 'Border Width'],
+          'Pages',
+          ['Auth', 'Dashboard', 'Marketing'],
           'Components',
         ],
       },

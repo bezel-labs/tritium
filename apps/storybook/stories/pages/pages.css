@@ -1,0 +1,363 @@
+.wave {
+  font: 400 0.875rem/1.5 var(--font-sans);
+  color: var(--foreground);
+  background: var(--background);
+  min-height: 100svh;
+}
+.wave * {
+  box-sizing: border-box;
+}
+.wave :is(h1, h2, h3, p) {
+  margin: 0;
+}
+.wave h1,
+.wave-market main > section h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  letter-spacing: -0.05em;
+  line-height: 1.08;
+  font-weight: 650;
+  text-wrap: balance;
+}
+.wave p,
+.wave small {
+  color: var(--muted-foreground);
+  display: block;
+}
+.wave .tritium-card {
+  border-color: var(--border);
+  min-width: 0;
+}
+.wave .tritium-card__content,
+.wave-stack > * {
+  min-width: 0;
+}
+.wave-brand,
+.wave-inline,
+.wave-row,
+.wave-actions,
+.wave-bar,
+.wave-logos,
+.wave-notice {
+  display: flex;
+  align-items: center;
+  gap: var(--size-2);
+}
+.wave-brand {
+  font-size: 1.125rem;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+.wave-brand svg,
+.wave-inline .tritium-avatar {
+  flex-shrink: 0;
+}
+.wave-row,
+.wave-logos {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.wave-actions,
+.wave-notice {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.wave-center {
+  text-align: center;
+}
+.wave-stack,
+.wave-pair,
+.wave-three,
+.wave-metrics,
+.wave-charts {
+  display: grid;
+  gap: var(--size-4);
+  grid-template-columns: minmax(0, 1fr);
+}
+.wave-stack {
+  align-content: start;
+}
+.wave-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.wave-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.wave-auth {
+  display: grid;
+  grid-template-columns: 1fr minmax(420px, 40%);
+  align-items: center;
+}
+.wave-auth > section {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: color-mix(in srgb, var(--primary) 7%, var(--background));
+  padding: clamp(2rem, 5vw, 6rem);
+}
+.wave-art {
+  width: 100%;
+  margin-block: 3rem;
+}
+.wave-auth p {
+  font-size: 1.1rem;
+  margin-top: 1rem;
+  max-width: 38ch;
+}
+.wave-auth > .wave-stack {
+  width: min(90%, 380px);
+  margin: 2rem auto;
+}
+.wave-auth > .wave-stack > .wave-brand {
+  display: none;
+}
+.wave-auth .tritium-card__title {
+  font-size: 1.3rem;
+}
+.wave-auth .tritium-card {
+  --tritium-card-padding: var(--size-6);
+}
+.wave-auth .tritium-button[type='submit'] {
+  width: 100%;
+}
+.tritium-dialog .wave-auth {
+  display: block;
+  min-height: 0;
+}
+.tritium-dialog .wave-auth > section {
+  display: none;
+}
+.tritium-dialog .wave-auth > .wave-stack {
+  width: 100%;
+  margin: 0;
+}
+.wave-dashboard {
+  container-type: inline-size;
+  --tritium-sidebar-width: 13rem;
+}
+.wave-dashboard .tritium-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+.wave-dashboard .wave-brand {
+  padding: 0.25rem;
+}
+.wave-bar {
+  padding: 0.875rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+.wave-search {
+  margin-left: auto;
+  width: min(42%, 18rem);
+}
+.wave-content {
+  padding: clamp(0.75rem, 2vw, 1.75rem);
+  container-type: inline-size;
+}
+.wave-value {
+  font-size: clamp(1.3rem, 2vw, 1.875rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+.wave-metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.wave-charts {
+  grid-template-columns: minmax(0, 2fr) minmax(235px, 1fr);
+}
+.wave .tritium-chart {
+  min-height: 0;
+  aspect-ratio: auto;
+}
+.wave-scroll {
+  overflow: auto;
+  white-space: nowrap;
+}
+.wave-dashboard .tritium-card__header {
+  gap: 0.35rem;
+}
+.wave-dashboard .tritium-card__action {
+  align-self: center;
+}
+@container (max-width:1100px) {
+  .wave-content > .wave-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (max-width:870px) {
+  .wave-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width:740px) {
+  .wave-charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wave-bar .tritium-breadcrumbs {
+    display: none;
+  }
+  .wave-search {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+  }
+}
+@container (max-width:470px) {
+  .wave-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wave-bar {
+    padding: 0.5rem;
+  }
+  .wave-charts .tritium-tabs__tab {
+    padding-inline: 0.4rem;
+  }
+}
+.wave-market > header,
+.wave-market > main,
+.wave-market > footer {
+  width: min(92%, 1160px);
+  margin: auto;
+}
+.wave-market > header {
+  padding: 1.2rem 0;
+}
+.wave-market .wave-mobile {
+  display: none;
+}
+.wave-notice {
+  background: var(--muted);
+  padding: 0.4rem 1rem;
+  font-size: 0.8rem;
+}
+.wave-market a {
+  color: inherit;
+}
+.wave-market main > section {
+  padding-block: clamp(3rem, 7vw, 6rem);
+  border-bottom: 1px solid var(--border);
+}
+.wave-market main > section h2 {
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  margin: 1rem 0 2rem;
+}
+.wave-market main > section p {
+  font-size: 1.05rem;
+  max-width: 55ch;
+  margin-block: 1rem;
+}
+.wave-market main > .wave-hero {
+  border: 0;
+}
+.wave-hero h1 {
+  font-size: clamp(2.6rem, 6.25vw, 5.75rem);
+  max-width: 19ch;
+  margin: 1.5rem auto;
+}
+.wave-hero em {
+  font-style: normal;
+  color: var(--primary);
+}
+.wave-market main > .wave-hero p,
+.wave-market .wave-center p {
+  margin-inline: auto;
+}
+.wave-actions {
+  margin-top: 2rem;
+}
+.wave-market #example {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  overflow: auto;
+  max-height: 76vh;
+  box-shadow: 0 18px 56px color-mix(in srgb, var(--primary) 12%, transparent);
+}
+.wave-logos {
+  font-size: clamp(1rem, 2vw, 1.65rem);
+  letter-spacing: -0.04em;
+  justify-content: space-evenly;
+  margin-top: 2rem;
+}
+.wave-logos small {
+  font-size: 0.875rem;
+  letter-spacing: normal;
+}
+.wave-market .wave-three {
+  margin-top: 1rem;
+}
+.wave-illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2%;
+  height: 130px;
+}
+.wave-illustration i {
+  width: 1.5%;
+  border-radius: 1rem;
+}
+.wave-market main > section.wave-pair {
+  gap: 3rem;
+  align-items: center;
+}
+.wave-market blockquote {
+  font-size: 1.3rem;
+  margin: 2rem 0;
+}
+.wave-market .wave-featured {
+  border-color: var(--primary);
+}
+.wave-market .wave-end {
+  background: var(--muted);
+  border-radius: var(--radius-xl);
+}
+.wave-market footer {
+  padding-block: 4rem;
+  align-items: flex-start;
+  gap: 2rem;
+}
+.wave-market footer a {
+  text-decoration: none;
+}
+.wave-market footer a:hover {
+  text-decoration: underline;
+}
+.wave-market #security .wave-inline,
+.wave-market #faq .wave-inline {
+  flex-wrap: wrap;
+}
+@media (max-width: 950px) {
+  .wave-market .tritium-navigation-menu,
+  .wave-auth > section {
+    display: none;
+  }
+  .wave-market .wave-mobile,
+  .wave-auth > .wave-stack > .wave-brand {
+    display: inline-flex;
+  }
+  .wave-auth {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wave-market main > section.wave-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 720px) {
+  .wave-three,
+  .wave-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wave-market > header .wave-inline > [aria-label='Account'] {
+    display: none;
+  }
+  .wave-market > header .wave-inline {
+    gap: 0.25rem;
+  }
+  .wave-market > header .wave-brand {
+    font-size: 1rem;
+  }
+  .wave-market > header .tritium-button {
+    padding-inline: 0.5rem;
+  }
+}

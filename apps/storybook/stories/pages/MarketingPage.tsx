@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { PageText } from './PageText';
+import { useState, useSyncExternalStore } from 'react';
 import {
   Accordion,
   AccordionItem,
@@ -20,6 +21,8 @@ import {
   DropdownMenuContent,
   Form,
   MenuItem,
+  Link,
+  Separator,
   NavigationMenu,
   NavigationMenuItem,
   NavigationMenuLink,
@@ -136,18 +139,40 @@ function Demo({ close }: { close: () => void }) {
     </>
   );
 }
+const smallScreen = '(max-width: 600px)';
+function subscribeToWidth(onChange: () => void) {
+  const query = window.matchMedia(smallScreen);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+}
 export function MarketingPage() {
+  const compact = useSyncExternalStore(
+    subscribeToWidth,
+    () => window.matchMedia(smallScreen).matches,
+    () => false,
+  );
+
   const [notice, setNotice] = useState(true);
   const [menu, setMenu] = useState(false);
   const [modal, setModal] = useState('');
-  const close = () => setModal('');
+  const [plan, setPlan] = useState('');
+  const close = () => {
+    setModal('');
+    setPlan('');
+  };
+  function signup(name = '') {
+    setPlan(name);
+    setModal('signup');
+  }
   const demo = () => setModal('demo');
   return (
-    <div className="wave wave-market">
+    <PageText as="div" className="wave wave-market">
       <Toaster />
       {notice && (
         <div className="wave-notice">
-          New · Compare music and podcast streams in one report. <a href="#example">Explore →</a>
+          <Link variant="muted" href="#example">
+            Compare music and podcast streams →
+          </Link>
           <Button
             size="sm"
             variant="ghost"
@@ -182,7 +207,7 @@ export function MarketingPage() {
         <div className="wave-inline">
           <DropdownMenu>
             <Button variant="ghost" aria-label="Account">
-              <Avatar size="sm" fallback="AM" />
+              Account
             </Button>
             <DropdownMenuContent aria-label="Account" onAction={(key) => setModal(String(key))}>
               <MenuItem id="login">Sign in</MenuItem>
@@ -191,14 +216,26 @@ export function MarketingPage() {
               <MenuItem id="status">Status</MenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-          <Button onPress={demo}>Request demo</Button>
+          <Button size="sm" onPress={demo}>
+            Request demo
+          </Button>
           <Button
             className="wave-mobile"
+            size="sm"
             variant="outline"
             aria-label="Open menu"
             onPress={() => setMenu(true)}
           >
-            ☰
+            <svg
+              width="var(--size-4)"
+              height="var(--size-4)"
+              viewBox="0 0 20 20"
+              stroke="currentColor"
+              strokeWidth="var(--border-2)"
+              aria-hidden="true"
+            >
+              <path d="M2 5h16M2 10h16M2 15h16" />
+            </svg>
           </Button>
         </div>
       </header>
@@ -216,20 +253,36 @@ export function MarketingPage() {
             {text}
           </Button>
         ))}
+        <Button
+          variant="outline"
+          onPress={() => {
+            setMenu(false);
+            setModal('login');
+          }}
+        >
+          Sign in
+        </Button>
+        <Button
+          onPress={() => {
+            setMenu(false);
+            signup();
+          }}
+        >
+          Create account
+        </Button>
       </Sheet>
       <main>
         <section className="wave-hero wave-center">
-          <Badge variant="secondary">Waveform for music and podcasts</Badge>
-          <h1>
-            Find the songs your fans <em>play again.</em>
-          </h1>
-          <p>
+          <PageText variant="h1" scale={compact ? '9xl' : 'display'}>
+            Find the songs your fans play again.
+          </PageText>
+          <PageText scale="2xl">
             Follow every release from the first stream to the hundredth replay. Share live listening reports
             with artists and labels.
-          </p>
+          </PageText>
           <div className="wave-actions">
-            <Button size="lg" onPress={demo}>
-              Start building →
+            <Button size="lg" onPress={() => signup()}>
+              Create account →
             </Button>
             <Button
               variant="outline"
@@ -244,10 +297,12 @@ export function MarketingPage() {
           <DashboardPage withSidebar={false} />
         </div>
         <section className="wave-center">
-          <p>Used by independent studios and labels</p>
+          <PageText scale="2xl">Used by independent studios and labels</PageText>
           <div className="wave-logos">
             {['Octave', 'FIELDWORK', 'Side A', 'echo.fm', 'Mono'].map((company) => (
-              <strong key={company}>{company}</strong>
+              <PageText scale="5xl" key={company}>
+                {company}
+              </PageText>
             ))}
           </div>
           <div className="wave-logos">
@@ -257,15 +312,17 @@ export function MarketingPage() {
               ['12K', 'Artists'],
             ].map(([value, label]) => (
               <div key={label}>
-                <b>{value}</b>
-                <small>{label}</small>
+                <PageText scale="7xl">{value}</PageText>
+                <PageText>{label}</PageText>
               </div>
             ))}
           </div>
         </section>
+        <Separator />
         <section id="features">
-          <Badge>Features</Badge>
-          <h2>One catalog, three perspectives</h2>
+          <PageText variant="h2" scale={compact ? '7xl' : '9xl'}>
+            One catalog, three perspectives
+          </PageText>
           <Tabs>
             <TabList aria-label="Team role">
               {Object.keys(roles).map((role) => (
@@ -279,17 +336,19 @@ export function MarketingPage() {
                 <div className="wave-three">
                   {items.map(([title, description], i) => (
                     <Card key={title}>
-                      <div aria-hidden="true" className="wave-illustration">
-                        {Array.from({ length: 24 }, (_, n) => (
-                          <i
-                            key={n}
-                            style={{
-                              height: `${15 + 70 * Math.abs(Math.sin(((n + 1) * (i + 1)) / 6))}%`,
-                              background: `var(--chart-${i + 1})`,
-                            }}
-                          />
-                        ))}
-                      </div>
+                      <svg
+                        aria-hidden="true"
+                        className="wave-illustration"
+                        viewBox="0 0 240 100"
+                        stroke={`var(--chart-${i + 1})`}
+                        strokeWidth="var(--border-4)"
+                        strokeLinecap="round"
+                      >
+                        {Array.from({ length: 24 }, (_, n) => {
+                          const h = 8 + 35 * Math.abs(Math.sin(((n + 1) * (i + 1)) / 6));
+                          return <path key={n} d={`M${5 + n * 10} ${50 - h}v${2 * h}`} />;
+                        })}
+                      </svg>
                       <CardHeader>
                         <CardTitle>{title}</CardTitle>
                         <CardDescription>{description}</CardDescription>
@@ -301,9 +360,11 @@ export function MarketingPage() {
             ))}
           </Tabs>
         </section>
+        <Separator />
         <section id="workflow">
-          <Badge>How it works</Badge>
-          <h2>From first play to published report</h2>
+          <PageText variant="h2" scale={compact ? '7xl' : '9xl'}>
+            From first play to published report
+          </PageText>
           <div className="wave-three">
             {[
               ['Connect', 'Bring in events from your player or warehouse.'],
@@ -311,24 +372,29 @@ export function MarketingPage() {
               ['Publish', 'Share a private link or embed the report in your app.'],
             ].map(([title, detail], i) => (
               <div key={title}>
-                <small>0{i + 1}</small>
-                <h3>{title}</h3>
-                <p>{detail}</p>
+                <PageText>0{i + 1}</PageText>
+                <PageText variant="h3" scale="4xl">
+                  {title}
+                </PageText>
+                <PageText scale="2xl">{detail}</PageText>
               </div>
             ))}
           </div>
         </section>
+        <Separator />
         <section className="wave-pair" id="study">
           <div>
             <Badge>Case study · Octave</Badge>
-            <h2>One report for every release</h2>
-            <p>
+            <PageText variant="h2" scale={compact ? '7xl' : '9xl'}>
+              One report for every release
+            </PageText>
+            <PageText scale="2xl">
               Octave brought five reports together so artists could follow their first week of streams in real
               time.
-            </p>
-            <blockquote>
+            </PageText>
+            <PageText variant="blockquote" scale="3xl">
               “By the time we got to rehearsal, we already knew which track to add to the set.”
-            </blockquote>
+            </PageText>
             <div className="wave-inline">
               <Avatar fallback="SK" />
               Sam Kim · Head of audience
@@ -342,22 +408,27 @@ export function MarketingPage() {
             <Catalog kind="tracks" />
           </div>
         </section>
+        <Separator />
         <section id="pricing">
-          <Badge>Pricing</Badge>
-          <h2>Choose a plan for your team</h2>
+          <PageText variant="h2" scale={compact ? '7xl' : '9xl'}>
+            Choose a plan for your team
+          </PageText>
           <div className="wave-three">
             {plans.map(([name, price, pitch, ...items], i) => (
-              <Card className={i === 1 ? 'wave-featured' : ''} key={name}>
+              <Card key={name}>
                 <CardHeader>
                   <CardTitle>{name}</CardTitle>
                   <CardDescription>{pitch}</CardDescription>
                 </CardHeader>
                 <CardContent className="wave-stack">
-                  <strong className="wave-value">{price}</strong>
+                  <PageText scale="7xl">{price}</PageText>
                   {items.slice(0, -1).map((item) => (
                     <span key={item}>✓ {item}</span>
                   ))}
-                  <Button variant={i === 1 ? 'primary' : 'outline'} onPress={demo}>
+                  <Button
+                    variant={i === 1 ? 'primary' : 'outline'}
+                    onPress={i === 2 ? demo : () => signup(name)}
+                  >
                     {items.at(-1)}
                   </Button>
                 </CardContent>
@@ -365,9 +436,11 @@ export function MarketingPage() {
             ))}
           </div>
         </section>
+        <Separator />
         <section id="security">
-          <Badge>Security</Badge>
-          <h2>Keep artist data private</h2>
+          <PageText variant="h2" scale={compact ? '7xl' : '9xl'}>
+            Keep artist data private
+          </PageText>
           <div className="wave-inline">
             {['SOC 2 Type II', 'GDPR', 'HIPAA', 'ISO 27001'].map((title) => (
               <Badge key={title} variant="outline">
@@ -382,17 +455,21 @@ export function MarketingPage() {
               ['Audit log', 'Review report exports and changes to team access.'],
             ].map(([title, description]) => (
               <div key={title}>
-                <h3>{title}</h3>
-                <p>{description}</p>
+                <PageText variant="h3" scale="4xl">
+                  {title}
+                </PageText>
+                <PageText scale="2xl">{description}</PageText>
               </div>
             ))}
           </div>
         </section>
+        <Separator />
         <section id="faq" className="wave-pair">
           <div>
-            <Badge>FAQ</Badge>
-            <h2>Common questions</h2>
-            <p>Get monthly product updates</p>
+            <PageText variant="h2" scale={compact ? '7xl' : '9xl'}>
+              Common questions
+            </PageText>
+            <PageText scale="2xl">Get monthly product updates</PageText>
             <Form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -419,34 +496,40 @@ export function MarketingPage() {
             ))}
           </Accordion>
         </section>
-        <section className="wave-center wave-end">
-          <h2>Hear what your audience loves.</h2>
-          <div className="wave-actions">
-            <Button onPress={demo}>Start building</Button>
-            <DropdownMenu>
-              <Button variant="outline">Talk to sales ▾</Button>
-              <DropdownMenuContent aria-label="Contact sales" onAction={(key) => setModal(String(key))}>
-                <MenuItem id="email">Email sales</MenuItem>
-                <MenuItem id="demo">Book a call</MenuItem>
-                <MenuItem id="slack">Slack Connect</MenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-        </section>
+        <Card>
+          <CardContent>
+            <section className="wave-center wave-end">
+              <PageText variant="h2" scale={compact ? '7xl' : '9xl'}>
+                Hear what your audience loves.
+              </PageText>
+              <div className="wave-actions">
+                <Button onPress={() => signup()}>Create account</Button>
+                <DropdownMenu>
+                  <Button variant="outline">Talk to sales ▾</Button>
+                  <DropdownMenuContent aria-label="Contact sales" onAction={(key) => setModal(String(key))}>
+                    <MenuItem id="email">Email sales</MenuItem>
+                    <MenuItem id="demo">Book a call</MenuItem>
+                    <MenuItem id="slack">Slack Connect</MenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
+            </section>
+          </CardContent>
+        </Card>
       </main>
       <footer className="wave-row">
         <div>
           <Brand />
-          <p>© 2026 Waveform</p>
+          <PageText scale="2xl">© 2026 Waveform</PageText>
           <Badge variant="secondary">● All systems operational</Badge>
         </div>
         {Object.entries({ Product: product, Resources: resources }).map(([title, links]) => (
           <div key={title} className="wave-stack">
-            <b>{title}</b>
+            <PageText scale="4xl">{title}</PageText>
             {Object.entries(links).map(([id, text]) => (
-              <a href={'#' + id} key={id}>
+              <Link variant="muted" href={'#' + id} key={id}>
                 {text}
-              </a>
+              </Link>
             ))}
           </div>
         ))}
@@ -461,7 +544,7 @@ export function MarketingPage() {
         {modal === 'demo' ? (
           <Demo close={close} />
         ) : modal === 'signup' || modal === 'login' ? (
-          <AuthPage initialMode={modal} />
+          <AuthPage plan={plan} initialMode={modal} />
         ) : (
           <>
             <DialogTitle>
@@ -477,7 +560,7 @@ export function MarketingPage() {
                 )[modal]
               }
             </DialogTitle>
-            <p>
+            <PageText scale="2xl">
               {
                 (
                   {
@@ -490,14 +573,18 @@ export function MarketingPage() {
                   } as Record<string, string>
                 )[modal]
               }
-            </p>
-            {['email', 'slack'].includes(modal) && <Button onPress={demo}>Request demo</Button>}
+            </PageText>
+            {['email', 'slack'].includes(modal) && (
+              <Button size="sm" onPress={demo}>
+                Request demo
+              </Button>
+            )}
             <Button variant="outline" onPress={close}>
               Close
             </Button>
           </>
         )}
       </Dialog>
-    </div>
+    </PageText>
   );
 }

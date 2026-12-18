@@ -1,3 +1,5 @@
+import { readToken, useTokenVersion } from '../../foundations/token-environment';
+import { PageText } from './PageText';
 import { useState } from 'react';
 import {
   Card,
@@ -5,7 +7,6 @@ import {
   CardTitle,
   CardContent,
   CardDescription,
-  CardAction,
   Badge,
   ChartContainer,
   ChartTooltip,
@@ -17,7 +18,7 @@ import {
   Tab,
   TabPanel,
 } from '@bezel-labs/tritium';
-import { AreaChart, Area, CartesianGrid, XAxis, PieChart, Pie } from 'recharts';
+import { AreaChart, Area, CartesianGrid, XAxis, YAxis, PieChart, Pie } from 'recharts';
 
 const ranges = { '1D': 24, '1W': 7, '1M': 30, '3M': 90, '1Y': 365 };
 const devices = ['Mobile', 'Speaker', 'Desktop', 'Web', 'Car'].map((name, i) => ({
@@ -38,7 +39,7 @@ export function Spark({ seed }: { seed: number }) {
   return (
     <ChartContainer
       aria-hidden="true"
-      style={{ height: 38, width: '100%' }}
+      className="wave-chart wave-spark"
       config={{ value: { color: `var(--chart-${1 + (seed % 3)})` } }}
     >
       <AreaChart data={data}>
@@ -48,8 +49,8 @@ export function Spark({ seed }: { seed: number }) {
           isAnimationActive={false}
           stroke="var(--color-value)"
           fill="var(--color-value)"
-          fillOpacity={0.13}
-          strokeWidth={2}
+          fillOpacity="var(--opacity-faint)"
+          strokeWidth="var(--border-2)"
         />
       </AreaChart>
     </ChartContainer>
@@ -62,14 +63,14 @@ export function Metrics({ tick, compact = false }: { tick: number; compact?: boo
         <Card key={label}>
           <CardHeader>
             <CardDescription>{label}</CardDescription>
-            <CardAction>
-              <Badge variant="secondary">{delta}</Badge>
-            </CardAction>
           </CardHeader>
           <CardContent>
-            <strong className="wave-value">
+            <PageText scale="4xl" as="strong">
               {base ? (base + tick * [13, 782, 5][i]).toLocaleString('en-US') : '1h 42m'}
-            </strong>
+            </PageText>
+            <PageText scale="lg" as="div" className="wave-delta">
+              <Badge variant="secondary">{delta}</Badge> {i === 1 ? 'vs. yesterday' : 'vs. last month'}
+            </PageText>
             <Spark seed={i} />
           </CardContent>
         </Card>
@@ -77,7 +78,14 @@ export function Metrics({ tick, compact = false }: { tick: number; compact?: boo
     </div>
   );
 }
+// Recharts expects pixel numbers for axis spacing. Bezel emits --size-* in px.
+function spacing(key: string) {
+  const value = readToken('--size-' + key);
+  return value ? Number.parseFloat(value) : undefined;
+}
+
 function History({ range }: { range: keyof typeof ranges }) {
+  useTokenVersion();
   const count = ranges[range];
   const hourly = range === '1D';
   const data = Array.from({ length: count }, (_, i) => {
@@ -97,16 +105,27 @@ function History({ range }: { range: keyof typeof ranges }) {
   const total = data.reduce((sum, d) => sum + d.music + d.podcasts, 0);
   return (
     <>
-      <strong className="wave-value">
+      <PageText scale="4xl" as="strong">
         {Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 2 }).format(total)} streams
-      </strong>
+      </PageText>
       <ChartContainer
-        style={{ height: 232, width: '100%' }}
+        className="wave-chart wave-history"
         config={{ music: { label: 'Music' }, podcasts: { label: 'Podcasts' } }}
       >
-        <AreaChart data={data} accessibilityLayer margin={{ top: 12, right: 20, left: 20 }}>
+        <AreaChart
+          data={data}
+          accessibilityLayer
+          margin={{ top: spacing('3'), right: spacing('5'), left: spacing('0'), bottom: spacing('1') }}
+        >
           <CartesianGrid vertical={false} />
-          <XAxis dataKey="label" minTickGap={28} tickLine={false} axisLine={false} />
+          <YAxis
+            width={spacing('12')}
+            tickCount={4}
+            tickFormatter={(value) => (value === 0 ? '0' : value / 1e6 + 'M')}
+            tickLine={false}
+            axisLine={false}
+          />
+          <XAxis dataKey="label" minTickGap={spacing('7')} tickLine={false} axisLine={false} />
           <ChartTooltip content={<ChartTooltipContent />} />
           <ChartLegend content={<ChartLegendContent />} />
           {['music', 'podcasts'].map((key) => (
@@ -115,9 +134,9 @@ function History({ range }: { range: keyof typeof ranges }) {
               type="monotone"
               dataKey={key}
               stroke={`var(--color-${key})`}
-              strokeWidth={2}
+              strokeWidth="var(--border-2)"
               fill={`var(--color-${key})`}
-              fillOpacity={0.16}
+              fillOpacity="var(--opacity-faint)"
               isAnimationActive={false}
             />
           ))}
@@ -135,7 +154,7 @@ export function Listening() {
           <Tabs selectedKey={range} onSelectionChange={(key) => setRange(key as keyof typeof ranges)}>
             <div className="wave-row">
               <CardTitle>Listening history</CardTitle>
-              <TabList aria-label="Time range">
+              <TabList className="wave-ranges" aria-label="Time range">
                 {Object.keys(ranges).map((key) => (
                   <Tab key={key} id={key}>
                     {key}
@@ -149,13 +168,13 @@ export function Listening() {
           </Tabs>
         </CardContent>
       </Card>
-      <Card>
+      <Card id="devices">
         <CardHeader>
           <CardTitle>Streams by device</CardTitle>
         </CardHeader>
         <CardContent>
           <ChartContainer
-            style={{ width: '100%', height: 155 }}
+            className="wave-chart wave-devices"
             config={Object.fromEntries(devices.map((d) => [d.name, { label: d.name, color: d.fill }]))}
           >
             <PieChart accessibilityLayer>
@@ -165,7 +184,6 @@ export function Listening() {
                 dataKey="value"
                 innerRadius="65%"
                 outerRadius="95%"
-                paddingAngle={2}
                 isAnimationActive={false}
               />
               <ChartTooltip content={<ChartTooltipContent hideLabel nameKey="name" />} />
@@ -174,9 +192,12 @@ export function Listening() {
           {devices.map((d) => (
             <div key={d.name} className="wave-row">
               <span>
-                <span style={{ color: d.fill }}>●</span> {d.name}
+                <svg width="var(--size-2)" height="var(--size-2)" aria-hidden="true" viewBox="0 0 8 8">
+                  <circle cx="4" cy="4" r="4" fill={d.fill} />
+                </svg>{' '}
+                {d.name}
               </span>
-              <b>{d.value}%</b>
+              <PageText as="span">{d.value}%</PageText>
             </div>
           ))}
         </CardContent>

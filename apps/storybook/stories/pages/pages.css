@@ -1,35 +1,6 @@
+/* Only page layout lives here. Tritium controls own their appearance. */
 .wave {
-  font: 400 0.875rem/1.5 var(--font-sans);
-  color: var(--foreground);
-  background: var(--background);
   min-height: 100svh;
-}
-.wave * {
-  box-sizing: border-box;
-}
-.wave :is(h1, h2, h3, p) {
-  margin: 0;
-}
-.wave h1,
-.wave-market main > section h2 {
-  font-size: clamp(2rem, 4vw, 3.5rem);
-  letter-spacing: -0.05em;
-  line-height: 1.08;
-  font-weight: 650;
-  text-wrap: balance;
-}
-.wave p,
-.wave small {
-  color: var(--muted-foreground);
-  display: block;
-}
-.wave .tritium-card {
-  border-color: var(--border);
-  min-width: 0;
-}
-.wave .tritium-card__content,
-.wave-stack > * {
-  min-width: 0;
 }
 .wave-brand,
 .wave-inline,
@@ -37,14 +8,14 @@
 .wave-actions,
 .wave-bar,
 .wave-logos,
-.wave-notice {
+.wave-notice,
+.wave-delta {
   display: flex;
   align-items: center;
   gap: var(--size-2);
 }
-.wave-brand {
-  font-size: 1.125rem;
-  letter-spacing: -0.04em;
+.wave-brand,
+.wave-scroll {
   white-space: nowrap;
 }
 .wave-brand svg,
@@ -61,7 +32,8 @@
   justify-content: center;
   flex-wrap: wrap;
 }
-.wave-center {
+.wave-center,
+.wave-notice {
   text-align: center;
 }
 .wave-stack,
@@ -76,15 +48,25 @@
 .wave-stack {
   align-content: start;
 }
+.wave-stack > *,
+.wave-pair > *,
+.wave-three > *,
+.wave-metrics > *,
+.wave-charts > *,
+.wave .tritium-card__content {
+  min-width: 0;
+}
 .wave-pair {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .wave-three {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+
+/* Account form */
 .wave-auth {
   display: grid;
-  grid-template-columns: 1fr minmax(420px, 40%);
+  grid-template-columns: 1fr minmax(var(--size-96), 40%);
   align-items: center;
 }
 .wave-auth > section {
@@ -92,32 +74,28 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: color-mix(in srgb, var(--primary) 7%, var(--background));
-  padding: clamp(2rem, 5vw, 6rem);
+  padding: var(--size-16);
 }
 .wave-art {
   width: 100%;
-  margin-block: 3rem;
+  margin-block: var(--size-12);
 }
-.wave-auth p {
-  font-size: 1.1rem;
-  margin-top: 1rem;
-  max-width: 38ch;
+.wave-auth > section p {
+  margin-top: var(--size-4);
+  max-width: var(--size-96);
 }
 .wave-auth > .wave-stack {
-  width: min(90%, 380px);
-  margin: 2rem auto;
+  width: min(calc(100% - 2 * var(--size-4)), var(--size-96));
+  margin: var(--size-8) auto;
 }
-.wave-auth > .wave-stack > .wave-brand {
+.wave-auth > .wave-stack > .wave-brand,
+.wave-auth [role='status']:empty {
   display: none;
 }
-.wave-auth .tritium-card__title {
-  font-size: 1.3rem;
+.wave-sample {
+  margin-bottom: var(--size-4);
 }
-.wave-auth .tritium-card {
-  --tritium-card-padding: var(--size-6);
-}
-.wave-auth .tritium-button[type='submit'] {
+.wave-submit {
   width: 100%;
 }
 .tritium-dialog .wave-auth {
@@ -129,68 +107,90 @@
 }
 .tritium-dialog .wave-auth > .wave-stack {
   width: 100%;
-  margin: 0;
+  margin: var(--size-0);
 }
+
+/* Dashboard and embedded report */
 .wave-dashboard {
   container-type: inline-size;
-  --tritium-sidebar-width: 13rem;
 }
 .wave-dashboard .tritium-sidebar {
   position: sticky;
-  top: 0;
+  top: var(--size-0);
   height: 100svh;
 }
 .wave-dashboard .wave-brand {
-  padding: 0.25rem;
+  padding: var(--size-1);
 }
 .wave-bar {
-  padding: 0.875rem 1.25rem;
-  border-bottom: 1px solid var(--border);
+  padding: var(--size-3-5) var(--size-5);
 }
 .wave-search {
   margin-left: auto;
-  width: min(42%, 18rem);
+  width: var(--size-72);
 }
 .wave-content {
-  padding: clamp(0.75rem, 2vw, 1.75rem);
+  padding: var(--size-6);
   container-type: inline-size;
-}
-.wave-value {
-  font-size: clamp(1.3rem, 2vw, 1.875rem);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.04em;
 }
 .wave-metrics {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 .wave-charts {
-  grid-template-columns: minmax(0, 2fr) minmax(235px, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(var(--size-60), 1fr);
 }
-.wave .tritium-chart {
+.wave .wave-chart {
   min-height: 0;
   aspect-ratio: auto;
+  width: 100%;
 }
-.wave-scroll {
+.wave-spark {
+  height: var(--size-10);
+}
+.wave-history {
+  height: var(--size-60);
+}
+.wave-devices {
+  height: var(--size-40);
+}
+.wave-trend {
+  width: var(--size-16);
+}
+.wave-scroll,
+.wave-ranges {
   overflow: auto;
-  white-space: nowrap;
 }
-.wave-dashboard .tritium-card__header {
-  gap: 0.35rem;
+.wave-ranges {
+  max-width: 100%;
+  box-sizing: border-box;
 }
-.wave-dashboard .tritium-card__action {
-  align-self: center;
+.wave-empty {
+  overflow-wrap: anywhere;
+}
+.wave-preview-bar {
+  padding: var(--size-2) var(--size-4);
+}
+.wave-delta {
+  margin-block: var(--size-2);
+  flex-wrap: wrap;
+}
+.wave-content > .wave-pair:has(> :only-child) {
+  grid-template-columns: minmax(0, 1fr);
 }
 @container (max-width:1100px) {
   .wave-content > .wave-pair {
     grid-template-columns: minmax(0, 1fr);
   }
 }
-@container (max-width:870px) {
+@container (max-width:890px) {
   .wave-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @container (max-width:740px) {
+  .wave-content {
+    padding: var(--size-3);
+  }
   .wave-charts {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -203,129 +203,124 @@
     min-width: 0;
   }
 }
-@container (max-width:470px) {
+@container (max-width:600px) {
+  .wave-metrics {
+    gap: var(--size-2);
+  }
+  .wave-metrics .wave-spark {
+    display: none;
+  }
+  .wave-bar {
+    padding: var(--size-2);
+  }
+  .wave-delta {
+    gap: var(--size-1);
+    margin-bottom: var(--size-0);
+  }
+}
+@container (max-width:335px) {
   .wave-metrics {
     grid-template-columns: minmax(0, 1fr);
   }
-  .wave-bar {
-    padding: 0.5rem;
-  }
-  .wave-charts .tritium-tabs__tab {
-    padding-inline: 0.4rem;
-  }
 }
+
+/* Marketing */
 .wave-market > header,
 .wave-market > main,
 .wave-market > footer {
-  width: min(92%, 1160px);
+  width: calc(100% - 2 * var(--size-8));
+  max-width: calc(3 * var(--size-96));
   margin: auto;
 }
 .wave-market > header {
-  padding: 1.2rem 0;
+  padding-block: var(--size-5);
 }
 .wave-market .wave-mobile {
   display: none;
 }
 .wave-notice {
-  background: var(--muted);
-  padding: 0.4rem 1rem;
-  font-size: 0.8rem;
-}
-.wave-market a {
-  color: inherit;
+  padding: var(--size-1) var(--size-2);
+  flex-wrap: nowrap;
 }
 .wave-market main > section {
-  padding-block: clamp(3rem, 7vw, 6rem);
-  border-bottom: 1px solid var(--border);
+  padding-block: var(--size-20);
 }
 .wave-market main > section h2 {
-  font-size: clamp(1.9rem, 4vw, 3rem);
-  margin: 1rem 0 2rem;
+  margin-bottom: var(--size-8);
+  text-wrap: balance;
 }
 .wave-market main > section p {
-  font-size: 1.05rem;
-  max-width: 55ch;
-  margin-block: 1rem;
+  max-width: calc(2 * var(--size-72));
+  margin-block: var(--size-4);
+  text-wrap: pretty;
 }
 .wave-market main > .wave-hero {
-  border: 0;
+  padding-block: var(--size-16);
 }
 .wave-hero h1 {
-  font-size: clamp(2.6rem, 6.25vw, 5.75rem);
-  max-width: 19ch;
-  margin: 1.5rem auto;
-}
-.wave-hero em {
-  font-style: normal;
-  color: var(--primary);
+  max-width: calc(2 * var(--size-96));
+  margin: var(--size-0) auto var(--size-5);
+  text-wrap: balance;
 }
 .wave-market main > .wave-hero p,
-.wave-market .wave-center p {
+.wave-market main > .wave-center p {
   margin-inline: auto;
+  text-wrap: balance;
 }
 .wave-actions {
-  margin-top: 2rem;
+  margin-top: var(--size-8);
 }
-.wave-market #example {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  overflow: auto;
-  max-height: 76vh;
-  box-shadow: 0 18px 56px color-mix(in srgb, var(--primary) 12%, transparent);
+.wave-market .wave-dashboard {
+  min-height: 0;
+}
+.wave-market #example .wave-content {
+  padding: var(--size-2);
 }
 .wave-logos {
-  font-size: clamp(1rem, 2vw, 1.65rem);
-  letter-spacing: -0.04em;
   justify-content: space-evenly;
-  margin-top: 2rem;
-}
-.wave-logos small {
-  font-size: 0.875rem;
-  letter-spacing: normal;
+  margin-top: var(--size-8);
 }
 .wave-market .wave-three {
-  margin-top: 1rem;
+  margin-top: var(--size-4);
 }
 .wave-illustration {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2%;
-  height: 130px;
-}
-.wave-illustration i {
-  width: 1.5%;
-  border-radius: 1rem;
+  width: 100%;
+  height: var(--size-32);
 }
 .wave-market main > section.wave-pair {
-  gap: 3rem;
+  gap: var(--size-12);
   align-items: center;
 }
 .wave-market blockquote {
-  font-size: 1.3rem;
-  margin: 2rem 0;
+  margin-block: var(--size-8);
+  margin-inline: var(--size-0);
 }
-.wave-market .wave-featured {
-  border-color: var(--primary);
+.wave-market #study h2 {
+  margin-top: var(--size-5);
 }
-.wave-market .wave-end {
-  background: var(--muted);
-  border-radius: var(--radius-xl);
-}
-.wave-market footer {
-  padding-block: 4rem;
-  align-items: flex-start;
-  gap: 2rem;
-}
-.wave-market footer a {
-  text-decoration: none;
-}
-.wave-market footer a:hover {
-  text-decoration: underline;
+.wave-market #security .wave-three {
+  margin-top: var(--size-8);
 }
 .wave-market #security .wave-inline,
 .wave-market #faq .wave-inline {
   flex-wrap: wrap;
+}
+.wave-end {
+  display: grid;
+  gap: var(--size-6);
+  padding-block: var(--size-12);
+}
+.wave-end h2 {
+  text-wrap: balance;
+}
+.wave-end .wave-actions {
+  margin: var(--size-0);
+  gap: var(--size-3);
+}
+.wave-market footer {
+  padding-block: var(--size-16);
+  align-items: flex-start;
+  gap: var(--size-8);
 }
 @media (max-width: 950px) {
   .wave-market .tritium-navigation-menu,
@@ -336,14 +331,26 @@
   .wave-auth > .wave-stack > .wave-brand {
     display: inline-flex;
   }
-  .wave-auth {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  .wave-auth,
   .wave-market main > section.wave-pair {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 720px) {
+  .wave-market > header,
+  .wave-market > main,
+  .wave-market > footer {
+    width: calc(100% - 2 * var(--size-4));
+  }
+  .wave-market main > section {
+    padding-block: var(--size-12);
+  }
+  .wave-market main > .wave-hero {
+    padding-block: var(--size-10);
+  }
+  .wave-end {
+    padding-block: var(--size-6);
+  }
   .wave-three,
   .wave-pair {
     grid-template-columns: minmax(0, 1fr);
@@ -352,12 +359,26 @@
     display: none;
   }
   .wave-market > header .wave-inline {
-    gap: 0.25rem;
+    gap: var(--size-1);
   }
-  .wave-market > header .wave-brand {
-    font-size: 1rem;
+}
+@media (max-width: 520px) {
+  .wave-preview-bar {
+    padding: var(--size-2);
   }
-  .wave-market > header .tritium-button {
-    padding-inline: 0.5rem;
+  .wave-market .wave-actions {
+    margin-top: var(--size-5);
+  }
+  .wave-sample {
+    gap: var(--size-0);
+  }
+}
+@media (max-width: 380px) {
+  .wave-market #example .wave-content {
+    padding-inline: var(--size-0);
+  }
+  .wave-end .wave-actions {
+    flex-direction: column;
+    align-items: stretch;
   }
 }

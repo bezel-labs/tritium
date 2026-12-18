@@ -1,5 +1,7 @@
+import { PageText } from './PageText';
 import {
   Badge,
+  Button,
   Card,
   CardHeader,
   CardTitle,
@@ -12,6 +14,11 @@ import {
   TableRow,
   TableCell,
   Avatar,
+  Empty,
+  EmptyTitle,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyContent,
 } from '@bezel-labs/tritium';
 import { Spark } from './Listening';
 
@@ -38,23 +45,32 @@ const tables = {
     rows: tracks.flatMap((track, i) => [track, shows[i]]),
   },
 };
+function matches(row: string[], query: string) {
+  return [row[0], row[1], row[3]].join(' ').toLowerCase().includes(query.trim().toLowerCase());
+}
+function hasMatches(query: string) {
+  return tables.recent.rows.some((row) => matches(row, query));
+}
 export function Catalog({
+  live = true,
   kind,
   tick,
   query = '',
 }: {
   kind: keyof typeof tables;
+  live?: boolean;
   tick?: number;
   query?: string;
 }) {
   const { title, headers, rows } = tables[kind];
+  if (query && !rows.some((row) => matches(row, query))) return null;
   return (
     <Card id={tick === undefined ? undefined : kind}>
       <CardHeader>
         <CardTitle>{title}</CardTitle>
         <CardAction>
           <Badge variant="outline">
-            {kind === 'recent' ? 'Worldwide' : tick === undefined ? '24 hours' : 'Live'}
+            {kind === 'recent' ? 'Worldwide' : tick === undefined ? '24 hours' : live ? 'Live' : 'Paused'}
           </Badge>
         </CardAction>
       </CardHeader>
@@ -70,8 +86,7 @@ export function Catalog({
             </TableHeader>
             <TableBody renderEmptyState={() => 'No matches'}>
               {rows.map(([name, artist, duration, city], i) => {
-                if (![name, artist, city].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
-                  return null;
+                if (!matches([name, artist, duration, city], query)) return null;
                 const plays =
                   (kind === 'tracks' ? 8421300 : 1798000) -
                   i * (kind === 'tracks' ? 935124 : 249200) +
@@ -81,7 +96,7 @@ export function Catalog({
                     ? [
                         plays.toLocaleString('en-US'),
                         ['+12%', '+8%', '−3%', '+5%', '+2%'][i],
-                        <div key="trend" style={{ width: 68 }}>
+                        <div key="trend" className="wave-trend">
                           <Spark seed={i + 1} />
                         </div>,
                       ]
@@ -101,16 +116,10 @@ export function Catalog({
                     <TableCell>
                       <div className="wave-inline">
                         {kind !== 'recent' && i + 1}
-                        <Avatar
-                          size="sm"
-                          fallback={name[0]}
-                          style={{
-                            background: `color-mix(in srgb,var(--chart-${(i % 5) + 1}) 25%,var(--background))`,
-                          }}
-                        />
+                        <Avatar size="sm" fallback={name[0]} />
                         <div>
                           {name}
-                          {kind !== 'recent' && <small>{artist}</small>}
+                          {kind !== 'recent' && <PageText scale="lg">{artist}</PageText>}
                         </div>
                       </div>
                     </TableCell>
@@ -125,5 +134,39 @@ export function Catalog({
         </div>
       </CardContent>
     </Card>
+  );
+}
+
+export function CatalogResults({
+  query,
+  tick,
+  live,
+  clear,
+}: {
+  query: string;
+  tick: number;
+  live: boolean;
+  clear: () => void;
+}) {
+  return query && !hasMatches(query) ? (
+    <Empty className="wave-empty">
+      <EmptyHeader>
+        <EmptyTitle role="status">No results for “{query}”</EmptyTitle>
+        <EmptyDescription>Try an artist, track, podcast or city.</EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent>
+        <Button variant="outline" onPress={clear}>
+          Clear search
+        </Button>
+      </EmptyContent>
+    </Empty>
+  ) : (
+    <>
+      <div className="wave-pair">
+        <Catalog kind="tracks" tick={tick} query={query} live={live} />
+        <Catalog kind="shows" tick={tick} query={query} live={live} />
+      </div>
+      <Catalog kind="recent" tick={tick} query={query} />
+    </>
   );
 }

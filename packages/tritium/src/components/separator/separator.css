@@ -1,8 +1,11 @@
 .tritium-separator {
-  --tritium-separator-color: var(--border);
+  --tritium-separator-color: var(--border-subtle);
 
   flex: none;
   align-self: stretch;
+  /* Reset the native hr so only the token-sized line is drawn. */
+  border: 0;
+  margin: var(--size-0);
   background: var(--tritium-separator-color);
 }
 

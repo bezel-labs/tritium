@@ -126,7 +126,9 @@ const meta = {
   title: 'Components/Sidebar',
   component: Sidebar,
   tags: ['autodocs'],
+  args: { bordered: false },
   argTypes: {
+    bordered: { control: 'boolean', description: 'Show a divider along the edge facing the page.' },
     side: { control: 'inline-radio', options: ['left', 'right'] },
     collapsible: {
       description: '`offcanvas` slides it away, `icon` shrinks it to an icon rail, `none` keeps it open.',
@@ -139,7 +141,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'The app\'s side navigation. A `SidebarProvider` holds the open state and lays out a `Sidebar` beside a `SidebarInset`; a `SidebarTrigger` or Cmd/Ctrl + B toggles it. Menu rows are React Aria links or buttons with a tooltip when collapsed to icons. Below 768px it becomes a `Sheet`. Uses the Bezel `sidebar-*` tokens, and the stable `tritium-sidebar` class is available for overrides.',
+          'The app\'s side navigation. A `SidebarProvider` holds the open state and lays out a `Sidebar` beside a `SidebarInset`; a `SidebarTrigger` or Cmd/Ctrl + B toggles it. Menu rows are React Aria links or buttons with a tooltip when collapsed to icons. Below 768px it becomes a `Sheet`. The panel is borderless by default. Set `bordered` to use the Bezel `--border-default` and `--sidebar-border` tokens, and the stable `tritium-sidebar` class is available for overrides.',
       },
     },
   },
@@ -150,6 +152,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = { args: { collapsible: 'icon' } };
+
+export const Bordered: Story = { args: { bordered: true, collapsible: 'icon' } };
 
 export const Hidden: Story = { args: { collapsible: 'offcanvas' } };
 

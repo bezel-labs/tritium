@@ -285,7 +285,6 @@ pre {
   overflow-y: auto;
   overscroll-behavior: contain;
   background: var(--background);
-  border-inline-end: 0;
   scrollbar-width: thin;
 }
 

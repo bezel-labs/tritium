@@ -36,7 +36,7 @@ import { Link as AriaLink } from 'react-aria-components';
 import { GITHUB_URL, STORYBOOK_URL } from '@/lib/site';
 import { ContextScope } from '../context-scope';
 import { Pill } from '../pill';
-import { contextLabel, useContexts } from '../use-context';
+import { useTheme } from '../use-context';
 import { AccessIcon, AgentIcon, ArrowRight, CssIcon, GitHubIcon, TokenIcon, TritiumMark } from '../icons';
 import { ContextCard, ContrastCard, SemanticColorsCard, TryTokenCard } from './token-cards';
 import { asStyle, previewVars, usePreview } from './token-preview';
@@ -118,7 +118,7 @@ const FACES = [
 ] as const;
 
 function Sheet({ componentCount }: { componentCount: number }) {
-  const contexts = useContexts();
+  const { themes } = useTheme();
   return (
     <section className="sheet" aria-labelledby="sheet-title">
       <div className="bento">
@@ -145,12 +145,12 @@ function Sheet({ componentCount }: { componentCount: number }) {
           link={{ href: '/foundations/colors', label: 'See the colors' }}
         >
           <div className="context-pair">
-            {contexts.map((name) => (
+            {themes.map(({ id: name, label }) => (
               <ContextScope key={name} context={name} className="context-pair__item">
                 <Card className="mini-card">
                   <CardHeader>
                     <CardTitle>Invite</CardTitle>
-                    <CardDescription>{contextLabel(name)}</CardDescription>
+                    <CardDescription>{label}</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <Button size="sm" isFullWidth>

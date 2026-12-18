@@ -22,7 +22,7 @@
   },
   "devDependencies": {
     "@bezel-labs/crystal": "^1.0.0",
-    "@bezel-labs/loupe": "^0.2.0",
+    "@bezel-labs/loupe": "git+https://github.com/bezel-labs/loupe.git#b0e41afe7442df1e7fda1cdb49b066a9c0e3a8ae",
     "@chromatic-com/storybook": "^5.4.0",
     "@eslint/js": "^10.0.1",
     "@internationalized/date": "^3.12.4",

@@ -1,52 +1,28 @@
 'use client';
 
+import { createThemeSelector } from '@bezel-labs/loupe';
 import { CONTEXTS } from '@bezel-labs/tritium';
 import { setLiveTheme } from '@tritium/storybook/foundations/live-theme';
-import { readActiveContext, subscribeTokens } from '@tritium/storybook/foundations/token-environment';
 import { useSyncExternalStore } from 'react';
 import { CONTEXT_STORAGE_KEY } from '@/lib/site';
 
-export type Theme = { id: string; label: string };
-let labels = new Map<string, string>();
-export function contextLabel(name: string) {
-  return labels.get(name) ?? name.charAt(0).toUpperCase() + name.slice(1);
+export const selector = createThemeSelector(CONTEXTS);
+const serverSnapshot = { ...selector.getSnapshot(), selected: 'default' };
+
+export function useTheme() {
+  return useSyncExternalStore(selector.subscribe, selector.getSnapshot, () => serverSnapshot);
 }
 
-let contexts: readonly string[] = CONTEXTS;
-const listeners = new Set<() => void>();
-
-function subscribe(onChange: () => void) {
-  listeners.add(onChange);
-  return () => {
-    listeners.delete(onChange);
-  };
-}
-
-export function useContexts() {
-  return useSyncExternalStore(subscribe, () => contexts, () => CONTEXTS);
-}
-
-export function useActiveContext() {
-  return useSyncExternalStore(subscribeTokens, readActiveContext, () => 'default');
-}
-
-export function applyContext(context: string) {
-  if (!contexts.includes(context)) return;
-  if (document.documentElement.dataset.bezelTheme) return setLiveTheme(context);
-  const classes = document.documentElement.classList;
-  contexts.forEach((name) => name !== 'default' && classes.toggle(name, name === context));
-  if (window.parent !== window) return;
-  try {
-    window.localStorage.setItem(CONTEXT_STORAGE_KEY, context);
-  } catch {
-    // Storage unavailable in private mode.
-  }
-}
-
-/** Replace the full project list, removing a renamed or deleted theme's class as well. */
-export function syncContexts(next: readonly string[], selected: string, themes: Theme[] = []) {
-  labels = new Map(themes.map(({ id, label }) => [id, label]));
-  contexts = next;
-  setLiveTheme(next.includes(selected) ? selected : 'default');
-  listeners.forEach((notify) => notify());
+export function bindTheme() {
+  return selector.subscribe(({ selected, live }) => {
+    if (live) return setLiveTheme(selected);
+    const classes = document.documentElement.classList;
+    CONTEXTS.forEach((name) => name !== 'default' && classes.toggle(name, name === selected));
+    if (window.parent !== window) return;
+    try {
+      window.localStorage.setItem(CONTEXT_STORAGE_KEY, selected);
+    } catch {
+      // Storage can be unavailable in private mode.
+    }
+  });
 }

@@ -16,7 +16,7 @@ function notify() {
   listeners.forEach((listener) => listener())
 }
 
-export function subscribeTokens(listener: () => void) {
+function subscribeTokens(listener: () => void) {
   if (listeners.size === 0) {
     observer = new MutationObserver(notify)
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-bezel-theme'] })

@@ -3,14 +3,16 @@ import { addons } from 'storybook/manager-api';
 import { create } from 'storybook/theming';
 
 // Brands the sidebar with the Tritium logo (public/, from the logo pack), following the OS
-// light or dark preference as Storybook's default theme does.
+// light or dark preference as Storybook's default theme does. The logo goes in brandTitle as an
+// <img> so it can have a fixed height: as brandImage, Storybook sizes it from the SVG's own
+// width, which fills the whole sidebar.
 const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+const logo = dark ? './tritium-logo-white.svg' : './tritium-logo-black.svg';
 addons.setConfig({
   theme: create({
     base: dark ? 'dark' : 'light',
-    brandTitle: 'Tritium',
+    brandTitle: `<img src="${logo}" alt="Tritium" style="display:block;height:24px;width:auto">`,
     brandUrl: 'https://tritium.bezel.new',
-    brandImage: dark ? './tritium-logo-white.svg' : './tritium-logo-black.svg',
     brandTarget: '_self',
   }),
 });

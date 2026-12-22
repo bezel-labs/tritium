@@ -11,5 +11,5 @@ export const githubComponentUrl = (slug: string) =>
 /** localStorage key for the chosen context. @bezel-labs/loupe and Storybook read the same key. */
 export const CONTEXT_STORAGE_KEY = 'radium-context';
 
-/** The Bezel API, which takes update sign-ups on POST /email/waitlist. */
+/** The Bezel API, which takes Tritium Pro waitlist sign-ups on POST /email/waitlist. */
 export const BEZEL_API_URL = process.env.NEXT_PUBLIC_BEZEL_API_URL ?? 'https://api.bezel.new';

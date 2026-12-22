@@ -95,7 +95,7 @@ function Hero({ componentCount }: { componentCount: number }) {
           <Pill href="/components/accordion">Browse components</Pill>
         </div>
         <div className="hero__waitlist">
-          <p className="hero__waitlist-label">Get an email when new components ship.</p>
+          <p className="hero__waitlist-label">Tritium Pro is coming. Join the waitlist.</p>
           <WaitlistSignup />
         </div>
       </div>

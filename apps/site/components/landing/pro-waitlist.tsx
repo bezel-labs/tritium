@@ -8,7 +8,7 @@ import { FORM_MIN_FILL_MS } from './waitlist-options';
 
 type State = 'idle' | 'sending' | 'done' | 'error';
 
-/** One email field and a button: the whole sign-up for component updates. */
+/** One email field and a button: the whole Tritium Pro waitlist sign-up. */
 export function WaitlistSignup({ className, size = 'default' }: { className?: string; size?: 'sm' | 'default' }) {
   const [email, setEmail] = useState('');
   const [honeypot, setHoneypot] = useState('');
@@ -41,7 +41,7 @@ export function WaitlistSignup({ className, size = 'default' }: { className?: st
   if (state === 'done') {
     return (
       <p className={['waitlist-signup__done', className].filter(Boolean).join(' ')} role="status">
-        You’re subscribed. We’ll email you when new components ship.
+        You’re on the list. We’ll email you when Tritium Pro opens.
       </p>
     );
   }
@@ -66,7 +66,7 @@ export function WaitlistSignup({ className, size = 'default' }: { className?: st
           onChange={setEmail}
         />
         <Button type="submit" size={size} isPending={state === 'sending'}>
-          Get updates
+          Join the waitlist
         </Button>
       </div>
       {/* Honeypot: hidden from people and screen readers; only bots fill it in */}
@@ -92,14 +92,14 @@ export function WaitlistSignup({ className, size = 'default' }: { className?: st
   );
 }
 
-/** The homepage's updates section: the same one-field sign-up as the hero. */
+/** The homepage's Tritium Pro section: what Pro is, and the same one-field sign-up as the hero. */
 export function ProWaitlist() {
   return (
     <section id="waitlist" className="waitlist" aria-labelledby="waitlist-title">
-      <h2 id="waitlist-title">New components are on the way</h2>
+      <h2 id="waitlist-title">Tritium Pro is on the way</h2>
       <p>
-        Tritium keeps growing, with more components and complete page blocks built on React Aria and your Bezel
-        tokens. Leave your email and we’ll tell you when new ones are released.
+        More components and complete page blocks, built the same way as the free library and installed with the
+        shadcn CLI. Join the waitlist and we’ll email you when it opens.
       </p>
       <WaitlistSignup />
     </section>

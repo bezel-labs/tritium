@@ -20,7 +20,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A floating panel anchored to a trigger, built on the React Aria `Popover` and `DialogTrigger`. It opens on press, traps focus while open, closes on Escape or an outside click, and returns focus to the trigger. Put any content inside, including form controls. For text-only hints, use Tooltip; for a list of actions, use Dropdown Menu. Styling comes from Bezel CSS variables, and the stable `tritium-popover` class is available for overrides.',
+          'A floating panel anchored to a trigger, built on the React Aria `Popover` and `DialogTrigger`. It opens on press, traps focus while open, closes on Escape or an outside click, and returns focus to the trigger. Put any content inside, including form controls. For text-only hints, use Tooltip; for a list of actions, use Dropdown Menu. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="popover"]` to override it.',
       },
     },
   },

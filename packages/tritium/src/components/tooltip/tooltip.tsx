@@ -1,3 +1,5 @@
+'use client';
+
 import type { ComponentProps } from 'react';
 import {
   Tooltip as AriaTooltip,
@@ -5,8 +7,8 @@ import {
   composeRenderProps,
   type TooltipTriggerComponentProps,
 } from 'react-aria-components';
-import '../_shared/overlay.css';
-import './tooltip.css';
+import { cx } from '../_shared/cx';
+import styles from './tooltip.module.css';
 
 /**
  * Wraps the trigger and the `Tooltip`. The trigger must be focusable, such as a `Button` or `Link`,
@@ -21,11 +23,10 @@ export type TooltipProps = ComponentProps<typeof AriaTooltip>;
 export function Tooltip({ className, offset = 6, ...props }: TooltipProps) {
   return (
     <AriaTooltip
+      data-slot="tooltip"
       {...props}
       offset={offset}
-      className={composeRenderProps(className, (className) =>
-        className ? `tritium-tooltip ${className}` : 'tritium-tooltip',
-      )}
+      className={composeRenderProps(className, (className) => cx(styles.root, className))}
     />
   );
 }

@@ -1,3 +1,5 @@
+'use client';
+
 import {
   createContext,
   useCallback,
@@ -9,8 +11,10 @@ import {
   type KeyboardEvent,
 } from 'react';
 import useEmblaCarousel, { type UseEmblaCarouselType } from 'embla-carousel-react';
+import { composeRenderProps } from 'react-aria-components';
+import { cx } from '../_shared/cx';
 import { Button, type ButtonProps } from '../button/button';
-import './carousel.css';
+import styles from './carousel.module.css';
 
 type EmblaApi = NonNullable<UseEmblaCarouselType[1]>;
 type EmblaOptions = Parameters<typeof useEmblaCarousel>[0];
@@ -33,8 +37,6 @@ function useCarousel() {
   if (!context) throw new Error('Carousel parts must be used inside a <Carousel>.');
   return context;
 }
-
-const cx = (base: string, className?: string) => (className ? `${base} ${className}` : base);
 
 export type CarouselProps = ComponentProps<'div'> & {
   /** Direction the slides scroll in. */
@@ -110,10 +112,11 @@ export function Carousel({
       <div
         role="region"
         aria-roledescription="carousel"
+        data-slot="carousel"
         {...props}
         onKeyDownCapture={handleKeyDown}
         data-orientation={orientation}
-        className={cx('tritium-carousel', className)}
+        className={cx(styles.root, className)}
       >
         {children}
       </div>
@@ -125,11 +128,12 @@ export function Carousel({
 export function CarouselContent({ className, ...props }: ComponentProps<'div'>) {
   const { viewportRef, orientation } = useCarousel();
   return (
-    <div ref={viewportRef} className="tritium-carousel__viewport">
+    <div ref={viewportRef} data-slot="carousel-viewport" className={styles.viewport}>
       <div
+        data-slot="carousel-content"
         {...props}
         data-orientation={orientation}
-        className={cx('tritium-carousel__content', className)}
+        className={cx(styles.content, className)}
       />
     </div>
   );
@@ -142,9 +146,10 @@ export function CarouselItem({ className, ...props }: ComponentProps<'div'>) {
     <div
       role="group"
       aria-roledescription="slide"
+      data-slot="carousel-item"
       {...props}
       data-orientation={orientation}
-      className={cx('tritium-carousel__item', className)}
+      className={cx(styles.item, className)}
     />
   );
 }
@@ -177,7 +182,9 @@ export function CarouselPrevious({ className, variant = 'outline', size = 'sm', 
       isIconOnly
       isDisabled={!canScrollPrev}
       onPress={scrollPrev}
-      className={cx(`tritium-carousel__nav tritium-carousel__nav--previous`, className as string | undefined)}
+      className={composeRenderProps(className, (className) =>
+        cx(styles.nav, styles.previous, className),
+      )}
     >
       <ArrowIcon direction={orientation === 'horizontal' ? 'left' : 'up'} />
     </Button>
@@ -196,7 +203,9 @@ export function CarouselNext({ className, variant = 'outline', size = 'sm', ...p
       isIconOnly
       isDisabled={!canScrollNext}
       onPress={scrollNext}
-      className={cx(`tritium-carousel__nav tritium-carousel__nav--next`, className as string | undefined)}
+      className={composeRenderProps(className, (className) =>
+        cx(styles.nav, styles.next, className),
+      )}
     >
       <ArrowIcon direction={orientation === 'horizontal' ? 'right' : 'down'} />
     </Button>

@@ -14,7 +14,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Shows where the current page sits in a hierarchy, built on the React Aria `Breadcrumbs` and `Breadcrumb`. The last crumb is the current page: it is marked `aria-current` and is not a link. Styling comes from Bezel CSS variables, and the stable `tritium-breadcrumbs` and `tritium-breadcrumb` classes are available for overrides.',
+          'Shows where the current page sits in a hierarchy, built on the React Aria `Breadcrumbs` and `Breadcrumb`. The last crumb is the current page: it is marked `aria-current` and is not a link. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="breadcrumbs"]` and `[data-slot="breadcrumb"]` to override it.',
       },
     },
   },

@@ -1,0 +1,21 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-1, 4px);
+  margin: var(--size-0, 0px);
+  padding: var(--size-0, 0px);
+  list-style: none;
+}
+
+.ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-10, 40px);
+  height: var(--size-10, 40px);
+  color: var(--muted-foreground, oklch(0.556 0 0));
+  font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
+  font-size: var(--typography-sm-font-size, 0.875rem);
+  user-select: none;
+}

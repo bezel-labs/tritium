@@ -16,7 +16,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A pulsing placeholder shown while content loads. It is hidden from assistive technology, so mark the loading region with `aria-busy` on its container. The pulse stops for users who prefer reduced motion. Styling comes from Bezel CSS variables, and the stable `tritium-skeleton` class is available for overrides.',
+          'A pulsing placeholder shown while content loads. It is hidden from assistive technology, so mark the loading region with `aria-busy` on its container. The pulse stops for users who prefer reduced motion. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="skeleton"]` to override it.',
       },
     },
   },

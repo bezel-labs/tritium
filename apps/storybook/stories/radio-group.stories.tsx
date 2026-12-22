@@ -21,7 +21,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A set of mutually exclusive options, built on the React Aria `RadioGroup` and `Radio`. Arrow keys move between options and Tab leaves the group. `RadioGroup` adds the label, description and error message; each option is a `Radio`. Styling comes from Bezel CSS variables, and the stable `tritium-radio-group` and `tritium-radio` classes are available for overrides.',
+          'A set of mutually exclusive options, built on the React Aria `RadioGroup` and `Radio`. Arrow keys move between options and Tab leaves the group. `RadioGroup` adds the label, description and error message; each option is a `Radio`. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="radio-group"]` and `[data-slot="radio"]` to override it.',
       },
     },
   },

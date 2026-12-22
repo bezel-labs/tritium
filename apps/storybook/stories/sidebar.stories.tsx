@@ -33,12 +33,12 @@ const settings = <Icon d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM8 1.5v2M8 
 
 function Shell({ children, ...props }: { children: ReactNode } & Partial<React.ComponentProps<typeof Sidebar>>) {
   return (
-    <SidebarProvider style={{ height: 420, border: '1px solid var(--border)', overflow: 'hidden' }}>
+    <SidebarProvider style={{ height: 420, border: '1px solid var(--border, oklch(0.922 0 0))', overflow: 'hidden' }}>
       <Sidebar {...props} aria-label="Main">
         {children}
       </Sidebar>
       <SidebarInset>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: 12, borderBottom: '1px solid var(--border)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: 12, borderBottom: '1px solid var(--border, oklch(0.922 0 0))' }}>
           <SidebarTrigger />
           <span style={{ fontWeight: 600 }}>Dashboard</span>
         </div>
@@ -141,7 +141,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'The app\'s side navigation. A `SidebarProvider` holds the open state and lays out a `Sidebar` beside a `SidebarInset`; a `SidebarTrigger` or Cmd/Ctrl + B toggles it. Menu rows are React Aria links or buttons with a tooltip when collapsed to icons. Below 768px it becomes a `Sheet`. The panel is borderless by default. Set `bordered` to use the Bezel `--border-default` and `--sidebar-border` tokens, and the stable `tritium-sidebar` class is available for overrides.',
+          'The app\'s side navigation. A `SidebarProvider` holds the open state and lays out a `Sidebar` beside a `SidebarInset`; a `SidebarTrigger` or Cmd/Ctrl + B toggles it. Menu rows are React Aria links or buttons with a tooltip when collapsed to icons. Below 768px it becomes a `Sheet`. The panel is borderless by default. Set `bordered` to use the Bezel `--border-default` and `--sidebar-border` tokens, with neutral defaults when they are missing. Target `[data-slot="sidebar"]` to override it.',
       },
     },
   },

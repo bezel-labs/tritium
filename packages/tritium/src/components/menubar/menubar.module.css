@@ -1,0 +1,52 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-1, 4px);
+  padding: var(--size-1, 4px);
+  border: var(--border-default, 1px) solid var(--border, oklch(0.922 0 0));
+  border-radius: var(--radius-md, 8px);
+  background: var(--background, oklch(1 0 0));
+  color: var(--foreground, oklch(0.145 0 0));
+  font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
+  font-size: var(--typography-sm-font-size, 0.875rem);
+  line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
+  letter-spacing: var(--typography-sm-letter-spacing, 0em);
+}
+
+.trigger {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-8, 32px);
+  padding: var(--size-0, 0px) var(--size-3, 12px);
+  border: 0;
+  border-radius: var(--radius-sm, 6px);
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--font-weight-semi-bold, 600);
+  letter-spacing: inherit;
+  cursor: default;
+}
+
+.trigger[data-hovered],
+.trigger[data-pressed],
+.trigger[aria-expanded='true'] {
+  background: var(--accent, oklch(0.97 0 0));
+  color: var(--accent-foreground, oklch(0.205 0 0));
+}
+
+/* Pressed shows the accent at the pressed opacity, like a ghost Button. */
+.trigger[data-pressed] {
+  background: color-mix(in oklab, var(--accent, oklch(0.97 0 0)) calc(var(--opacity-pressed, 0.8) * 100%), transparent);
+}
+
+.trigger[data-focus-visible] {
+  outline: var(--focus-ring-width, 2px) solid var(--ring, oklch(0.708 0 0));
+  outline-offset: calc(-1 * var(--border-2, 2px));
+}
+
+.trigger[data-disabled] {
+  opacity: var(--opacity-disabled, 0.5);
+}

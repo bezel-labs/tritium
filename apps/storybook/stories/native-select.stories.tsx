@@ -16,7 +16,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A styled browser `<select>`. It keeps the operating system\'s picker, which is the best experience on touch devices, and works without any JavaScript state. Use `<option>` and `<optgroup>` children, and pair it with `Label` through `htmlFor`. For custom option content or a searchable list, use Select or Combobox. `className` and `style` apply to the wrapper; all other props go on the `<select>`. Styling comes from Bezel CSS variables, and the stable `tritium-native-select` class is available for overrides.',
+          'A styled browser `<select>`. It keeps the operating system\'s picker, which is the best experience on touch devices, and works without any JavaScript state. Use `<option>` and `<optgroup>` children, and pair it with `Label` through `htmlFor`. For custom option content or a searchable list, use Select or Combobox. `className` and `style` apply to the wrapper; all other props go on the `<select>`. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="native-select"]` to override it.',
       },
     },
   },

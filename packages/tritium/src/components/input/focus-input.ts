@@ -1,3 +1,5 @@
+'use client';
+
 import type { MouseEvent } from 'react';
 
 // Clicking the padding or a non-interactive start or end content should focus the input,

@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useState, type ComponentProps, type Key, type ReactNode } from 'react';
 import {
   Autocomplete,
@@ -6,11 +8,11 @@ import {
   SearchField,
   useFilter,
 } from 'react-aria-components';
+import { cx } from '../_shared/cx';
+import listBox from '../_shared/list-box.module.css';
 import { ModalDialog } from '../_shared/modal-dialog';
 import { MenuItem, MenuSection, MenuSeparator } from '../menu/menu';
-import '../_shared/list-box.css';
-import '../menu/menu.css';
-import './command.css';
+import styles from './command.module.css';
 
 function SearchIcon() {
   return (
@@ -50,17 +52,22 @@ export function Command({
 }: CommandProps) {
   const { contains } = useFilter({ sensitivity: 'base' });
   return (
-    <div {...props} className={className ? `tritium-command ${className}` : 'tritium-command'}>
+    <div data-slot="command" {...props} className={cx(styles.root, className)}>
       <Autocomplete filter={contains}>
-        <SearchField aria-label={ariaLabel} className="tritium-command__search" autoFocus>
+        <SearchField data-slot="command-search" aria-label={ariaLabel} className={styles.search} autoFocus>
           <SearchIcon />
-          <AriaInput placeholder={placeholder} className="tritium-command__input" />
+          <AriaInput data-slot="command-input" placeholder={placeholder} className={styles.input} />
         </SearchField>
         <AriaMenu
+          data-slot="command-list"
           aria-label={ariaLabel}
           onAction={onAction}
-          renderEmptyState={() => <div className="tritium-command__empty">{emptyMessage}</div>}
-          className="tritium-list-box tritium-menu tritium-command__list"
+          renderEmptyState={() => (
+            <div data-slot="command-empty" className={styles.empty}>
+              {emptyMessage}
+            </div>
+          )}
+          className={cx(listBox.root, styles.list)}
         >
           {children}
         </AriaMenu>
@@ -115,7 +122,7 @@ export function CommandDialog({
       isOpen={open}
       onOpenChange={setOpen}
       aria-label={props['aria-label']}
-      className="tritium-command-dialog"
+      className={styles.dialog}
     >
       <Command
         {...props}

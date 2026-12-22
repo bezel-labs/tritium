@@ -23,7 +23,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A placeholder for a view with nothing to show yet, such as an empty list or a first-run screen. Compose it from `EmptyHeader` (with `EmptyMedia`, `EmptyTitle` and `EmptyDescription`) and `EmptyContent` for actions. Styling comes from Bezel CSS variables, and the stable `tritium-empty` class is available for overrides.',
+          'A placeholder for a view with nothing to show yet, such as an empty list or a first-run screen. Compose it from `EmptyHeader` (with `EmptyMedia`, `EmptyTitle` and `EmptyDescription`) and `EmptyContent` for actions. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="empty"]` to override it.',
       },
     },
   },

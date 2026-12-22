@@ -1,17 +1,19 @@
+'use client';
+
 import type { ReactNode } from 'react';
 import {
-  Label,
   Meter as AriaMeter,
   composeRenderProps,
   type MeterProps as AriaMeterProps,
 } from 'react-aria-components';
-import type { ProgressSize } from '../progress/progress';
-import '../progress/progress.css';
-import './meter.css';
+import { cx } from '../_shared/cx';
+import { ProgressLayout } from '../progress/progress';
+import { progressRootClass, type ProgressSize } from '../progress/progress-class';
+import styles from './meter.module.css';
 
 export type MeterVariant = 'default' | 'success' | 'warning' | 'destructive';
 
-// Meter shares Progress's track and fill, so it uses the `tritium-progress` classes too.
+// Meter shares Progress's track and fill, so it renders through Progress's layout and classes.
 export type MeterProps = Omit<AriaMeterProps, 'children'> & {
   /** The visible label. Without one, pass an `aria-label`. */
   label?: ReactNode;
@@ -31,26 +33,22 @@ export function Meter({
   variant = 'default',
   ...props
 }: MeterProps) {
-  const base = `tritium-progress tritium-meter tritium-meter--${variant} tritium-progress--size-${size}`;
+  const base = cx(progressRootClass(size), variant !== 'default' && styles[variant]);
   return (
     <AriaMeter
+      data-slot="meter"
+      data-variant={variant}
+      data-size={size}
       {...props}
-      className={composeRenderProps(className, (className) =>
-        className ? `${base} ${className}` : base,
-      )}
+      className={composeRenderProps(className, (className) => cx(base, className))}
     >
       {({ percentage, valueText }) => (
-        <>
-          {(label != null || showValue) && (
-            <div className="tritium-progress__header">
-              {label != null && <Label className="tritium-progress__label">{label}</Label>}
-              {showValue && <span className="tritium-progress__value">{valueText}</span>}
-            </div>
-          )}
-          <div className="tritium-progress__track">
-            <div className="tritium-progress__fill" style={{ width: `${percentage}%` }} />
-          </div>
-        </>
+        <ProgressLayout
+          slot="meter"
+          label={label}
+          valueText={showValue ? valueText : null}
+          percentage={percentage}
+        />
       )}
     </AriaMeter>
   );

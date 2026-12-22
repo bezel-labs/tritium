@@ -16,7 +16,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'An indeterminate loading indicator. It is 1em square and draws in the current text color, so it scales and recolors with its surroundings. Styling comes from Bezel CSS variables, and the stable `tritium-spinner` class is available for overrides.',
+          'An indeterminate loading indicator. It is 1em square and draws in the current text color, so it scales and recolors with its surroundings. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="spinner"]` to override it.',
       },
     },
   },

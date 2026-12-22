@@ -26,7 +26,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A circular user image that falls back to initials or an icon when the image is missing or fails to load. Styling comes from Bezel CSS variables, and the stable `tritium-avatar` class is available for overrides.',
+          'A circular user image that falls back to initials or an icon when the image is missing or fails to load. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="avatar"]` to override it.',
       },
     },
   },

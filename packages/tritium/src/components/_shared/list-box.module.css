@@ -1,0 +1,56 @@
+/* A list of options inside a popover. Shared by Select, Combobox, Command and the menus. */
+.root {
+  box-sizing: border-box;
+  max-height: inherit;
+  padding: var(--size-1, 4px);
+  overflow: auto;
+  outline: none;
+}
+
+.item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-2, 8px);
+  padding: var(--size-1-5, 6px) var(--size-2, 8px);
+  border-radius: var(--radius-sm, 6px);
+  outline: none;
+  color: var(--popover-foreground, oklch(0.145 0 0));
+  cursor: default;
+}
+
+.itemText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.itemCheck {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+}
+
+/* data-focused covers both pointer hover and keyboard focus inside the list. */
+.item[data-focused]:not([data-disabled]),
+.item[data-hovered]:not([data-disabled]) {
+  background: var(--accent, oklch(0.97 0 0));
+  color: var(--accent-foreground, oklch(0.205 0 0));
+}
+
+.item[data-selected] {
+  font-weight: var(--font-weight-semi-bold, 600);
+}
+
+.item[data-disabled] {
+  color: var(--muted-foreground, oklch(0.556 0 0));
+  cursor: not-allowed;
+}
+
+.empty {
+  padding: var(--size-2, 8px);
+  color: var(--muted-foreground, oklch(0.556 0 0));
+  text-align: center;
+}

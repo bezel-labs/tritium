@@ -22,7 +22,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Picks one value from a list that opens below a button, built on the React Aria `Select` with `ListBox` and `Popover`. Arrow keys, typeahead and Escape work as expected, and the value submits with a form when you set `name`. Add options with `SelectItem`. For a short list where native behavior is preferable, use Native Select; to filter a long list by typing, use Combobox. Styling comes from Bezel CSS variables, and the stable `tritium-select` class is available for overrides.',
+          'Picks one value from a list that opens below a button, built on the React Aria `Select` with `ListBox` and `Popover`. Arrow keys, typeahead and Escape work as expected, and the value submits with a form when you set `name`. Add options with `SelectItem`. For a short list where native behavior is preferable, use Native Select; to filter a long list by typing, use Combobox. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="select"]` to override it.',
       },
     },
   },

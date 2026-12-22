@@ -30,7 +30,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A list of actions that opens from a button, built on the React Aria `MenuTrigger`, `Menu` and `MenuItem`. Arrow keys move through it, typeahead jumps to an item, and Escape closes it. Compose it from `MenuItem`, `MenuSection` and `MenuSeparator`. Use `selectionMode` for checkable items. For choosing a value for a form field, use Select instead. Styling comes from Bezel CSS variables, and the stable `tritium-menu` class is available for overrides.',
+          'A list of actions that opens from a button, built on the React Aria `MenuTrigger`, `Menu` and `MenuItem`. Arrow keys move through it, typeahead jumps to an item, and Escape closes it. Compose it from `MenuItem`, `MenuSection` and `MenuSeparator`. Use `selectionMode` for checkable items. For choosing a value for a form field, use Select instead. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="dropdown-menu-content"]` and its `[data-slot="menu-item"]` rows to override it.',
       },
     },
   },

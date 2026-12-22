@@ -1,0 +1,85 @@
+.root {
+  --tritium-typography-fg: var(--foreground, oklch(0.145 0 0));
+
+  margin: var(--size-0, 0px);
+  color: var(--tritium-typography-fg);
+  font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
+  font-size: var(--typography-sm-font-size, 0.875rem);
+  font-weight: var(--typography-sm-font-weight, 400);
+  line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
+  letter-spacing: var(--typography-sm-letter-spacing, 0em);
+}
+
+/* Headings */
+
+.h1 {
+  font-size: var(--typography-2xl-font-size, 1.5rem);
+  font-weight: var(--font-weight-semi-bold, 600);
+  line-height: var(--typography-2xl-line-height, calc(2 / 1.5));
+  letter-spacing: var(--typography-2xl-letter-spacing, 0em);
+}
+
+.h2 {
+  font-size: var(--typography-xl-font-size, 1.25rem);
+  font-weight: var(--font-weight-semi-bold, 600);
+  line-height: var(--typography-xl-line-height, calc(1.75 / 1.25));
+  letter-spacing: var(--typography-xl-letter-spacing, 0em);
+}
+
+.h3 {
+  font-size: var(--typography-lg-font-size, 1.125rem);
+  font-weight: var(--font-weight-semi-bold, 600);
+  line-height: var(--typography-lg-line-height, calc(1.75 / 1.125));
+  letter-spacing: var(--typography-lg-letter-spacing, 0em);
+}
+
+.h4 {
+  font-size: var(--typography-base-font-size, 1rem);
+  font-weight: var(--font-weight-semi-bold, 600);
+  line-height: var(--typography-base-line-height, calc(1.5 / 1));
+  letter-spacing: var(--typography-base-letter-spacing, 0em);
+}
+
+/* Body */
+
+.lead {
+  --tritium-typography-fg: var(--muted-foreground, oklch(0.556 0 0));
+
+  font-size: var(--typography-base-font-size, 1rem);
+  line-height: var(--typography-base-line-height, calc(1.5 / 1));
+  letter-spacing: var(--typography-base-letter-spacing, 0em);
+}
+
+.large {
+  font-weight: var(--font-weight-semi-bold, 600);
+}
+
+.small,
+.muted {
+  font-size: var(--typography-xs-font-size, 0.75rem);
+  line-height: var(--typography-xs-line-height, calc(1 / 0.75));
+  letter-spacing: var(--typography-xs-letter-spacing, 0em);
+}
+
+.small {
+  font-weight: var(--font-weight-semi-bold, 600);
+}
+
+.muted {
+  --tritium-typography-fg: var(--muted-foreground, oklch(0.556 0 0));
+}
+
+.blockquote {
+  padding-inline-start: var(--size-4, 16px);
+  border-inline-start: var(--border-2, 2px) solid var(--border, oklch(0.922 0 0));
+  font-style: italic;
+}
+
+.code {
+  padding: var(--size-0-5, 2px) var(--size-1-5, 6px);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--muted, oklch(0.97 0 0));
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
+  font-size: var(--typography-xs-font-size, 0.75rem);
+  font-weight: var(--font-weight-semi-bold, 600);
+}

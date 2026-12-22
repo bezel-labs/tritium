@@ -16,7 +16,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Puts text, icons, keys or buttons inside the border of an Input, using the React Aria `Group`. The group draws the border, background and focus ring; the `Input` inside is bare. For a single icon on each side, Input\'s `startContent` and `endContent` props are simpler. Styling comes from Bezel CSS variables, and the stable `tritium-input-group` class is available for overrides.',
+          'Puts text, icons, keys or buttons inside the border of an Input, using the React Aria `Group`. The group draws the border, background and focus ring; the `Input` inside is bare. For a single icon on each side, Input\'s `startContent` and `endContent` props are simpler. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="input-group"]` to override it.',
       },
     },
   },

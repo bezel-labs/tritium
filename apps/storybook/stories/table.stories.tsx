@@ -85,7 +85,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A data table built on the React Aria `Table`. Keyboard navigation, row selection, sorting, and column resizing come from React Aria; selection adds a checkbox column automatically. Compose it from `TableHeader`, `TableColumn`, `TableBody`, `TableRow` and `TableCell`. Styling comes from Bezel CSS variables, and the stable `tritium-table` class is available for overrides. For sorting, filtering and pagination over a data set, see Data Grid.',
+          'A data table built on the React Aria `Table`. Keyboard navigation, row selection, sorting, and column resizing come from React Aria; selection adds a checkbox column automatically. Compose it from `TableHeader`, `TableColumn`, `TableBody`, `TableRow` and `TableCell`. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="table"]` to override it. For sorting, filtering and pagination over a data set, see Data Grid.',
       },
     },
   },

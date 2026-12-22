@@ -62,7 +62,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A data table that adds sorting, row selection, search, column visibility, column resizing and pagination to the Table. It is built on the Table components and [TanStack Table](https://tanstack.com/table) v9: pass `columns` and `data`, and turn features on with the `enable*` props. TanStack owns the data state and React Aria handles keyboard navigation, selection and resizing. Sorting is client-side and applies to one column at a time. Styling comes from Bezel CSS variables, and the stable `tritium-data-grid` class is available for overrides.',
+          'A data table that adds sorting, row selection, search, column visibility, column resizing and pagination to the Table. It is built on the Table components and [TanStack Table](https://tanstack.com/table) v9: pass `columns` and `data`, and turn features on with the `enable*` props. TanStack owns the data state and React Aria handles keyboard navigation, selection and resizing. Sorting is client-side and applies to one column at a time. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="data-grid"]` to override it.',
       },
     },
   },

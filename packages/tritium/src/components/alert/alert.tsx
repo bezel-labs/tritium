@@ -1,7 +1,8 @@
-import type { ComponentProps, ReactNode } from 'react';
-import './alert.css';
+'use client';
 
-const cx = (base: string, className?: string) => (className ? `${base} ${className}` : base);
+import type { ComponentProps, ReactNode } from 'react';
+import { cx } from '../_shared/cx';
+import styles from './alert.module.css';
 
 export type AlertVariant = 'default' | 'destructive' | 'info' | 'success' | 'warning';
 
@@ -21,24 +22,28 @@ export function Alert({
 }: AlertProps) {
   return (
     <div
+      data-slot="alert"
+      data-variant={variant}
       {...props}
       role={role}
-      className={cx(`tritium-alert tritium-alert--${variant}`, className)}
+      className={cx(styles.root, variant !== 'default' && styles[variant], className)}
     >
       {icon != null && (
-        <span className="tritium-alert__icon" aria-hidden="true">
+        <span data-slot="alert-icon" className={styles.icon} aria-hidden="true">
           {icon}
         </span>
       )}
-      <div className="tritium-alert__body">{children}</div>
+      <div data-slot="alert-body" className={styles.body}>
+        {children}
+      </div>
     </div>
   );
 }
 
 export function AlertTitle({ className, ...props }: ComponentProps<'div'>) {
-  return <div {...props} className={cx('tritium-alert__title', className)} />;
+  return <div data-slot="alert-title" {...props} className={cx(styles.title, className)} />;
 }
 
 export function AlertDescription({ className, ...props }: ComponentProps<'div'>) {
-  return <div {...props} className={cx('tritium-alert__description', className)} />;
+  return <div data-slot="alert-description" {...props} className={cx(styles.description, className)} />;
 }

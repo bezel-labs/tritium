@@ -1,0 +1,76 @@
+.root {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border: var(--border-default, 1px) solid var(--border, oklch(0.922 0 0));
+  border-radius: var(--radius-lg, 10px);
+  background: var(--popover, oklch(1 0 0));
+  color: var(--popover-foreground, oklch(0.145 0 0));
+  font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
+  font-size: var(--typography-sm-font-size, 0.875rem);
+  line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
+  letter-spacing: var(--typography-sm-letter-spacing, 0em);
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--size-2, 8px);
+  padding: var(--size-0, 0px) var(--size-3, 12px);
+  border-bottom: var(--border-default, 1px) solid var(--border, oklch(0.922 0 0));
+  color: var(--muted-foreground, oklch(0.556 0 0));
+}
+
+.search > svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: var(--size-11, 44px);
+  padding: var(--size-0, 0px);
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--foreground, oklch(0.145 0 0));
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.input::placeholder {
+  color: var(--muted-foreground, oklch(0.556 0 0));
+  opacity: 1;
+}
+
+.input::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* Nested under .root so it beats the shared list's max-height regardless of stylesheet order. */
+.root .list {
+  max-height: var(--size-80, 320px);
+}
+
+.empty {
+  padding: var(--size-6, 24px) var(--size-2, 8px);
+  color: var(--muted-foreground, oklch(0.556 0 0));
+  text-align: center;
+}
+
+/* In a dialog the command draws the panel, so the dialog's own box and padding go away. The
+   attribute makes this beat the shared modal dialog class regardless of stylesheet order. */
+[data-slot='dialog'].dialog {
+  padding: var(--size-0, 0px);
+  overflow: hidden;
+  border: 0;
+}
+
+.dialog .root {
+  border: 0;
+  border-radius: inherit;
+}

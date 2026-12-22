@@ -1,13 +1,18 @@
+'use client';
+
 import type { ComponentProps, ReactNode } from 'react';
 import {
   Header,
   MenuItem as AriaMenuItem,
   MenuSection as AriaMenuSection,
+  Popover as AriaPopover,
   Separator,
   composeRenderProps,
 } from 'react-aria-components';
-import '../_shared/list-box.css';
-import './menu.css';
+import { cx } from '../_shared/cx';
+import listBox from '../_shared/list-box.module.css';
+import popover from '../_shared/popover.module.css';
+import styles from './menu.module.css';
 
 export type MenuItemProps = ComponentProps<typeof AriaMenuItem> & {
   /** `destructive` colors the item for actions that delete or can't be undone. */
@@ -28,25 +33,36 @@ export function MenuItem({
   shortcut,
   ...props
 }: MenuItemProps) {
-  const base = `tritium-list-box__item tritium-menu__item tritium-menu__item--${variant}`;
+  const base = cx(listBox.item, styles.item, variant === 'destructive' && styles.destructive);
   return (
     <AriaMenuItem
+      data-slot="menu-item"
+      data-variant={variant}
       {...props}
       // React Aria reads typeahead text from plain string children, and ours are wrapped.
       textValue={
         textValue ?? (typeof children === 'string' || typeof children === 'number' ? String(children) : undefined)
       }
-      className={composeRenderProps(className, (className) =>
-        className ? `${base} ${className}` : base,
-      )}
+      className={composeRenderProps(className, (className) => cx(base, className))}
       children={composeRenderProps(children, (children, { isSelected }) => (
         <>
-          {startContent != null && <span className="tritium-menu__icon">{startContent}</span>}
-          <span className="tritium-menu__label">{children}</span>
-          {shortcut != null && <span className="tritium-menu__shortcut">{shortcut}</span>}
+          {startContent != null && (
+            <span data-slot="menu-item-icon" className={styles.icon}>
+              {startContent}
+            </span>
+          )}
+          <span data-slot="menu-item-label" className={styles.label}>
+            {children}
+          </span>
+          {shortcut != null && (
+            <span data-slot="menu-item-shortcut" className={styles.shortcut}>
+              {shortcut}
+            </span>
+          )}
           {isSelected && (
             <svg
-              className="tritium-list-box__item-check"
+              data-slot="menu-item-check"
+              className={listBox.itemCheck}
               viewBox="0 0 16 16"
               fill="none"
               stroke="currentColor"
@@ -71,11 +87,12 @@ export type MenuSectionProps = Omit<ComponentProps<typeof AriaMenuSection>, 'chi
 /** A labelled group of items. */
 export function MenuSection({ className, title, children, ...props }: MenuSectionProps) {
   return (
-    <AriaMenuSection
-      {...props}
-      className={className ? `tritium-menu__section ${className}` : 'tritium-menu__section'}
-    >
-      {title != null && <Header className="tritium-menu__header">{title}</Header>}
+    <AriaMenuSection data-slot="menu-section" {...props} className={className}>
+      {title != null && (
+        <Header data-slot="menu-header" className={styles.header}>
+          {title}
+        </Header>
+      )}
       {children}
     </AriaMenuSection>
   );
@@ -83,5 +100,18 @@ export function MenuSection({ className, title, children, ...props }: MenuSectio
 
 /** A thin line between groups of items. */
 export function MenuSeparator() {
-  return <Separator className="tritium-menu__separator" />;
+  return <Separator data-slot="menu-separator" className={styles.separator} />;
+}
+
+/**
+ * The popover a menu opens in: the shared popover surface, at least as wide as its trigger.
+ * Used by Dropdown Menu, Context Menu and Menubar; not part of the public API.
+ */
+export function MenuPopover({ className, ...props }: ComponentProps<typeof AriaPopover>) {
+  return (
+    <AriaPopover
+      {...props}
+      className={composeRenderProps(className, (className) => cx(popover.root, styles.popover, className))}
+    />
+  );
 }

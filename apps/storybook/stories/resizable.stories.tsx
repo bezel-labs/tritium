@@ -19,7 +19,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Panels with draggable dividers, built on `react-resizable-panels`. The divider is a focusable separator: arrow keys resize, Home and End jump to the limits, and Enter collapses a collapsible panel. Sizes are percentages by default; numbers are pixels. Styling comes from Bezel CSS variables, and the stable `tritium-resizable` class is available for overrides.',
+          'Panels with draggable dividers, built on `react-resizable-panels`. The divider is a focusable separator: arrow keys resize, Home and End jump to the limits, and Enter collapses a collapsible panel. Sizes are percentages by default; numbers are pixels. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="resizable"]` to override it.',
       },
     },
   },
@@ -29,10 +29,10 @@ const meta = {
         style={{
           width: 480,
           height: 200,
-          border: '1px solid var(--border)',
-          borderRadius: 'var(--radius-lg)',
+          border: '1px solid var(--border, oklch(0.922 0 0))',
+          borderRadius: 'var(--radius-lg, 10px)',
           overflow: 'hidden',
-          color: 'var(--foreground)',
+          color: 'var(--foreground, oklch(0.145 0 0))',
         }}
       >
         <Story />

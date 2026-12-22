@@ -25,7 +25,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A two-state button that can be on or off, built on the React Aria `ToggleButton` (`aria-pressed`). Use a ToggleGroup for related toggles. Styling comes from Bezel CSS variables, and the stable `tritium-toggle` class is available for overrides.',
+          'A two-state button that can be on or off, built on the React Aria `ToggleButton` (`aria-pressed`). Use a ToggleGroup for related toggles. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="toggle"]` to override it.',
       },
     },
   },

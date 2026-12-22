@@ -1,3 +1,5 @@
+'use client';
+
 import {
   useCallback,
   useEffect,
@@ -12,7 +14,8 @@ import { Button, type ButtonProps } from '../button/button';
 import { Sheet } from '../sheet/sheet';
 import { Tooltip, TooltipTrigger } from '../tooltip/tooltip';
 import { SidebarContext, useSidebar } from './sidebar-context';
-import './sidebar.css';
+import { cx } from '../_shared/cx';
+import styles from './sidebar.module.css';
 
 const MOBILE_QUERY = '(max-width: 768px)';
 
@@ -21,8 +24,6 @@ function subscribeMobile(onChange: () => void) {
   query.addEventListener('change', onChange);
   return () => query.removeEventListener('change', onChange);
 }
-
-const cx = (base: string, className?: string) => (className ? `${base} ${className}` : base);
 
 export type SidebarProviderProps = ComponentProps<'div'> & {
   /** Whether the sidebar starts expanded. */
@@ -95,7 +96,7 @@ export function SidebarProvider({
 
   return (
     <SidebarContext.Provider value={value}>
-      <div {...props} className={cx('tritium-sidebar-wrapper', className)} />
+      <div data-slot="sidebar-wrapper" {...props} className={cx(styles.wrapper, className)} />
     </SidebarContext.Provider>
   );
 }
@@ -132,9 +133,9 @@ export function Sidebar({
 
   if (isMobile && collapsible !== 'none') {
     return (
-      <Sheet side={side} isOpen={openMobile} onOpenChange={setOpenMobile} aria-label={ariaLabel} className="tritium-sidebar__sheet">
-        <div className="tritium-sidebar tritium-sidebar--sheet" data-side={side}>
-          <div className="tritium-sidebar__inner">{children}</div>
+      <Sheet side={side} isOpen={openMobile} onOpenChange={setOpenMobile} aria-label={ariaLabel} className={styles.sheet}>
+        <div data-slot="sidebar" data-mobile className={cx(styles.root, styles.mobile)} data-side={side}>
+          <div data-slot="sidebar-inner" className={styles.inner}>{children}</div>
         </div>
       </Sheet>
     );
@@ -142,15 +143,16 @@ export function Sidebar({
 
   return (
     <aside
+      data-slot="sidebar"
       aria-label={ariaLabel}
       {...props}
       data-state={collapsible === 'none' ? 'expanded' : state}
       data-collapsible={collapsible}
       data-bordered={bordered || undefined}
       data-side={side}
-      className={cx('tritium-sidebar', className)}
+      className={cx(styles.root, className)}
     >
-      <div className="tritium-sidebar__inner">{children}</div>
+      <div data-slot="sidebar-inner" className={styles.inner}>{children}</div>
     </aside>
   );
 }
@@ -189,46 +191,48 @@ export type SidebarInsetProps = ComponentProps<'main'> & {
 export function SidebarInset({ className, as = 'main', ...props }: SidebarInsetProps) {
   // Both tags take the same props here, so the union is narrowed to keep the ref type simple.
   const Tag = as as 'main';
-  return <Tag {...props} className={cx('tritium-sidebar-inset', className)} />;
+  return <Tag data-slot="sidebar-inset" {...props} className={cx(styles.inset, className)} />;
 }
 
 export function SidebarHeader({ className, ...props }: ComponentProps<'div'>) {
-  return <div {...props} className={cx('tritium-sidebar__header', className)} />;
+  return <div data-slot="sidebar-header" {...props} className={cx(styles.header, className)} />;
 }
 
 /** The scrolling middle of the sidebar, holding the groups. */
 export function SidebarContent({ className, ...props }: ComponentProps<'div'>) {
-  return <div {...props} className={cx('tritium-sidebar__content', className)} />;
+  return <div data-slot="sidebar-content" {...props} className={cx(styles.content, className)} />;
 }
 
 export function SidebarFooter({ className, ...props }: ComponentProps<'div'>) {
-  return <div {...props} className={cx('tritium-sidebar__footer', className)} />;
+  return <div data-slot="sidebar-footer" {...props} className={cx(styles.footer, className)} />;
 }
 
 export function SidebarSeparator({ className, ...props }: ComponentProps<typeof Separator>) {
-  return <Separator {...props} className={cx('tritium-sidebar__separator', className)} />;
+  return <Separator data-slot="sidebar-separator" {...props} className={cx(styles.separator, className)} />;
 }
 
 /** A labelled section of menus. Wrap a `SidebarGroupLabel` and a `SidebarMenu` in it. */
 export function SidebarGroup({ className, ...props }: ComponentProps<'div'>) {
-  return <div role="group" {...props} className={cx('tritium-sidebar__group', className)} />;
+  return <div role="group" data-slot="sidebar-group" {...props} className={cx(styles.group, className)} />;
 }
 
 export function SidebarGroupLabel({ className, ...props }: ComponentProps<'div'>) {
-  return <div {...props} className={cx('tritium-sidebar__group-label', className)} />;
+  return <div data-slot="sidebar-group-label" {...props} className={cx(styles.groupLabel, className)} />;
 }
 
 export function SidebarGroupContent({ className, ...props }: ComponentProps<'div'>) {
-  return <div {...props} className={cx('tritium-sidebar__group-content', className)} />;
+  return <div data-slot="sidebar-group-content" {...props} className={className} />;
 }
 
 export function SidebarMenu({ className, ...props }: ComponentProps<'ul'>) {
-  return <ul {...props} className={cx('tritium-sidebar__menu', className)} />;
+  return <ul data-slot="sidebar-menu" {...props} className={cx(styles.menu, className)} />;
 }
 
 export function SidebarMenuItem({ className, ...props }: ComponentProps<'li'>) {
-  return <li {...props} className={cx('tritium-sidebar__menu-item', className)} />;
+  return <li data-slot="sidebar-menu-item" {...props} className={cx(styles.menuItem, className)} />;
 }
+
+const SIZE_CLASS = { sm: styles.sizeSm, default: undefined, lg: styles.sizeLg } as const;
 
 type MenuButtonCommon = {
   /** Marks the current page. */
@@ -260,18 +264,25 @@ export function SidebarMenuButton({
   ...props
 }: SidebarMenuButtonProps) {
   const { state, isMobile } = useSidebar();
-  const classes = (extra?: string) =>
-    cx(`tritium-sidebar__menu-button tritium-sidebar__menu-button--size-${size}`, extra);
+  const classes = (extra?: string) => cx(styles.menuButton, SIZE_CLASS[size], extra);
   const content = (
     <>
-      {icon != null && <span className="tritium-sidebar__menu-icon">{icon}</span>}
-      <span className="tritium-sidebar__menu-label">{children}</span>
+      {icon != null && (
+        <span data-slot="sidebar-menu-icon" className={styles.menuIcon}>
+          {icon}
+        </span>
+      )}
+      <span data-slot="sidebar-menu-label" className={styles.menuLabel}>
+        {children}
+      </span>
     </>
   );
 
   const control =
     'href' in props && props.href !== undefined ? (
       <AriaLink
+        data-slot="sidebar-menu-button"
+        data-size={size}
         {...(props as ComponentProps<typeof AriaLink>)}
         data-active={isActive || undefined}
         aria-current={isActive ? 'page' : undefined}
@@ -281,6 +292,8 @@ export function SidebarMenuButton({
       </AriaLink>
     ) : (
       <AriaButton
+        data-slot="sidebar-menu-button"
+        data-size={size}
         {...(props as ComponentProps<typeof AriaButton>)}
         data-active={isActive || undefined}
         className={composeRenderProps(className, (c) => classes(c))}
@@ -300,16 +313,16 @@ export function SidebarMenuButton({
 
 /** A small count or label at the end of a menu row. */
 export function SidebarMenuBadge({ className, ...props }: ComponentProps<'span'>) {
-  return <span {...props} className={cx('tritium-sidebar__menu-badge', className)} />;
+  return <span data-slot="sidebar-menu-badge" {...props} className={cx(styles.menuBadge, className)} />;
 }
 
 /** A nested list under a menu row. It is hidden while the sidebar is an icon rail. */
 export function SidebarMenuSub({ className, ...props }: ComponentProps<'ul'>) {
-  return <ul {...props} className={cx('tritium-sidebar__menu-sub', className)} />;
+  return <ul data-slot="sidebar-menu-sub" {...props} className={cx(styles.menuSub, className)} />;
 }
 
 export function SidebarMenuSubItem({ className, ...props }: ComponentProps<'li'>) {
-  return <li {...props} className={cx('tritium-sidebar__menu-sub-item', className)} />;
+  return <li data-slot="sidebar-menu-sub-item" {...props} className={className} />;
 }
 
 export type SidebarMenuSubButtonProps = Omit<ComponentProps<typeof AriaLink>, 'className'> & {
@@ -320,10 +333,11 @@ export type SidebarMenuSubButtonProps = Omit<ComponentProps<typeof AriaLink>, 'c
 export function SidebarMenuSubButton({ isActive, className, ...props }: SidebarMenuSubButtonProps) {
   return (
     <AriaLink
+      data-slot="sidebar-menu-sub-button"
       {...props}
       data-active={isActive || undefined}
       aria-current={isActive ? 'page' : undefined}
-      className={composeRenderProps(className, (c) => cx('tritium-sidebar__menu-sub-button', c))}
+      className={composeRenderProps(className, (c) => cx(styles.menuSubButton, c))}
     />
   );
 }

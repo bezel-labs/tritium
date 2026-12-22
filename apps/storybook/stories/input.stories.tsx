@@ -10,7 +10,7 @@ const meta = {
       // Examples first, then the props table (autodocs puts the props table first).
       description: {
         component:
-          'A text input built on React Aria Components. React Aria provides the behavior: hover and focus-visible tracking and form integration. Colors, spacing, radius, and typography come from Bezel CSS variables. The component renders with the stable `tritium-input` class, and any `className` or `style` you pass is applied alongside it. Used on its own, give it an `aria-label`. Inside a `TextField` it is labelled by the field.',
+          'A text input built on React Aria Components. React Aria provides the behavior: hover and focus-visible tracking and form integration. Colors, spacing, radius, and typography come from Bezel CSS variables. The component renders with `data-slot="input"`, and any `className` or `style` you pass is applied alongside its own. Used on its own, give it an `aria-label`. Inside a `TextField` it is labelled by the field.',
       },
     },
   },
@@ -48,7 +48,7 @@ const meta = {
     className: {
       control: false,
       description:
-        'A class name, or a function of the render props, added alongside `tritium-input`.',
+        'A class name, or a function of the render props, added alongside the component classes.',
     },
     style: {
       control: false,

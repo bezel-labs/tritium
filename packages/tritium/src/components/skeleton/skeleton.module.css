@@ -1,0 +1,34 @@
+.root {
+  --tritium-skeleton-bg: var(--muted, oklch(0.97 0 0));
+  --tritium-skeleton-duration: var(--duration-pulse, 2000ms);
+  --tritium-skeleton-opacity-low: var(--opacity-pulse-low, 0.5);
+
+  width: 100%;
+  height: 1em;
+  background: var(--tritium-skeleton-bg);
+  animation-name: pulse;
+  animation-duration: var(--tritium-skeleton-duration);
+  animation-timing-function: cubic-bezier(var(--ease-in-out, 0.42, 0, 0.58, 1));
+  animation-iteration-count: infinite;
+}
+
+.rectangle {
+  border-radius: var(--radius-md, 8px);
+}
+
+.circle {
+  flex: none;
+  border-radius: var(--radius-full, 9999px);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: var(--tritium-skeleton-opacity-low);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    animation-name: none;
+  }
+}

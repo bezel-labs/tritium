@@ -28,7 +28,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A modal window that interrupts the page for a focused task, built on the React Aria `Modal` and `Dialog`. Focus is trapped inside and the page behind is hidden from assistive technology. Escape and an outside click close it unless you turn that off. Wrap the trigger and dialog in `DialogTrigger`; inside the dialog a `Button` with `slot="close"` closes it. For a question that must be answered, use Alert Dialog; for a panel against an edge, use Sheet. Styling comes from Bezel CSS variables, and the stable `tritium-dialog` class is available for overrides.',
+          'A modal window that interrupts the page for a focused task, built on the React Aria `Modal` and `Dialog`. Focus is trapped inside and the page behind is hidden from assistive technology. Escape and an outside click close it unless you turn that off. Wrap the trigger and dialog in `DialogTrigger`; inside the dialog a `Button` with `slot="close"` closes it. For a question that must be answered, use Alert Dialog; for a panel against an edge, use Sheet. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="dialog"]` to override it.',
       },
     },
   },

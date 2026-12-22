@@ -18,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A text label for a form control, built on the React Aria `Label`. Inside a React Aria field it is wired to the control automatically; on its own, pair it with `htmlFor`. Styling comes from Bezel CSS variables, and the stable `tritium-label` class is available for overrides.',
+          'A text label for a form control, built on the React Aria `Label`. Inside a React Aria field it is wired to the control automatically; on its own, pair it with `htmlFor`. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="label"]` to override it.',
       },
     },
   },

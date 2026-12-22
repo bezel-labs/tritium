@@ -1,5 +1,8 @@
+'use client';
+
+import { cx } from '../_shared/cx';
 import { ModalDialog, type ModalDialogProps } from '../_shared/modal-dialog';
-import './drawer.css';
+import styles from './drawer.module.css';
 
 export type DrawerProps = Omit<ModalDialogProps, 'placement' | 'size'>;
 
@@ -11,14 +14,10 @@ export type DrawerProps = Omit<ModalDialogProps, 'placement' | 'size'>;
  */
 export function Drawer({ className, children, ...props }: DrawerProps) {
   return (
-    <ModalDialog
-      {...props}
-      placement="bottom"
-      className={className ? `tritium-drawer ${className}` : 'tritium-drawer'}
-    >
+    <ModalDialog {...props} placement="bottom" className={cx(styles.root, className)}>
       {(renderProps) => (
         <>
-          <div className="tritium-drawer__handle" aria-hidden="true" />
+          <div data-slot="drawer-handle" className={styles.handle} aria-hidden="true" />
           {typeof children === 'function' ? children(renderProps) : children}
         </>
       )}

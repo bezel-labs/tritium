@@ -1,0 +1,97 @@
+/* Enter and exit animations shared by every overlay: popovers, tooltips, menus, modals and
+   sheets. A component picks one with `composes: fade from '../_shared/overlay.module.css'`.
+   React Aria sets data-entering and data-exiting, and waits for an exit animation to end
+   before it removes the element.
+
+   Easing is set only through animation-timing-function, so an app whose --ease-* tokens
+   aren't Bezel's coordinates loses the easing curve but still animates. A component sets
+   --tritium-overlay-duration to change the length. */
+
+.fade[data-entering],
+.zoom[data-entering],
+.slide[data-entering] {
+  animation-duration: var(--tritium-overlay-duration, var(--duration-fast, 150ms));
+  animation-timing-function: cubic-bezier(var(--ease-out, 0, 0, 0.58, 1));
+}
+
+.fade[data-exiting],
+.zoom[data-exiting],
+.slide[data-exiting] {
+  animation-duration: var(--tritium-overlay-duration, var(--duration-fast, 150ms));
+  animation-timing-function: cubic-bezier(var(--ease-in, 0.42, 0, 1, 1));
+  animation-fill-mode: forwards;
+}
+
+.fade[data-entering] {
+  animation-name: fade-in;
+}
+
+.fade[data-exiting] {
+  animation-name: fade-out;
+}
+
+.zoom[data-entering] {
+  animation-name: zoom-in;
+}
+
+.zoom[data-exiting] {
+  animation-name: zoom-out;
+}
+
+/* Sheets set --tritium-slide-from to the edge they slide in from. */
+.slide[data-entering] {
+  animation-name: slide-in;
+}
+
+.slide[data-exiting] {
+  animation-name: slide-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade[data-entering],
+  .fade[data-exiting],
+  .zoom[data-entering],
+  .zoom[data-exiting],
+  .slide[data-entering],
+  .slide[data-exiting] {
+    animation-name: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes zoom-out {
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: var(--tritium-slide-from);
+  }
+}
+
+@keyframes slide-out {
+  to {
+    transform: var(--tritium-slide-from);
+  }
+}

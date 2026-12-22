@@ -1,10 +1,11 @@
+'use client';
+
 import { useContext, useState, type ComponentProps, type ReactNode } from 'react';
 import { OTPInput, OTPInputContext, REGEXP_ONLY_DIGITS } from 'input-otp';
-import './input-otp.css';
+import { cx } from '../_shared/cx';
+import styles from './input-otp.module.css';
 
 export { REGEXP_ONLY_DIGITS };
-
-const cx = (base: string, className?: string) => (className ? `${base} ${className}` : base);
 
 export type InputOTPProps = Omit<ComponentProps<typeof OTPInput>, 'render' | 'children'> & {
   /** Content of the field: `InputOTPGroup`s and `InputOTPSeparator`s holding `InputOTPSlot`s. */
@@ -34,6 +35,8 @@ export function InputOTP({
   const controlled = value !== undefined;
   return (
     <OTPInput
+      // input-otp spreads props onto its <input>, not the container, so the slot is on the input.
+      data-slot="input-otp"
       autoComplete="one-time-code"
       aria-invalid={isInvalid || undefined}
       {...props}
@@ -43,8 +46,8 @@ export function InputOTP({
         onChange?.(next);
       }}
       data-invalid={isInvalid || undefined}
-      containerClassName={cx('tritium-input-otp', containerClassName)}
-      className={cx('tritium-input-otp__input', className)}
+      containerClassName={cx(styles.root, containerClassName)}
+      className={cx(styles.input, className)}
     >
       {children}
     </OTPInput>
@@ -53,7 +56,7 @@ export function InputOTP({
 
 /** A run of slots drawn as one joined box. */
 export function InputOTPGroup({ className, ...props }: ComponentProps<'div'>) {
-  return <div {...props} className={cx('tritium-input-otp__group', className)} />;
+  return <div data-slot="input-otp-group" {...props} className={cx(styles.group, className)} />;
 }
 
 export type InputOTPSlotProps = ComponentProps<'div'> & {
@@ -67,13 +70,14 @@ export function InputOTPSlot({ index, className, ...props }: InputOTPSlotProps) 
   const { char, hasFakeCaret, isActive } = slot ?? {};
   return (
     <div
+      data-slot="input-otp-slot"
       {...props}
       data-active={isActive || undefined}
-      className={cx('tritium-input-otp__slot', className)}
+      className={cx(styles.slot, className)}
     >
       {char}
       {hasFakeCaret && (
-        <span className="tritium-input-otp__caret" aria-hidden="true" />
+        <span data-slot="input-otp-caret" className={styles.caret} aria-hidden="true" />
       )}
     </div>
   );
@@ -84,8 +88,9 @@ export function InputOTPSeparator({ className, ...props }: ComponentProps<'div'>
   return (
     <div
       role="separator"
+      data-slot="input-otp-separator"
       {...props}
-      className={cx('tritium-input-otp__separator', className)}
+      className={cx(styles.separator, className)}
     >
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
         <path d="M5 8h6" strokeLinecap="round" />

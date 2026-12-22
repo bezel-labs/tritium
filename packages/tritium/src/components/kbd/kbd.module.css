@@ -1,0 +1,28 @@
+.root {
+  --tritium-kbd-bg: var(--muted, oklch(0.97 0 0));
+  --tritium-kbd-fg: var(--muted-foreground, oklch(0.556 0 0));
+  --tritium-kbd-height: var(--size-5, 20px);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tritium-kbd-height);
+  height: var(--tritium-kbd-height);
+  padding: var(--size-0, 0px) var(--size-1, 4px);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--tritium-kbd-bg);
+  color: var(--tritium-kbd-fg);
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji");
+  font-size: var(--typography-xs-font-size, 0.75rem);
+  font-weight: var(--font-weight-semi-bold, 600);
+  line-height: var(--line-height-1, 1);
+  user-select: none;
+}
+
+/* Keys grouped in a row, for example ⌘ + K. */
+.group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-1, 4px);
+}

@@ -1,3 +1,5 @@
+'use client';
+
 import type { ReactNode } from 'react';
 import {
   Dialog as AriaDialog,
@@ -5,7 +7,10 @@ import {
   ModalOverlay,
   type DialogRenderProps,
 } from 'react-aria-components';
-import './modal.css';
+import { cx } from './cx';
+import styles from './modal.module.css';
+
+const SIZE_CLASS = { sm: styles.sizeSm, default: undefined, lg: styles.sizeLg } as const;
 
 export type ModalPlacement = 'center' | 'left' | 'right' | 'top' | 'bottom';
 export type ModalSize = 'sm' | 'default' | 'lg';
@@ -52,15 +57,20 @@ export function ModalDialog({
       onOpenChange={onOpenChange}
       isDismissable={isDismissable}
       isKeyboardDismissDisabled={isKeyboardDismissDisabled}
-      className="tritium-overlay"
+      data-slot="modal-overlay"
+      className={styles.overlay}
     >
       <Modal
-        className={`tritium-modal tritium-modal--${placement} tritium-modal--size-${size}`}
+        data-slot="modal"
+        data-placement={placement}
+        data-size={size}
+        className={cx(styles.modal, styles[placement], SIZE_CLASS[size])}
       >
         <AriaDialog
           {...aria}
           role={role}
-          className={className ? `tritium-dialog ${className}` : 'tritium-dialog'}
+          data-slot="dialog"
+          className={cx(styles.dialog, className)}
         >
           {children}
         </AriaDialog>

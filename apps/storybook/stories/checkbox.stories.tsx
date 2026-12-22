@@ -20,7 +20,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A control for toggling an option on or off, built on the React Aria `Checkbox`. Click, Space, and screen reader semantics come from React Aria. Styling comes from Bezel CSS variables, and the stable `tritium-checkbox` class is available for overrides.',
+          'A control for toggling an option on or off, built on the React Aria `Checkbox`. Click, Space, and screen reader semantics come from React Aria. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="checkbox"]` to override it.',
       },
     },
   },

@@ -1,3 +1,5 @@
+'use client';
+
 import type { ComponentProps, ReactNode } from 'react';
 import {
   Dialog,
@@ -6,8 +8,8 @@ import {
   composeRenderProps,
   type DialogTriggerProps,
 } from 'react-aria-components';
-import '../_shared/popover.css';
-import './popover.css';
+import { cx } from '../_shared/cx';
+import popover from '../_shared/popover.module.css';
 
 /** Wraps the trigger and the `Popover`. Any pressable element, such as a `Button`, can be the trigger. */
 export function PopoverTrigger(props: DialogTriggerProps) {
@@ -31,16 +33,16 @@ export function Popover({
 }: PopoverProps) {
   return (
     <AriaPopover
+      data-slot="popover"
       {...props}
       offset={offset}
-      className={composeRenderProps(className, (className) =>
-        className ? `tritium-popover tritium-popover--panel ${className}` : 'tritium-popover tritium-popover--panel',
-      )}
+      className={composeRenderProps(className, (className) => cx(popover.root, popover.panel, className))}
     >
       <Dialog
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledby}
-        className="tritium-popover__dialog"
+        data-slot="popover-dialog"
+        className={popover.dialog}
       >
         {children}
       </Dialog>

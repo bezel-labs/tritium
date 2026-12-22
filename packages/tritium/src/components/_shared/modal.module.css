@@ -1,0 +1,126 @@
+/* The overlay, panel and dialog shared by Dialog, Alert Dialog, Sheet, Drawer and Command.
+   React renders them in a portal, so every style sits on these elements themselves. */
+
+.overlay {
+  composes: fade from './overlay.module.css';
+
+  --tritium-overlay-bg: var(--overlay, oklch(0 0 0 / 50%));
+  /* A light blur behind the dim, so the panel reads clearly without a border. */
+  --tritium-overlay-blur: var(--size-1, 4px);
+  --tritium-overlay-z: var(--z-overlay, 100);
+  --tritium-overlay-duration: var(--duration-quick, 200ms);
+
+  position: fixed;
+  inset: 0;
+  z-index: var(--tritium-overlay-z);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--tritium-overlay-bg);
+  -webkit-backdrop-filter: blur(var(--tritium-overlay-blur));
+  backdrop-filter: blur(var(--tritium-overlay-blur));
+}
+
+.modal {
+  --tritium-modal-width: calc(var(--size-96, 384px) + var(--size-16, 64px));
+  --tritium-modal-shadow: 0 var(--size-2, 8px) var(--size-6, 24px) oklch(0 0 0 / 0.2);
+  --tritium-overlay-duration: var(--duration-quick, 200ms);
+
+  box-sizing: border-box;
+  max-width: 100%;
+  outline: none;
+  background: var(--popover, oklch(1 0 0));
+  box-shadow: var(--tritium-modal-shadow);
+  color: var(--popover-foreground, oklch(0.145 0 0));
+  font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
+  font-size: var(--typography-sm-font-size, 0.875rem);
+  line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
+  letter-spacing: var(--typography-sm-letter-spacing, 0em);
+}
+
+.sizeSm {
+  --tritium-modal-width: var(--size-80, 320px);
+}
+
+.sizeLg {
+  --tritium-modal-width: calc(var(--size-96, 384px) * 1.5);
+}
+
+/* Centered dialog */
+
+.center {
+  composes: zoom from './overlay.module.css';
+
+  width: min(var(--tritium-modal-width), calc(100vw - var(--size-8, 32px)));
+  max-height: calc(100% - var(--size-8, 32px));
+  overflow: auto;
+  /* Borderless by default: the overlay sets the panel apart. The width stays so sizes don't
+     shift, and `border-color` brings an edge back where one is wanted. */
+  border: var(--border-default, 1px) solid transparent;
+  border-radius: var(--radius-xl, 14px);
+}
+
+/* Sheets: a panel against one edge that slides in. Like dialogs, borderless by default: the
+   overlay and the panel's shadow set it apart, and the transparent edge keeps its size. */
+
+.left,
+.right,
+.top,
+.bottom {
+  composes: slide from './overlay.module.css';
+
+  position: fixed;
+  overflow: auto;
+}
+
+.left,
+.right {
+  top: 0;
+  bottom: 0;
+  width: min(var(--tritium-modal-width), calc(100vw - var(--size-12, 48px)));
+}
+
+.top,
+.bottom {
+  left: 0;
+  right: 0;
+  max-height: 80%;
+}
+
+.left {
+  --tritium-slide-from: translateX(-100%);
+
+  left: 0;
+  border-inline-end: var(--border-default, 1px) solid transparent;
+}
+
+.right {
+  --tritium-slide-from: translateX(100%);
+
+  right: 0;
+  border-inline-start: var(--border-default, 1px) solid transparent;
+}
+
+.top {
+  --tritium-slide-from: translateY(-100%);
+
+  top: 0;
+  border-block-end: var(--border-default, 1px) solid transparent;
+}
+
+.bottom {
+  --tritium-slide-from: translateY(100%);
+
+  bottom: 0;
+  border-block-start: var(--border-default, 1px) solid transparent;
+}
+
+/* The content inside the panel */
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4, 16px);
+  padding: var(--size-6, 24px);
+  outline: none;
+}

@@ -24,7 +24,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A bottom sheet with a grab handle, built on the React Aria `Modal` and `Dialog`. It is the same modal as Sheet anchored to the bottom, with rounded top corners. The handle is decorative: it does not drag. Use it inside a `DialogTrigger`. Styling comes from Bezel CSS variables, and the stable `tritium-drawer` class is available for overrides.',
+          'A bottom sheet with a grab handle, built on the React Aria `Modal` and `Dialog`. It is the same modal as Sheet anchored to the bottom, with rounded top corners. The handle is decorative: it does not drag. Use it inside a `DialogTrigger`. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="modal"][data-placement="bottom"]` and `[data-slot="drawer-handle"]` to override it.',
       },
     },
   },

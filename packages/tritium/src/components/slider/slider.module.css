@@ -1,0 +1,153 @@
+.root {
+  --tritium-slider-track-size: var(--size-1-5, 6px);
+  --tritium-slider-thumb-size: var(--size-4, 16px);
+  --tritium-slider-track: var(--muted, oklch(0.97 0 0));
+  --tritium-slider-fill: var(--primary, oklch(0.205 0 0));
+  --tritium-slider-thumb-bg: var(--background, oklch(1 0 0));
+  --tritium-slider-thumb-border: var(--primary, oklch(0.205 0 0));
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-2, 8px);
+  width: 100%;
+  font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
+  touch-action: none;
+}
+
+.root[data-orientation='vertical'] {
+  align-items: center;
+  width: auto;
+  height: 100%;
+  min-height: var(--size-32, 128px);
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--size-2, 8px);
+  font-size: var(--typography-xs-font-size, 0.75rem);
+  line-height: var(--typography-xs-line-height, calc(1 / 0.75));
+  letter-spacing: var(--typography-xs-letter-spacing, 0em);
+}
+
+.label {
+  color: var(--foreground, oklch(0.145 0 0));
+  font-weight: var(--font-weight-semi-bold, 600);
+}
+
+.output {
+  margin-inline-start: auto;
+  color: var(--muted-foreground, oklch(0.556 0 0));
+  font-variant-numeric: tabular-nums;
+}
+
+/* The track is as tall as the thumb so the whole row is a drag target. */
+.track {
+  position: relative;
+  flex: 1;
+}
+
+.track[data-orientation='horizontal'] {
+  width: 100%;
+  height: var(--tritium-slider-thumb-size);
+}
+
+.track[data-orientation='vertical'] {
+  width: var(--tritium-slider-thumb-size);
+  height: 100%;
+}
+
+/* The groove sits centered behind the fill and thumbs. */
+.track::before {
+  content: '';
+  position: absolute;
+  border-radius: var(--radius-4xl, 26px);
+  background: var(--tritium-slider-track);
+}
+
+.track[data-orientation='horizontal']::before {
+  inset-inline: 0;
+  top: 50%;
+  height: var(--tritium-slider-track-size);
+  transform: translateY(-50%);
+}
+
+.track[data-orientation='vertical']::before {
+  inset-block: 0;
+  left: 50%;
+  width: var(--tritium-slider-track-size);
+  transform: translateX(-50%);
+}
+
+.fill {
+  position: absolute;
+  border-radius: var(--radius-4xl, 26px);
+  background: var(--tritium-slider-fill);
+}
+
+.root[data-orientation='horizontal'] .fill {
+  top: 50%;
+  height: var(--tritium-slider-track-size);
+  transform: translateY(-50%);
+}
+
+.root[data-orientation='vertical'] .fill {
+  left: 50%;
+  width: var(--tritium-slider-track-size);
+  transform: translateX(-50%);
+}
+
+/* React Aria positions the thumb along the track and centers it with a transform;
+   the cross-axis offset is ours. */
+.thumb {
+  box-sizing: border-box;
+  width: var(--tritium-slider-thumb-size);
+  height: var(--tritium-slider-thumb-size);
+  border: var(--border-2, 2px) solid var(--tritium-slider-thumb-border);
+  border-radius: var(--radius-full, 9999px);
+  background: var(--tritium-slider-thumb-bg);
+  outline: none;
+  cursor: grab;
+}
+
+.thumb[data-orientation='horizontal'] {
+  top: 50%;
+}
+
+.thumb[data-orientation='vertical'] {
+  left: 50%;
+}
+
+/* States. A hovered thumb's border is its resting color at the hover opacity, and a dragged
+   one at the pressed opacity, like a primary Button. */
+
+.thumb[data-hovered] {
+  --tritium-slider-thumb-border: color-mix(in oklab, var(--primary, oklch(0.205 0 0)) calc(var(--opacity-hover, 0.9) * 100%), transparent);
+}
+
+.thumb[data-dragging] {
+  --tritium-slider-thumb-border: color-mix(in oklab, var(--primary, oklch(0.205 0 0)) calc(var(--opacity-pressed, 0.8) * 100%), transparent);
+}
+
+.thumb[data-dragging] {
+  cursor: grabbing;
+}
+
+.thumb[data-focus-visible] {
+  outline: var(--focus-ring-width, 2px) solid var(--ring, oklch(0.708 0 0));
+  outline-offset: var(--focus-ring-offset, 2px);
+}
+
+.root[data-disabled] {
+  --tritium-slider-fill: var(--muted-foreground, oklch(0.556 0 0));
+  --tritium-slider-thumb-border: var(--muted-foreground, oklch(0.556 0 0));
+}
+
+.root[data-disabled] .thumb {
+  cursor: not-allowed;
+}
+
+.root[data-disabled] .label {
+  color: var(--muted-foreground, oklch(0.556 0 0));
+}

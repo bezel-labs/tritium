@@ -22,7 +22,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A set of related toggles joined into one control, built on the React Aria `ToggleButtonGroup`. The group sets the variant and size of its `Toggle` children, manages single or multiple selection, and supports arrow-key navigation. Styling comes from Bezel CSS variables, and the stable `tritium-toggle-group` class is available for overrides.',
+          'A set of related toggles joined into one control, built on the React Aria `ToggleButtonGroup`. The group sets the variant and size of its `Toggle` children, manages single or multiple selection, and supports arrow-key navigation. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="toggle-group"]` to override it.',
       },
     },
   },

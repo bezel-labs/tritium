@@ -9,6 +9,7 @@ import { CONTEXTS, FONTS } from '@bezel-labs/tritium'
 import { scopeLiveThemes, setLiveTheme } from '../foundations/live-theme'
 import { readActiveContext } from '../foundations/token-environment'
 import { applyContext } from '../foundations/apply-context'
+import { isNoTokens, setNoTokens, withTokensVisible } from '../foundations/no-tokens'
 
 // Load the fonts Bezel generated (packages/tritium/src/bezel/fonts.ts). Re-runs on HMR when `npm run tokens`
 // rewrites that file; the crystal receiver below also handles live font changes from Bezel.
@@ -21,6 +22,10 @@ startLivePreviewReceiver({
   allowedOrigins: ['https://app.bezel.new', window.location.origin],
   onApply() {
     scopeLiveThemes()
+    // No tokens mode ignores live updates: it keeps the context and scheme it had when it was
+    // turned on, and only masks any token names the update added. Leaving the mode reapplies
+    // the context, which picks up the latest live theme.
+    if (isNoTokens()) return setNoTokens(true)
     setLiveTheme(readActiveContext())
   },
 })
@@ -29,8 +34,8 @@ startLivePreviewReceiver({
 // story (the Foundations MDX pages) need the context too,
 // so apply it on load and whenever the toolbar changes.
 applyContext(resolveInitialContext({ contexts: [...CONTEXTS] }))
-addons.getChannel().on('globalsUpdated', ({ globals }: { globals: { context?: string } }) => {
-  if (globals.context) applyContext(globals.context)
+addons.getChannel().on('globalsUpdated', ({ globals }: { globals: { context?: string; tokens?: string } }) => {
+  withTokensVisible(() => globals.context && applyContext(globals.context), globals.tokens === 'none')
 })
 
 // Group props into collapsible sections in every docs table, like react-aria.adobe.com.
@@ -57,7 +62,7 @@ const rankOf = (category?: string) => (category ? categoryOrder.indexOf(category
 
 const preview: Preview = {
   // URL ?context= / ?globals=context:<name> → localStorage → "default".
-  initialGlobals: { context: resolveInitialContext({ contexts: [...CONTEXTS] }) },
+  initialGlobals: { context: resolveInitialContext({ contexts: [...CONTEXTS] }), tokens: 'bezel' },
   globalTypes: {
     context: {
       description: 'Bezel context',
@@ -68,10 +73,22 @@ const preview: Preview = {
         dynamicTitle: true,
       },
     },
+    tokens: {
+      description: 'Load Bezel tokens, or show the hard-coded defaults an app without them gets',
+      toolbar: {
+        title: 'Tokens',
+        icon: 'contrast',
+        items: [
+          { value: 'bezel', title: 'Bezel tokens' },
+          { value: 'none', title: 'No tokens (defaults)' },
+        ],
+        dynamicTitle: true,
+      },
+    },
   },
   decorators: [
     (Story, { globals }) => {
-      applyContext(globals.context ?? DEFAULT_CONTEXT)
+      withTokensVisible(() => applyContext(globals.context ?? DEFAULT_CONTEXT), globals.tokens === 'none')
       return <Story />
     },
   ],

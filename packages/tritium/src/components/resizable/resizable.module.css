@@ -1,0 +1,74 @@
+.root {
+  font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
+}
+
+.handle {
+  --tritium-resizable-handle-bg: var(--border, oklch(0.922 0 0));
+
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  background: var(--tritium-resizable-handle-bg);
+  outline: none;
+}
+
+/* A wider invisible hit area so the 1px line is easy to grab. */
+.handle::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(-1 * var(--size-1, 4px));
+}
+
+.handle[aria-orientation='vertical'] {
+  width: var(--border-default, 1px);
+}
+
+.handle[aria-orientation='horizontal'] {
+  height: var(--border-default, 1px);
+}
+
+.handle[aria-orientation='horizontal']::after {
+  inset-block: calc(-1 * var(--size-1, 4px));
+  inset-inline: 0;
+}
+
+.handle[data-separator='hover'],
+.handle[data-separator='active'] {
+  --tritium-resizable-handle-bg: var(--ring, oklch(0.708 0 0));
+}
+
+.handle[data-separator='focus'] {
+  --tritium-resizable-handle-bg: var(--ring, oklch(0.708 0 0));
+
+  outline: var(--focus-ring-width, 2px) solid var(--ring, oklch(0.708 0 0));
+  outline-offset: var(--border-default, 1px);
+}
+
+.handle[data-disabled] {
+  pointer-events: none;
+}
+
+.grip {
+  z-index: var(--z-raised, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-3-5, 14px);
+  height: var(--size-4, 16px);
+  border: var(--border-default, 1px) solid var(--border, oklch(0.922 0 0));
+  border-radius: var(--radius-sm, 6px);
+  background: var(--background, oklch(1 0 0));
+  color: var(--muted-foreground, oklch(0.556 0 0));
+}
+
+.grip > svg {
+  width: var(--size-3, 12px);
+  height: var(--size-3, 12px);
+}
+
+.handle[aria-orientation='horizontal'] .grip > svg {
+  rotate: 90deg;
+}

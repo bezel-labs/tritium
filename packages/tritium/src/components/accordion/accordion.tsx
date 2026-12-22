@@ -1,3 +1,5 @@
+'use client';
+
 import type { ComponentProps, ReactNode } from 'react';
 import {
   Button as AriaButton,
@@ -7,7 +9,8 @@ import {
   Heading,
   composeRenderProps,
 } from 'react-aria-components';
-import './accordion.css';
+import { cx } from '../_shared/cx';
+import styles from './accordion.module.css';
 
 export type AccordionProps = ComponentProps<typeof DisclosureGroup>;
 
@@ -15,10 +18,9 @@ export type AccordionProps = ComponentProps<typeof DisclosureGroup>;
 export function Accordion({ className, ...props }: AccordionProps) {
   return (
     <DisclosureGroup
+      data-slot="accordion"
       {...props}
-      className={composeRenderProps(className, (className) =>
-        className ? `tritium-accordion ${className}` : 'tritium-accordion',
-      )}
+      className={composeRenderProps(className, (className) => cx(styles.root, className))}
     />
   );
 }
@@ -41,16 +43,16 @@ export function AccordionItem({
 }: AccordionItemProps) {
   return (
     <Disclosure
+      data-slot="accordion-item"
       {...props}
-      className={composeRenderProps(className, (className) =>
-        className ? `tritium-accordion__item ${className}` : 'tritium-accordion__item',
-      )}
+      className={composeRenderProps(className, (className) => cx(styles.item, className))}
     >
-      <Heading level={headingLevel} className="tritium-accordion__heading">
-        <AriaButton slot="trigger" className="tritium-accordion__trigger">
-          <span className="tritium-accordion__title">{title}</span>
+      <Heading level={headingLevel} data-slot="accordion-heading" className={styles.heading}>
+        <AriaButton slot="trigger" data-slot="accordion-trigger" className={styles.trigger}>
+          <span data-slot="accordion-title" className={styles.title}>{title}</span>
           <svg
-            className="tritium-accordion__chevron"
+            data-slot="accordion-chevron"
+            className={styles.chevron}
             viewBox="0 0 16 16"
             fill="none"
             stroke="currentColor"
@@ -61,8 +63,8 @@ export function AccordionItem({
           </svg>
         </AriaButton>
       </Heading>
-      <DisclosurePanel className="tritium-accordion__panel">
-        <div className="tritium-accordion__content">{children}</div>
+      <DisclosurePanel data-slot="accordion-panel">
+        <div data-slot="accordion-content" className={styles.content}>{children}</div>
       </DisclosurePanel>
     </Disclosure>
   );

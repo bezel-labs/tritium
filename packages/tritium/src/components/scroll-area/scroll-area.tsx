@@ -1,5 +1,8 @@
+'use client';
+
 import type { ComponentProps } from 'react';
-import './scroll-area.css';
+import { cx } from '../_shared/cx';
+import styles from './scroll-area.module.css';
 
 export type ScrollAreaProps = ComponentProps<'div'> & {
   /** Which directions scroll. */
@@ -16,13 +19,14 @@ export function ScrollArea({
   tabIndex = 0,
   ...props
 }: ScrollAreaProps) {
-  const base = `tritium-scroll-area tritium-scroll-area--${orientation}`;
   return (
     <div
       role={props['aria-label'] || props['aria-labelledby'] ? 'region' : undefined}
+      data-slot="scroll-area"
+      data-orientation={orientation}
       {...props}
       tabIndex={tabIndex}
-      className={className ? `${base} ${className}` : base}
+      className={cx(styles.root, styles[orientation], className)}
     />
   );
 }

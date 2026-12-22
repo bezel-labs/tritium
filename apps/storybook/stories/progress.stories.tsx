@@ -19,7 +19,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Shows how far along a task is, built on the React Aria `ProgressBar` (role `progressbar`). Use it for work that completes; for a measurement within a known range, such as disk usage, use Meter. Styling comes from Bezel CSS variables, and the stable `tritium-progress` class is available for overrides.',
+          'Shows how far along a task is, built on the React Aria `ProgressBar` (role `progressbar`). Use it for work that completes; for a measurement within a known range, such as disk usage, use Meter. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="progress"]` to override it.',
       },
     },
   },

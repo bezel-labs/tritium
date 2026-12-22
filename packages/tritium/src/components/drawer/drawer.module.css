@@ -1,0 +1,21 @@
+/* The panel is the bottom sheet from _shared/modal.module.css. Its rounding goes on the panel
+   itself, which is found by the drawer's dialog inside it. */
+[data-slot='modal'][data-placement='bottom']:has(> .root) {
+  max-width: var(--size-96, 384px);
+  margin-inline: auto;
+  border-start-start-radius: var(--radius-xl, 14px);
+  border-start-end-radius: var(--radius-xl, 14px);
+}
+
+.root {
+  align-items: stretch;
+}
+
+.handle {
+  align-self: center;
+  width: var(--size-12, 48px);
+  height: var(--size-1-5, 6px);
+  border-radius: var(--radius-4xl, 26px);
+  background: var(--muted, oklch(0.97 0 0));
+}
+

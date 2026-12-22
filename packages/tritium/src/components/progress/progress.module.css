@@ -1,0 +1,91 @@
+/* Meter renders through Progress's layout too, and sets --tritium-progress-fill for its variants. */
+
+.root {
+  --tritium-progress-height: var(--size-2, 8px);
+  --tritium-progress-track: var(--muted, oklch(0.97 0 0));
+  --tritium-progress-fill: var(--primary, oklch(0.205 0 0));
+  --tritium-progress-duration: var(--duration-indeterminate, 1500ms);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-1-5, 6px);
+  width: 100%;
+  font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--size-2, 8px);
+  font-size: var(--typography-xs-font-size, 0.75rem);
+  line-height: var(--typography-xs-line-height, calc(1 / 0.75));
+  letter-spacing: var(--typography-xs-letter-spacing, 0em);
+}
+
+.label {
+  color: var(--foreground, oklch(0.145 0 0));
+  font-weight: var(--font-weight-semi-bold, 600);
+}
+
+.value {
+  margin-inline-start: auto;
+  color: var(--muted-foreground, oklch(0.556 0 0));
+  font-weight: var(--typography-xs-font-weight, 400);
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  position: relative;
+  height: var(--tritium-progress-height);
+  overflow: hidden;
+  border-radius: var(--radius-4xl, 26px);
+  background: var(--tritium-progress-track);
+}
+
+.fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--tritium-progress-fill);
+  transition-property: width;
+  transition-duration: var(--tritium-progress-duration-change, var(--duration-quick, 200ms));
+  transition-timing-function: cubic-bezier(var(--ease-out, 0, 0, 0.58, 1));
+}
+
+/* Sizes (default is set on .root) */
+
+.sizeSm {
+  --tritium-progress-height: var(--size-1, 4px);
+}
+
+.sizeLg {
+  --tritium-progress-height: var(--size-3, 12px);
+}
+
+/* Indeterminate: a segment sweeps across the track. React Aria sets no attribute for
+   this, but it removes aria-valuenow, which is what we key off. */
+.root:not([aria-valuenow]) .fill {
+  width: 40%;
+  transition-property: none;
+  animation-name: sweep;
+  animation-duration: var(--tritium-progress-duration);
+  animation-timing-function: cubic-bezier(var(--ease-in-out, 0.42, 0, 0.58, 1));
+  animation-iteration-count: infinite;
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    --tritium-progress-duration: var(--duration-indeterminate-reduced, 4000ms);
+    --tritium-progress-duration-change: 0s;
+  }
+}

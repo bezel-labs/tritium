@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "projectId": "e04bf696-308f-4ff8-af3b-a4454b3ec75a",
   "version": "latest",
-  "revision": 31,
+  "revision": 32,
   "tokens": {
     "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
     "base": {
@@ -6227,6 +6227,32 @@
             "new.bezel.app": {
               "exportName": [
                 "opacity-faint"
+              ]
+            }
+          }
+        },
+        "hover": {
+          "$type": "number",
+          "$root": {
+            "$value": 0.9
+          },
+          "$extensions": {
+            "new.bezel.app": {
+              "exportName": [
+                "opacity-hover"
+              ]
+            }
+          }
+        },
+        "pressed": {
+          "$type": "number",
+          "$root": {
+            "$value": 0.8
+          },
+          "$extensions": {
+            "new.bezel.app": {
+              "exportName": [
+                "opacity-pressed"
               ]
             }
           }

@@ -6174,6 +6174,32 @@
     },
     "opacity": {
       "$type": "number",
+      "hover": {
+        "$type": "number",
+        "$root": {
+          "$value": 0.9
+        },
+        "$extensions": {
+          "new.bezel.app": {
+            "exportName": [
+              "opacity-hover"
+            ]
+          }
+        }
+      },
+      "pressed": {
+        "$type": "number",
+        "$root": {
+          "$value": 0.8
+        },
+        "$extensions": {
+          "new.bezel.app": {
+            "exportName": [
+              "opacity-pressed"
+            ]
+          }
+        }
+      },
       "disabled": {
         "$type": "number",
         "$root": {

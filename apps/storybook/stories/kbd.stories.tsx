@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Kbd } from '@bezel-labs/tritium';
+import { Kbd, KbdGroup } from '@bezel-labs/tritium';
 
 const meta = {
   title: 'Components/Kbd',
@@ -11,7 +11,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Displays a keyboard key or shortcut, built on the React Aria `Keyboard` (a `<kbd>` element). Group several keys in an element with the `tritium-kbd-group` class. Styling comes from Bezel CSS variables, and the stable `tritium-kbd` class is available for overrides.',
+          'Displays a keyboard key or shortcut, built on the React Aria `Keyboard` (a `<kbd>` element). Group several keys with `KbdGroup`. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="kbd"]` to override it.',
       },
     },
   },
@@ -24,19 +24,19 @@ export const Default: Story = {};
 
 export const Shortcut: Story = {
   render: () => (
-    <span className="tritium-kbd-group">
+    <KbdGroup>
       <Kbd>⌘</Kbd>
       <Kbd>⇧</Kbd>
       <Kbd>K</Kbd>
-    </span>
+    </KbdGroup>
   ),
 };
 
 export const Words: Story = {
   render: () => (
-    <span className="tritium-kbd-group">
+    <KbdGroup>
       <Kbd>Ctrl</Kbd>
       <Kbd>Enter</Kbd>
-    </span>
+    </KbdGroup>
   ),
 };

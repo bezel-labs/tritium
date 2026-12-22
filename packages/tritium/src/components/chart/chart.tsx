@@ -1,3 +1,5 @@
+'use client';
+
 import { useMemo, type ComponentProps, type CSSProperties, type ReactElement, type ReactNode } from 'react';
 import {
   Legend,
@@ -8,9 +10,10 @@ import {
   type TooltipProps,
 } from 'recharts';
 import { ChartContext, useChart, type ChartConfig, type ChartConfigItem } from './chart-context';
-import './chart.css';
+import { cx } from '../_shared/cx';
+import styles from './chart.module.css';
 
-const cx = (base: string, className?: string) => (className ? `${base} ${className}` : base);
+const INDICATOR_CLASS = { dot: styles.indicatorDot, line: styles.indicatorLine, dashed: styles.indicatorDashed } as const;
 
 const PALETTE_SIZE = 5;
 
@@ -67,8 +70,9 @@ export function ChartContainer({ config, className, style, children, ...props }:
   return (
     <ChartContext value={value}>
       <div
+        data-slot="chart"
         data-chart
-        className={cx('tritium-chart', className)}
+        className={cx(styles.root, className)}
         style={{ ...colors, ...style } as CSSProperties}
         {...props}
       >
@@ -151,9 +155,13 @@ export function ChartTooltipContent({
   const nested = payload.length === 1 && indicator !== 'dot';
 
   return (
-    <div className={cx('tritium-chart__tooltip', className)} {...domAttributes(props)}>
-      {heading ? <div className="tritium-chart__tooltip-label">{heading}</div> : null}
-      <div className="tritium-chart__tooltip-items">
+    <div data-slot="chart-tooltip" className={cx(styles.tooltip, className)} {...domAttributes(props)}>
+      {heading ? (
+        <div data-slot="chart-tooltip-label" className={styles.tooltipLabel}>
+          {heading}
+        </div>
+      ) : null}
+      <div data-slot="chart-tooltip-items" className={styles.tooltipItems}>
         {payload
           .filter((entry) => entry.type !== 'none')
           .map((entry, index) => {
@@ -163,19 +171,23 @@ export function ChartTooltipContent({
             return (
               <div
                 key={`${key}-${index}`}
-                className={cx('tritium-chart__tooltip-item', nested ? 'tritium-chart__tooltip-item--nested' : undefined)}
+                data-slot="chart-tooltip-item"
+                data-nested={nested || undefined}
+                className={styles.tooltipItem}
               >
                 {Icon ? (
                   <Icon />
                 ) : hideIndicator ? null : (
                   <span
-                    className={`tritium-chart__indicator tritium-chart__indicator--${indicator}`}
+                    data-slot="chart-indicator"
+                    data-indicator={indicator}
+                    className={cx(styles.indicator, INDICATOR_CLASS[indicator])}
                     style={{ '--tritium-chart-indicator-color': color } as CSSProperties}
                   />
                 )}
-                <span className="tritium-chart__tooltip-name">{item?.label ?? entry.name ?? key}</span>
+                <span data-slot="chart-tooltip-name" className={styles.tooltipName}>{item?.label ?? entry.name ?? key}</span>
                 {entry.value !== undefined ? (
-                  <span className="tritium-chart__tooltip-value">
+                  <span data-slot="chart-tooltip-value" className={styles.tooltipValue}>
                     {valueFormatter
                       ? valueFormatter(entry.value as number | string)
                       : typeof entry.value === 'number'
@@ -216,7 +228,8 @@ export function ChartLegendContent({
 
   return (
     <div
-      className={cx('tritium-chart__legend', className)}
+      data-slot="chart-legend"
+      className={cx(styles.legend, className)}
       data-vertical-align={verticalAlign}
       {...domAttributes(props)}
     >
@@ -226,12 +239,13 @@ export function ChartLegendContent({
           const { key, item } = getItemConfig(config, { dataKey: entry.dataKey, name: entry.value, payload: entry.payload }, nameKey);
           const Icon = item?.icon;
           return (
-            <div key={`${key}-${index}`} className="tritium-chart__legend-item">
+            <div key={`${key}-${index}`} data-slot="chart-legend-item" className={styles.legendItem}>
               {Icon && !hideIcon ? (
                 <Icon />
               ) : (
                 <span
-                  className="tritium-chart__swatch"
+                  data-slot="chart-swatch"
+                  className={styles.swatch}
                   style={{ backgroundColor: entry.color ?? `var(${colorVar(key)})` }}
                 />
               )}

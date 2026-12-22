@@ -13,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Brief, temporary messages that appear in a corner of the screen, built on the React Aria toast region. Render one `Toaster` near the root of the app, then call `toast()` from anywhere: `toast("Saved")`, or `toast.success`, `toast.info`, `toast.warning` and `toast.error` for variants. Toasts close after 5 seconds (set `timeout: 0` to keep one until dismissed), pause while hovered or focused, and press F6 to move keyboard focus into the region. React Aria marks its toast API as unstable, so it may change. Styling comes from Bezel CSS variables, and the stable `tritium-toast` class is available for overrides.',
+          'Brief, temporary messages that appear in a corner of the screen, built on the React Aria toast region. Render one `Toaster` near the root of the app, then call `toast()` from anywhere: `toast("Saved")`, or `toast.success`, `toast.info`, `toast.warning` and `toast.error` for variants. Toasts close after 5 seconds (set `timeout: 0` to keep one until dismissed), pause while hovered or focused, and press F6 to move keyboard focus into the region. React Aria marks its toast API as unstable, so it may change. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="toast"]` to override it.',
       },
     },
   },

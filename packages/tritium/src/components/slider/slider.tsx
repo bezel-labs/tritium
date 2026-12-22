@@ -1,3 +1,5 @@
+'use client';
+
 import type { ReactNode } from 'react';
 import {
   Label,
@@ -8,7 +10,8 @@ import {
   composeRenderProps,
   type SliderProps as AriaSliderProps,
 } from 'react-aria-components';
-import './slider.css';
+import { cx } from '../_shared/cx';
+import styles from './slider.module.css';
 
 export type SliderProps<T extends number | number[]> = Omit<AriaSliderProps<T>, 'children'> & {
   /** The visible label. Without one, pass an `aria-label`. */
@@ -29,18 +32,21 @@ export function Slider<T extends number | number[]>({
 }: SliderProps<T>) {
   return (
     <AriaSlider
+      data-slot="slider"
       {...props}
-      className={composeRenderProps(className, (className) =>
-        className ? `tritium-slider ${className}` : 'tritium-slider',
-      )}
+      className={composeRenderProps(className, (className) => cx(styles.root, className))}
     >
       {(label != null || showOutput) && (
-        <div className="tritium-slider__header">
-          {label != null && <Label className="tritium-slider__label">{label}</Label>}
-          {showOutput && <SliderOutput className="tritium-slider__output" />}
+        <div data-slot="slider-header" className={styles.header}>
+          {label != null && (
+            <Label data-slot="slider-label" className={styles.label}>
+              {label}
+            </Label>
+          )}
+          {showOutput && <SliderOutput data-slot="slider-output" className={styles.output} />}
         </div>
       )}
-      <SliderTrack className="tritium-slider__track">
+      <SliderTrack data-slot="slider-track" className={styles.track}>
         {({ state }) => {
           const count = state.values.length;
           // A single thumb fills from the start; a range fills between its first and last thumb.
@@ -50,7 +56,8 @@ export function Slider<T extends number | number[]>({
           return (
             <>
               <div
-                className="tritium-slider__fill"
+                data-slot="slider-fill"
+                className={styles.fill}
                 style={
                   vertical
                     ? { bottom: `${start}%`, height: `${end - start}%` }
@@ -62,7 +69,8 @@ export function Slider<T extends number | number[]>({
                   key={index}
                   index={index}
                   aria-label={thumbLabels?.[index]}
-                  className="tritium-slider__thumb"
+                  data-slot="slider-thumb"
+                  className={styles.thumb}
                 />
               ))}
             </>

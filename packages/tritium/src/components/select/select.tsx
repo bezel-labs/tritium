@@ -1,3 +1,5 @@
+'use client';
+
 import type { ReactNode } from 'react';
 import {
   Button as AriaButton,
@@ -12,12 +14,13 @@ import {
   type SelectProps as AriaSelectProps,
   type ValidationResult,
 } from 'react-aria-components';
-import type { InputSize } from '../input/input';
+import { cx } from '../_shared/cx';
+import field from '../_shared/field.module.css';
+import listBox from '../_shared/list-box.module.css';
 import { Option, type OptionProps } from '../_shared/option';
-import '../_shared/field.css';
-import '../_shared/popover.css';
-import '../_shared/list-box.css';
-import './select.css';
+import popover from '../_shared/popover.module.css';
+import type { InputSize } from '../input/input';
+import styles from './select.module.css';
 
 export type SelectProps<T extends object> = Omit<AriaSelectProps<T>, 'children'> & {
   /** The visible label. Without one, pass an `aria-label`. */
@@ -34,6 +37,8 @@ export type SelectProps<T extends object> = Omit<AriaSelectProps<T>, 'children'>
   children?: ReactNode | ((item: T) => ReactNode);
 };
 
+const SIZE_CLASS = { sm: 'sizeSm', lg: 'sizeLg' } as const;
+
 export function Select<T extends object>({
   className,
   label,
@@ -44,19 +49,24 @@ export function Select<T extends object>({
   children,
   ...props
 }: SelectProps<T>) {
-  const base = `tritium-field tritium-select tritium-select--size-${size}`;
+  const base = cx(field.root, styles.root, size !== 'default' && styles[SIZE_CLASS[size]]);
   return (
     <AriaSelect
+      data-slot="select"
+      data-size={size}
       {...props}
-      className={composeRenderProps(className, (className) =>
-        className ? `${base} ${className}` : base,
-      )}
+      className={composeRenderProps(className, (className) => cx(base, className))}
     >
-      {label != null && <Label className="tritium-field__label">{label}</Label>}
-      <AriaButton className="tritium-select__trigger">
-        <SelectValue className="tritium-select__value" />
+      {label != null && (
+        <Label data-slot="select-label" className={field.label}>
+          {label}
+        </Label>
+      )}
+      <AriaButton data-slot="select-trigger" className={styles.trigger}>
+        <SelectValue data-slot="select-value" className={styles.value} />
         <svg
-          className="tritium-select__chevron"
+          data-slot="select-icon"
+          className={styles.chevron}
           viewBox="0 0 16 16"
           fill="none"
           stroke="currentColor"
@@ -67,13 +77,16 @@ export function Select<T extends object>({
         </svg>
       </AriaButton>
       {description != null && (
-        <Text slot="description" className="tritium-field__description">
+        <Text slot="description" data-slot="select-description" className={field.description}>
           {description}
         </Text>
       )}
-      <FieldError className="tritium-field__error">{errorMessage}</FieldError>
-      <Popover className="tritium-popover">
-        <ListBox items={items} className="tritium-list-box">
+      <FieldError data-slot="select-error" className={field.error}>
+        {errorMessage}
+      </FieldError>
+      {/* Portalled, so the popover classes go on the popover itself. */}
+      <Popover data-slot="select-popover" className={popover.root}>
+        <ListBox data-slot="select-list-box" items={items} className={listBox.root}>
           {children}
         </ListBox>
       </Popover>

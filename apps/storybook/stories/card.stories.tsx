@@ -18,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A surface that groups related content. Compose it from `CardHeader` (with `CardTitle`, `CardDescription` and an optional `CardAction`), `CardContent` and `CardFooter`; all parts are optional. Styling comes from Bezel CSS variables, and the stable `tritium-card` class is available for overrides.',
+          'A surface that groups related content. Compose it from `CardHeader` (with `CardTitle`, `CardDescription` and an optional `CardAction`), `CardContent` and `CardFooter`; all parts are optional. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="card"]` to override it.',
       },
     },
   },

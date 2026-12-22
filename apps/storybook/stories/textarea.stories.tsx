@@ -21,7 +21,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A multi-line text input, built on the React Aria `TextArea`. It looks and behaves like Input and grows vertically when dragged. For a label, description and error message, use `TextareaField`. Styling comes from Bezel CSS variables, and the stable `tritium-textarea` class is available for overrides.',
+          'A multi-line text input, built on the React Aria `TextArea`. It looks and behaves like Input and grows vertically when dragged. For a label, description and error message, use `TextareaField`. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="textarea"]` to override it.',
       },
     },
   },

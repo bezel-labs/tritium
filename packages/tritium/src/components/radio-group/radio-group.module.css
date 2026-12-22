@@ -1,0 +1,98 @@
+/* The group's root, label, description and error come from _shared/field.module.css. */
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-2, 8px);
+}
+
+.root[data-orientation='horizontal'] .items {
+  flex-flow: row wrap;
+  gap: var(--size-2, 8px) var(--size-4, 16px);
+}
+
+/* Radio */
+
+.radio {
+  --tritium-radio-size: var(--size-4, 16px);
+  --tritium-radio-dot-size: var(--size-2, 8px);
+  --tritium-radio-bg: var(--background, oklch(1 0 0));
+  --tritium-radio-border: var(--input, oklch(0.922 0 0));
+  --tritium-radio-dot: transparent;
+  --tritium-radio-label: var(--foreground, oklch(0.145 0 0));
+  --tritium-radio-checked: var(--primary, oklch(0.205 0 0));
+
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--size-2, 8px);
+  color: var(--tritium-radio-label);
+  font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
+  font-size: var(--typography-sm-font-size, 0.875rem);
+  font-weight: var(--typography-sm-font-weight, 400);
+  line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
+  letter-spacing: var(--typography-sm-letter-spacing, 0em);
+  cursor: pointer;
+}
+
+.control {
+  box-sizing: border-box;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--tritium-radio-size);
+  height: var(--tritium-radio-size);
+  /* Centers the control on the first line of text. */
+  margin-block: calc((1lh - var(--tritium-radio-size)) / 2);
+  border: var(--border-default, 1px) solid var(--tritium-radio-border);
+  border-radius: var(--radius-full, 9999px);
+  background: var(--tritium-radio-bg);
+}
+
+.control::after {
+  content: '';
+  width: var(--tritium-radio-dot-size);
+  height: var(--tritium-radio-dot-size);
+  border-radius: var(--radius-full, 9999px);
+  background: var(--tritium-radio-dot);
+}
+
+/* States */
+
+.radio[data-hovered]:not([data-disabled], [data-selected]) {
+  --tritium-radio-bg: var(--accent, oklch(0.97 0 0));
+}
+
+.radio[data-selected] {
+  --tritium-radio-border: var(--tritium-radio-checked);
+  --tritium-radio-dot: var(--tritium-radio-checked);
+}
+
+/* A selected radio hovers to its color at the hover opacity, like a primary Button. */
+.radio[data-selected][data-hovered]:not([data-disabled]) {
+  --tritium-radio-dot: color-mix(in oklab, var(--tritium-radio-checked) calc(var(--opacity-hover, 0.9) * 100%), transparent);
+}
+
+.radio[data-invalid] {
+  --tritium-radio-border: var(--destructive, oklch(0.577 0.245 27.325));
+}
+
+.radio[data-invalid][data-selected] {
+  --tritium-radio-dot: var(--destructive, oklch(0.577 0.245 27.325));
+}
+
+.radio[data-focus-visible] .control {
+  outline: var(--focus-ring-width, 2px) solid var(--ring, oklch(0.708 0 0));
+  outline-offset: var(--focus-ring-offset, 2px);
+}
+
+.radio[data-disabled] {
+  --tritium-radio-label: var(--muted-foreground, oklch(0.556 0 0));
+  --tritium-radio-bg: var(--muted, oklch(0.97 0 0));
+  --tritium-radio-border: var(--muted, oklch(0.97 0 0));
+
+  cursor: not-allowed;
+}
+
+.radio[data-disabled][data-selected] {
+  --tritium-radio-dot: var(--muted-foreground, oklch(0.556 0 0));
+}

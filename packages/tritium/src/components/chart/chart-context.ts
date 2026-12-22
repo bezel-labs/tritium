@@ -1,3 +1,5 @@
+'use client';
+
 import { createContext, useContext, type ComponentType, type ReactNode } from 'react';
 
 /** How one series (or pie slice) is labelled and colored, keyed by its data key or name. */

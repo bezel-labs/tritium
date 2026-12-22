@@ -1,6 +1,9 @@
+'use client';
+
 import { useState, type ComponentProps } from 'react';
+import { cx } from '../_shared/cx';
 import { Button } from '../button/button';
-import './pagination.css';
+import styles from './pagination.module.css';
 
 const range = (from: number, to: number) =>
   Array.from({ length: to - from + 1 }, (_, index) => from + index);
@@ -66,11 +69,12 @@ export function Pagination({
 
   return (
     <nav
+      data-slot="pagination"
       {...props}
       aria-label={ariaLabel}
-      className={className ? `tritium-pagination ${className}` : 'tritium-pagination'}
+      className={cx(styles.root, className)}
     >
-      <ul className="tritium-pagination__list">
+      <ul data-slot="pagination-list" className={styles.list}>
         <li>
           <Button
             variant="ghost"
@@ -94,7 +98,7 @@ export function Pagination({
                 {item}
               </Button>
             ) : (
-              <span className="tritium-pagination__ellipsis" aria-hidden="true">
+              <span data-slot="pagination-ellipsis" className={styles.ellipsis} aria-hidden="true">
                 …
               </span>
             )}

@@ -167,7 +167,7 @@ pre {
 
 /* ---------- Shell: header across the top, sidebar and page below ---------- */
 
-.tritium-sidebar-wrapper.site-shell {
+[data-slot='sidebar-wrapper'].site-shell {
   /* Narrower than Tritium's 256px default: the longest page names fit in 192px. */
   --tritium-sidebar-width: var(--size-48);
   flex-direction: column;
@@ -278,7 +278,7 @@ pre {
 }
 
 /* Borderless navigation on the page ground, scrolling on its own under the header. */
-.tritium-sidebar.site-sidebar[data-side] {
+[data-slot='sidebar'].site-sidebar[data-side] {
   position: sticky;
   top: var(--site-header-height);
   height: calc(100svh - var(--site-header-height));
@@ -289,13 +289,13 @@ pre {
 }
 
 /* Section labels read as headings: full foreground, semibold, no muted fade. */
-.site-sidebar .tritium-sidebar__group-label {
+.site-sidebar [data-slot='sidebar-group-label'] {
   color: var(--foreground);
   font-weight: var(--font-weight-semi-bold);
   opacity: 1;
 }
 
-.site-sidebar .tritium-sidebar__menu-button[data-active] {
+.site-sidebar [data-slot='sidebar-menu-button'][data-active] {
   background: var(--muted);
   color: var(--foreground);
   font-weight: var(--font-weight-semi-bold);
@@ -847,7 +847,7 @@ pre {
   border: 0;
 }
 
-.code-panel--tabs .tritium-tabs__tab {
+.code-panel--tabs [data-slot='tabs-tab'] {
   height: var(--size-7);
   padding-inline: var(--size-3);
   border-radius: var(--radius-full);
@@ -855,12 +855,12 @@ pre {
   font-size: var(--site-text-xs);
 }
 
-.code-panel--tabs .tritium-tabs__tab[data-selected] {
+.code-panel--tabs [data-slot='tabs-tab'][data-selected] {
   --tritium-tabs-tab-bg: var(--muted);
   --tritium-tabs-tab-fg: var(--foreground);
 }
 
-.code-panel--tabs .tritium-tabs__panel {
+.code-panel--tabs [data-slot='tabs-panel'] {
   padding: var(--size-0);
 }
 
@@ -881,7 +881,7 @@ pre {
   margin-bottom: var(--size-2);
 }
 
-.component-preview .component-preview__tabs .tritium-tabs__tab {
+.component-preview .component-preview__tabs [data-slot='tabs-tab'] {
   height: var(--size-8);
   padding-inline: var(--size-4);
   font-size: var(--site-text-sm);
@@ -1604,7 +1604,7 @@ html:not(.dark) .hero__glow {
 }
 
 /* Cards are borderless with a raised --card fill by default; the hero cards add the float shadow. */
-.tritium-card.token-card {
+[data-slot='card'].token-card {
   width: 100%;
   min-width: 0;
   box-shadow: 0 32px 64px -28px var(--overlay), 0 4px 12px -4px var(--overlay);
@@ -1822,7 +1822,7 @@ html:not(.dark) .hero__glow {
   border-radius: var(--radius-xl);
 }
 
-.context-pair__item > .tritium-card {
+.context-pair__item > [data-slot='card'] {
   height: 100%;
 }
 
@@ -1908,7 +1908,7 @@ html:not(.dark) .hero__glow {
   font-weight: var(--font-weight-semi-bold);
 }
 
-.preview-control .tritium-toggle-group {
+.preview-control [data-slot='toggle-group'] {
   flex-wrap: wrap;
 }
 

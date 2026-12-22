@@ -15,7 +15,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Shows and hides a region of content, built on the React Aria `Disclosure`. Use any `Button` with `slot="trigger"` to control it; the button gets `aria-expanded` and `aria-controls` automatically. For a set of related sections, use Accordion. The stable `tritium-collapsible` class is available for overrides.',
+          'Shows and hides a region of content, built on the React Aria `Disclosure`. Use any `Button` with `slot="trigger"` to control it; the button gets `aria-expanded` and `aria-controls` automatically. For a set of related sections, use Accordion. Target `[data-slot="collapsible"]` to override it.',
       },
     },
   },

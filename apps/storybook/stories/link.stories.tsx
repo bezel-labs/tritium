@@ -20,7 +20,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A link to another page or place, built on the React Aria `Link`. With an `href` it renders an `<a>`; without one it renders a `<span role="link">` for custom routing. It inherits the surrounding font. For a link that looks like a button, use Button. Styling comes from Bezel CSS variables, and the stable `tritium-link` class is available for overrides.',
+          'A link to another page or place, built on the React Aria `Link`. With an `href` it renders an `<a>`; without one it renders a `<span role="link">` for custom routing. It inherits the surrounding font. For a link that looks like a button, use Button. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="link"]` to override it.',
       },
     },
   },

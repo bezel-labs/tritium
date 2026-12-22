@@ -1,3 +1,5 @@
+'use client';
+
 import type { ComponentProps } from 'react';
 import {
   Button as AriaButton,
@@ -12,9 +14,8 @@ import {
   composeRenderProps,
   type DateValue,
 } from 'react-aria-components';
-import '../_shared/calendar.css';
-
-const BASE = 'tritium-calendar';
+import calendar from '../_shared/calendar.module.css';
+import { cx } from '../_shared/cx';
 
 function ChevronIcon({ direction }: { direction: 'left' | 'right' }) {
   return (
@@ -28,25 +29,32 @@ function CalendarBody({ visibleDuration }: { visibleDuration?: number }) {
   const months = visibleDuration ?? 1;
   return (
     <>
-      <header className="tritium-calendar__header">
-        <AriaButton slot="previous" className="tritium-calendar__nav">
+      <header data-slot="calendar-header" className={calendar.header}>
+        <AriaButton slot="previous" data-slot="calendar-previous" className={calendar.nav}>
           <ChevronIcon direction="left" />
         </AriaButton>
-        <AriaHeading className="tritium-calendar__heading" />
-        <AriaButton slot="next" className="tritium-calendar__nav">
+        <AriaHeading data-slot="calendar-heading" className={calendar.heading} />
+        <AriaButton slot="next" data-slot="calendar-next" className={calendar.nav}>
           <ChevronIcon direction="right" />
         </AriaButton>
       </header>
-      <div className="tritium-calendar__months">
+      <div data-slot="calendar-months" className={calendar.months}>
         {Array.from({ length: months }, (_, offset) => (
-          <AriaCalendarGrid key={offset} offset={{ months: offset }} className="tritium-calendar__grid">
+          <AriaCalendarGrid
+            key={offset}
+            offset={{ months: offset }}
+            data-slot="calendar-grid"
+            className={calendar.grid}
+          >
             <AriaCalendarGridHeader>
               {(day) => (
-                <AriaCalendarHeaderCell className="tritium-calendar__header-cell">{day}</AriaCalendarHeaderCell>
+                <AriaCalendarHeaderCell data-slot="calendar-header-cell" className={calendar.headerCell}>
+                  {day}
+                </AriaCalendarHeaderCell>
               )}
             </AriaCalendarGridHeader>
             <AriaCalendarGridBody>
-              {(date) => <AriaCalendarCell date={date} className="tritium-calendar__cell" />}
+              {(date) => <AriaCalendarCell date={date} data-slot="calendar-cell" className={calendar.cell} />}
             </AriaCalendarGridBody>
           </AriaCalendarGrid>
         ))}
@@ -64,9 +72,10 @@ export type CalendarProps<T extends DateValue = DateValue> = Omit<
 export function Calendar<T extends DateValue>({ className, visibleDuration, ...props }: CalendarProps<T>) {
   return (
     <AriaCalendar
+      data-slot="calendar"
       {...props}
       visibleDuration={visibleDuration}
-      className={composeRenderProps(className, (className) => (className ? `${BASE} ${className}` : BASE))}
+      className={composeRenderProps(className, (className) => cx(calendar.root, className))}
     >
       <CalendarBody visibleDuration={visibleDuration?.months} />
     </AriaCalendar>
@@ -86,9 +95,10 @@ export function RangeCalendar<T extends DateValue>({
 }: RangeCalendarProps<T>) {
   return (
     <AriaRangeCalendar
+      data-slot="range-calendar"
       {...props}
       visibleDuration={visibleDuration}
-      className={composeRenderProps(className, (className) => (className ? `${BASE} ${className}` : BASE))}
+      className={composeRenderProps(className, (className) => cx(calendar.root, className))}
     >
       <CalendarBody visibleDuration={visibleDuration?.months} />
     </AriaRangeCalendar>

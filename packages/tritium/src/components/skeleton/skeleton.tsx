@@ -1,5 +1,8 @@
+'use client';
+
 import type { ComponentProps } from 'react';
-import './skeleton.css';
+import { cx } from '../_shared/cx';
+import styles from './skeleton.module.css';
 
 export type SkeletonShape = 'rectangle' | 'circle';
 
@@ -9,6 +12,13 @@ export type SkeletonProps = Omit<ComponentProps<'div'>, 'children'> & {
 };
 
 export function Skeleton({ className, shape = 'rectangle', ...props }: SkeletonProps) {
-  const base = `tritium-skeleton tritium-skeleton--${shape}`;
-  return <div {...props} className={className ? `${base} ${className}` : base} aria-hidden="true" />;
+  return (
+    <div
+      data-slot="skeleton"
+      data-shape={shape}
+      {...props}
+      className={cx(styles.root, styles[shape], className)}
+      aria-hidden="true"
+    />
+  );
 }

@@ -1,6 +1,9 @@
+'use client';
+
 import type { ComponentProps } from 'react';
 import { Label as AriaLabel } from 'react-aria-components';
-import './label.css';
+import { cx } from '../_shared/cx';
+import styles from './label.module.css';
 
 export type LabelProps = ComponentProps<typeof AriaLabel> & {
   /** Appends a required marker (*). Fields that set `isRequired` get the marker automatically, so this is for standalone labels. */
@@ -8,8 +11,11 @@ export type LabelProps = ComponentProps<typeof AriaLabel> & {
 };
 
 export function Label({ className, isRequired = false, ...props }: LabelProps) {
-  const base = ['tritium-label', isRequired && 'tritium-label--required']
-    .filter(Boolean)
-    .join(' ');
-  return <AriaLabel {...props} className={className ? `${base} ${className}` : base} />;
+  return (
+    <AriaLabel
+      data-slot="label"
+      {...props}
+      className={cx(styles.root, isRequired && styles.required, className)}
+    />
+  );
 }

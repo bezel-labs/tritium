@@ -1,6 +1,9 @@
+'use client';
+
 import type { ComponentProps } from 'react';
 import { Link as AriaLink, composeRenderProps } from 'react-aria-components';
-import './link.css';
+import { cx } from '../_shared/cx';
+import styles from './link.module.css';
 
 export type LinkVariant = 'default' | 'muted';
 
@@ -10,13 +13,13 @@ export type LinkProps = ComponentProps<typeof AriaLink> & {
 };
 
 export function Link({ className, variant = 'default', ...props }: LinkProps) {
-  const base = `tritium-link tritium-link--${variant}`;
+  const base = cx(styles.root, styles[variant]);
   return (
     <AriaLink
+      data-slot="link"
+      data-variant={variant}
       {...props}
-      className={composeRenderProps(className, (className) =>
-        className ? `${base} ${className}` : base,
-      )}
+      className={composeRenderProps(className, (className) => cx(base, className))}
     />
   );
 }

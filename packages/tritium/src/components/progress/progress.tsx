@@ -1,3 +1,5 @@
+'use client';
+
 import type { ReactNode } from 'react';
 import {
   Label,
@@ -5,9 +7,51 @@ import {
   composeRenderProps,
   type ProgressBarProps as AriaProgressBarProps,
 } from 'react-aria-components';
-import './progress.css';
+import { cx } from '../_shared/cx';
+import styles from './progress.module.css';
 
-export type ProgressSize = 'sm' | 'default' | 'lg';
+import { progressRootClass, type ProgressSize } from './progress-class';
+
+export type { ProgressSize };
+
+type ProgressLayoutProps = {
+  label?: ReactNode;
+  /** The formatted value, or null to hide it. */
+  valueText?: ReactNode;
+  /** Fill width in percent, or undefined while indeterminate. */
+  percentage?: number;
+  /** data-slot prefix for the parts, e.g. `progress` or `meter`. */
+  slot: string;
+};
+
+/** The header and track shared by Progress and Meter. Not public API. */
+export function ProgressLayout({ label, valueText, percentage, slot }: ProgressLayoutProps) {
+  return (
+    <>
+      {(label != null || valueText != null) && (
+        <div data-slot={`${slot}-header`} className={styles.header}>
+          {label != null && (
+            <Label data-slot={`${slot}-label`} className={styles.label}>
+              {label}
+            </Label>
+          )}
+          {valueText != null && (
+            <span data-slot={`${slot}-value`} className={styles.value}>
+              {valueText}
+            </span>
+          )}
+        </div>
+      )}
+      <div data-slot={`${slot}-track`} className={styles.track}>
+        <div
+          data-slot={`${slot}-fill`}
+          className={styles.fill}
+          style={percentage == null ? undefined : { width: `${percentage}%` }}
+        />
+      </div>
+    </>
+  );
+}
 
 export type ProgressProps = Omit<AriaProgressBarProps, 'children'> & {
   /** The visible label. Without one, pass an `aria-label`. */
@@ -25,31 +69,21 @@ export function Progress({
   size = 'default',
   ...props
 }: ProgressProps) {
-  const base = `tritium-progress tritium-progress--size-${size}`;
+  const base = progressRootClass(size);
   return (
     <AriaProgressBar
+      data-slot="progress"
+      data-size={size}
       {...props}
-      className={composeRenderProps(className, (className) =>
-        className ? `${base} ${className}` : base,
-      )}
+      className={composeRenderProps(className, (className) => cx(base, className))}
     >
       {({ percentage, valueText, isIndeterminate }) => (
-        <>
-          {(label != null || (showValue && !isIndeterminate)) && (
-            <div className="tritium-progress__header">
-              {label != null && <Label className="tritium-progress__label">{label}</Label>}
-              {showValue && !isIndeterminate && (
-                <span className="tritium-progress__value">{valueText}</span>
-              )}
-            </div>
-          )}
-          <div className="tritium-progress__track">
-            <div
-              className="tritium-progress__fill"
-              style={isIndeterminate ? undefined : { width: `${percentage}%` }}
-            />
-          </div>
-        </>
+        <ProgressLayout
+          slot="progress"
+          label={label}
+          valueText={showValue && !isIndeterminate ? valueText : null}
+          percentage={isIndeterminate ? undefined : percentage}
+        />
       )}
     </AriaProgressBar>
   );

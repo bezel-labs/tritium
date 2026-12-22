@@ -1,0 +1,78 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
+}
+
+.item {
+  border-bottom: var(--border-default, 1px) solid var(--border, oklch(0.922 0 0));
+}
+
+.heading {
+  margin: var(--size-0, 0px);
+  font: inherit;
+}
+
+.trigger {
+  --tritium-accordion-trigger-fg: var(--foreground, oklch(0.145 0 0));
+
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-4, 16px);
+  width: 100%;
+  padding: var(--size-4, 16px) var(--size-0, 0px);
+  border: 0;
+  border-radius: var(--radius-sm, 6px);
+  outline: none;
+  background: transparent;
+  color: var(--tritium-accordion-trigger-fg);
+  font-family: inherit;
+  font-size: var(--typography-sm-font-size, 0.875rem);
+  font-weight: var(--font-weight-semi-bold, 600);
+  line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
+  letter-spacing: var(--typography-sm-letter-spacing, 0em);
+  text-align: start;
+  cursor: pointer;
+}
+
+.chevron {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  color: var(--muted-foreground, oklch(0.556 0 0));
+  transition-property: transform;
+  transition-duration: var(--tritium-accordion-duration, var(--duration-quick, 200ms));
+  transition-timing-function: cubic-bezier(var(--ease-out, 0, 0, 0.58, 1));
+}
+
+.trigger[aria-expanded='true'] .chevron {
+  transform: rotate(180deg);
+}
+
+.trigger[data-focus-visible] {
+  outline: var(--focus-ring-width, 2px) solid var(--ring, oklch(0.708 0 0));
+  outline-offset: calc(-1 * var(--border-2, 2px));
+}
+
+.trigger[data-disabled] {
+  --tritium-accordion-trigger-fg: var(--muted-foreground, oklch(0.556 0 0));
+
+  cursor: not-allowed;
+}
+
+.content {
+  padding-block-end: var(--size-4, 16px);
+  color: var(--foreground, oklch(0.145 0 0));
+  font-size: var(--typography-sm-font-size, 0.875rem);
+  line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
+  letter-spacing: var(--typography-sm-letter-spacing, 0em);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    --tritium-accordion-duration: 0s;
+  }
+}

@@ -17,7 +17,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Navigation between pages of content. It renders a labelled `<nav>` with Previous and Next buttons and page numbers; the current page is marked `aria-current="page"` and long ranges collapse into ellipses. It does not fetch anything itself: respond to `onPageChange`. Styling comes from Bezel CSS variables, and the stable `tritium-pagination` class is available for overrides.',
+          'Navigation between pages of content. It renders a labelled `<nav>` with Previous and Next buttons and page numbers; the current page is marked `aria-current="page"` and long ranges collapse into ellipses. It does not fetch anything itself: respond to `onPageChange`. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="pagination"]` to override it.',
       },
     },
   },

@@ -18,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A control for turning a setting on or off immediately, built on the React Aria `Switch` (role `switch`). Use a Checkbox instead when the choice is submitted with a form. Styling comes from Bezel CSS variables, and the stable `tritium-switch` class is available for overrides.',
+          'A control for turning a setting on or off immediately, built on the React Aria `Switch` (role `switch`). Use a Checkbox instead when the choice is submitted with a form. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="switch"]` to override it.',
       },
     },
   },

@@ -1,0 +1,17 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-2, 8px);
+  font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
+  font-size: var(--typography-sm-font-size, 0.875rem);
+  line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
+  letter-spacing: var(--typography-sm-letter-spacing, 0em);
+}
+
+:global(.dark) .root {
+  color-scheme: dark;
+}
+
+.panel {
+  color: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+}

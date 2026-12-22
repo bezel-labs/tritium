@@ -15,7 +15,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A month grid for choosing dates, built on the React Aria `Calendar` and `RangeCalendar`. Arrow keys move by day, Page Up and Page Down by month, and Home and End to the start and end of the week. Dates are `@internationalized/date` values, so locales and non-Gregorian calendars work through the `Provider` locale. Styling comes from Bezel CSS variables, and the stable `tritium-calendar` class is available for overrides.',
+          'A month grid for choosing dates, built on the React Aria `Calendar` and `RangeCalendar`. Arrow keys move by day, Page Up and Page Down by month, and Home and End to the start and end of the week. Dates are `@internationalized/date` values, so locales and non-Gregorian calendars work through the `Provider` locale. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="calendar"]` to override it.',
       },
     },
   },

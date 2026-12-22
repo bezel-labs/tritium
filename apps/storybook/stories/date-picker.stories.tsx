@@ -21,7 +21,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A date field with typeable segments and a calendar popover, built on the React Aria `DatePicker` and `DateRangePicker`. Left and Right move between segments, Up and Down change a value, and the button opens a `Calendar`. Values are `@internationalized/date` objects. Styling comes from Bezel CSS variables, and the stable `tritium-date-picker` class is available for overrides.',
+          'A date field with typeable segments and a calendar popover, built on the React Aria `DatePicker` and `DateRangePicker`. Left and Right move between segments, Up and Down change a value, and the button opens a `Calendar`. Values are `@internationalized/date` objects. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="date-picker"]` to override it.',
       },
     },
   },

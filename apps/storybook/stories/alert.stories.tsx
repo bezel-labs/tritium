@@ -29,7 +29,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A callout that draws attention to a message. It has `role="alert"` by default, which announces it right away; set `role="status"` for non-urgent information. Compose it with `AlertTitle` and `AlertDescription`. Styling comes from Bezel CSS variables, and the stable `tritium-alert` class is available for overrides.',
+          'A callout that draws attention to a message. It has `role="alert"` by default, which announces it right away; set `role="status"` for non-urgent information. Compose it with `AlertTitle` and `AlertDescription`. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="alert"]` to override it.',
       },
     },
   },

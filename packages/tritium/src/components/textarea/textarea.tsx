@@ -1,11 +1,13 @@
+'use client';
+
 import type { ComponentPropsWithRef } from 'react';
 import { TextArea as AriaTextArea, composeRenderProps } from 'react-aria-components';
+import { cx } from '../_shared/cx';
 import type { InputSize } from '../input/input';
-import '../input/input.css';
-import './textarea.css';
+import styles from './textarea.module.css';
 
-// Textarea reuses the Input look (colors, borders, states, sizes), so it shares input.css
-// and its `tritium-input` classes. textarea.css only adds what a multi-line field needs.
+// Textarea has the Input look (colors, borders, states, sizes). textarea.module.css holds its
+// own copy of those rules plus what a multi-line field needs.
 export type TextareaProps = ComponentPropsWithRef<typeof AriaTextArea> & {
   size?: InputSize;
   /** Disables the textarea. Same as the native `disabled` attribute. */
@@ -16,6 +18,8 @@ export type TextareaProps = ComponentPropsWithRef<typeof AriaTextArea> & {
   isInvalid?: boolean;
 };
 
+const SIZE_CLASS = { sm: 'sizeSm', lg: 'sizeLg' } as const;
+
 export function Textarea({
   className,
   size = 'default',
@@ -24,16 +28,16 @@ export function Textarea({
   isInvalid,
   ...props
 }: TextareaProps) {
-  const base = `tritium-input tritium-textarea tritium-input--size-${size}`;
+  const base = cx(styles.root, size !== 'default' && styles[SIZE_CLASS[size]]);
   return (
     <AriaTextArea
+      data-slot="textarea"
+      data-size={size}
       {...props}
       disabled={props.disabled || isDisabled}
       readOnly={props.readOnly || isReadOnly}
       aria-invalid={props['aria-invalid'] || (isInvalid ? true : undefined)}
-      className={composeRenderProps(className, (className) =>
-        className ? `${base} ${className}` : base,
-      )}
+      className={composeRenderProps(className, (className) => cx(base, className))}
     />
   );
 }

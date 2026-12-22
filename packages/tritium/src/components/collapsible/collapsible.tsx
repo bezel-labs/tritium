@@ -1,6 +1,9 @@
+'use client';
+
 import type { ComponentProps } from 'react';
 import { Disclosure, DisclosurePanel, composeRenderProps } from 'react-aria-components';
-import './collapsible.css';
+import { cx } from '../_shared/cx';
+import styles from './collapsible.module.css';
 
 export type CollapsibleProps = ComponentProps<typeof Disclosure>;
 
@@ -11,10 +14,9 @@ export type CollapsibleProps = ComponentProps<typeof Disclosure>;
 export function Collapsible({ className, ...props }: CollapsibleProps) {
   return (
     <Disclosure
+      data-slot="collapsible"
       {...props}
-      className={composeRenderProps(className, (className) =>
-        className ? `tritium-collapsible ${className}` : 'tritium-collapsible',
-      )}
+      className={composeRenderProps(className, (className) => cx(styles.root, className))}
     />
   );
 }
@@ -24,8 +26,9 @@ export type CollapsiblePanelProps = ComponentProps<typeof DisclosurePanel>;
 export function CollapsiblePanel({ className, ...props }: CollapsiblePanelProps) {
   return (
     <DisclosurePanel
+      data-slot="collapsible-panel"
       {...props}
-      className={className ? `tritium-collapsible__panel ${className}` : 'tritium-collapsible__panel'}
+      className={composeRenderProps(className, (className) => cx(styles.panel, className))}
     />
   );
 }

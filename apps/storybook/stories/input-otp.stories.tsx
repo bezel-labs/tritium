@@ -15,7 +15,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A one-time-code field drawn as separate boxes, built on `input-otp`. It is a single real input underneath, so paste, backspace, arrow keys and SMS autofill behave like a normal field. Give it an `aria-label`. Styling comes from Bezel CSS variables, and the stable `tritium-input-otp` class is available for overrides.',
+          'A one-time-code field drawn as separate boxes, built on `input-otp`. It is a single real input underneath, so paste, backspace, arrow keys and SMS autofill behave like a normal field. Give it an `aria-label`. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="input-otp"]` to override it.',
       },
     },
   },

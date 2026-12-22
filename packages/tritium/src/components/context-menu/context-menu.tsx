@@ -1,7 +1,9 @@
+'use client';
+
 import { useRef, useState, type ComponentProps, type MouseEvent, type ReactNode } from 'react';
-import { Menu, Popover } from 'react-aria-components';
-import '../_shared/popover.css';
-import '../menu/menu.css';
+import { Menu } from 'react-aria-components';
+import listBox from '../_shared/list-box.module.css';
+import { MenuPopover } from '../menu/menu';
 
 export type ContextMenuProps = ComponentProps<'div'> & {
   /** The items: `MenuItem`, `MenuSection` and `MenuSeparator`. */
@@ -38,11 +40,7 @@ export function ContextMenu({
   };
 
   return (
-    <div
-      {...props}
-      onContextMenu={open}
-      className={className ? `tritium-context-menu ${className}` : 'tritium-context-menu'}
-    >
+    <div data-slot="context-menu" {...props} onContextMenu={open} className={className}>
       {children}
       <span
         ref={anchorRef}
@@ -56,7 +54,8 @@ export function ContextMenu({
           pointerEvents: 'none',
         }}
       />
-      <Popover
+      <MenuPopover
+        data-slot="context-menu-popover"
         triggerRef={anchorRef}
         isOpen={point != null}
         onOpenChange={(isOpen) => {
@@ -64,18 +63,18 @@ export function ContextMenu({
         }}
         placement="bottom start"
         offset={0}
-        className="tritium-popover tritium-popover--menu"
       >
         <Menu
           aria-label={menuLabel}
           autoFocus="first"
           onAction={onAction}
           onClose={() => setPoint(null)}
-          className="tritium-list-box tritium-menu"
+          data-slot="context-menu-content"
+          className={listBox.root}
         >
           {menu}
         </Menu>
-      </Popover>
+      </MenuPopover>
     </div>
   );
 }

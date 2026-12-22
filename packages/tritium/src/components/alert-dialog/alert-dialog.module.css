@@ -1,0 +1,4 @@
+/* Wraps the content only to catch Escape; it must not change the dialog's layout. */
+.content {
+  display: contents;
+}

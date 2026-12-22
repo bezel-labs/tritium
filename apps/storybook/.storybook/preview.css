@@ -1,10 +1,16 @@
+/* Without tokens ("No tokens" in the toolbar), the light-dark() defaults follow the .dark
+   context class, the same way an app without Bezel's theme would set it. */
+.dark {
+  color-scheme: dark;
+}
+
 /* Render each story on the active Bezel context's surface: the canvas and the
    story preview block in docs pages. */
 body,
 .docs-story,
 .docs-story > div {
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: var(--background, light-dark(oklch(1 0 0), oklch(0.145 0 0)));
+  color: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
 }
 
 /*
@@ -13,13 +19,13 @@ body,
  * story canvas (.docs-story) or a token view (.foundations) is left to its own styles.
  */
 .sbdocs.sbdocs-wrapper {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--background, light-dark(oklch(1 0 0), oklch(0.145 0 0)));
+  color: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
 }
 
 .sbdocs-wrapper .sbdocs-content :is(h1, h2, h3, h4, h5, h6, p, li, strong, a, th, td):not(.docs-story *, .foundations *) {
-  color: var(--foreground);
-  font-family: var(--font-sans);
+  color: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji");
 }
 
 .sbdocs-wrapper .sbdocs-content a:not(.docs-story *, .foundations *) {
@@ -33,7 +39,7 @@ body,
 }
 
 .sbdocs-wrapper .sbdocs-content h2:not(.docs-story *, .foundations *) {
-  border-color: var(--border);
+  border-color: var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)));
   font-size: var(--typography-2xl-font-size, 1.5rem);
   line-height: var(--typography-2xl-line-height, calc(2 / 1.5));
   letter-spacing: normal;
@@ -42,7 +48,7 @@ body,
 
 .sbdocs-wrapper .sbdocs-content h3:not(.docs-story *, .foundations *) {
   font-size: var(--typography-lg-font-size, 1.125rem);
-  font-weight: var(--font-weight-semi-bold);
+  font-weight: var(--font-weight-semi-bold, 600);
   line-height: var(--typography-lg-line-height, calc(1.75 / 1.125));
 }
 
@@ -53,52 +59,52 @@ body,
 
 /* Inline code chips. */
 .sbdocs-wrapper .sbdocs-content :is(p, li, td) code:not(.docs-story *, .foundations *) {
-  border-color: var(--border);
-  background: var(--accent);
-  color: var(--foreground);
+  border-color: var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)));
+  background: var(--accent, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
+  color: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
 }
 
 /* Story preview blocks and their toolbar buttons. */
 .sbdocs-wrapper .sbdocs-preview {
-  border-color: var(--border);
-  background: var(--background);
+  border-color: var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)));
+  background: var(--background, light-dark(oklch(1 0 0), oklch(0.145 0 0)));
 }
 
 .sbdocs-wrapper :is(.sbdocs-preview, .sbdocs-preview-actions) button:not(.docs-story *) {
-  border-color: var(--border);
-  background: var(--background);
-  color: var(--foreground);
+  border-color: var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)));
+  background: var(--background, light-dark(oklch(1 0 0), oklch(0.145 0 0)));
+  color: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
 }
 
 /* The zoom toolbar above iframe previews, such as the Ledger pages. */
 .sbdocs-wrapper .sbdocs-preview [role='toolbar']:not(.docs-story *) {
-  border-color: var(--border);
-  background: var(--background);
+  border-color: var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)));
+  background: var(--background, light-dark(oklch(1 0 0), oklch(0.145 0 0)));
 }
 
 /* Props tables and their controls. */
 /* The doubled class outranks Storybook's own `tbody > tr > *` rule. */
 .sbdocs-wrapper .docblock-argstable.docblock-argstable tbody,
 .sbdocs-wrapper .docblock-argstable.docblock-argstable :is(thead, tbody) > tr > * {
-  border-color: var(--border);
-  background: var(--background);
-  color: var(--foreground);
+  border-color: var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)));
+  background: var(--background, light-dark(oklch(1 0 0), oklch(0.145 0 0)));
+  color: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
 }
 
 .sbdocs-wrapper .docblock-argstable td :is(span, div, label):not(.docs-story *) {
-  color: var(--foreground);
+  color: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
 }
 
 .sbdocs-wrapper .docblock-argstable td :is(input, select, textarea, button) {
-  border-color: var(--border);
-  background: var(--background);
-  color: var(--foreground);
+  border-color: var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)));
+  background: var(--background, light-dark(oklch(1 0 0), oklch(0.145 0 0)));
+  color: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
 }
 
 /* Code blocks. Their syntax colors are made for a light surface, so dark flips their lightness. */
 .sbdocs-wrapper .docblock-source {
-  border-color: var(--border);
-  background: var(--background);
+  border-color: var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)));
+  background: var(--background, light-dark(oklch(1 0 0), oklch(0.145 0 0)));
 }
 
 .dark .sbdocs-wrapper .docblock-source code {

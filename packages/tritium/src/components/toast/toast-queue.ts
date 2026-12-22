@@ -1,3 +1,5 @@
+'use client';
+
 import type { ReactNode } from 'react';
 import { UNSTABLE_ToastQueue as ToastQueue } from 'react-aria-components';
 

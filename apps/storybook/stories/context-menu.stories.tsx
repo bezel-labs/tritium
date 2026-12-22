@@ -15,7 +15,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A menu that opens at the pointer on right-click, or from the context menu key or Shift+F10 when the area has focus. React Aria has no context menu, so this anchors a Popover and Menu to the click position. The browser\'s own menu is replaced only inside the wrapped area. It is hidden by default, so also expose the same actions somewhere visible. Styling comes from Bezel CSS variables, and the stable `tritium-menu` class is available for overrides.',
+          'A menu that opens at the pointer on right-click, or from the context menu key or Shift+F10 when the area has focus. React Aria has no context menu, so this anchors a Popover and Menu to the click position. The browser\'s own menu is replaced only inside the wrapped area. It is hidden by default, so also expose the same actions somewhere visible. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="context-menu-content"]` and its `[data-slot="menu-item"]` rows to override it.',
       },
     },
   },
@@ -29,9 +29,9 @@ const meta = {
         justifyContent: 'center',
         width: 320,
         height: 160,
-        border: '1px dashed var(--border)',
+        border: '1px dashed var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)))',
         borderRadius: 12,
-        color: 'var(--muted-foreground)',
+        color: 'var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)))',
       }}
       menu={
         <>

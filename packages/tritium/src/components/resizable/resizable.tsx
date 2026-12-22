@@ -1,8 +1,9 @@
+'use client';
+
 import type { ComponentProps } from 'react';
 import { Group, Panel, Separator } from 'react-resizable-panels';
-import './resizable.css';
-
-const cx = (base: string, className?: string) => (className ? `${base} ${className}` : base);
+import { cx } from '../_shared/cx';
+import styles from './resizable.module.css';
 
 export type ResizablePanelGroupProps = ComponentProps<typeof Group>;
 
@@ -11,15 +12,27 @@ export type ResizablePanelGroupProps = ComponentProps<typeof Group>;
  * `react-resizable-panels`. Give it a height (or width) from its parent, and set `orientation`
  * to `vertical` to stack the panels.
  */
-export function ResizablePanelGroup({ className, ...props }: ResizablePanelGroupProps) {
-  return <Group {...props} className={cx('tritium-resizable', className)} />;
+export function ResizablePanelGroup({
+  className,
+  orientation = 'horizontal',
+  ...props
+}: ResizablePanelGroupProps) {
+  return (
+    <Group
+      data-slot="resizable"
+      data-orientation={orientation}
+      {...props}
+      orientation={orientation}
+      className={cx(styles.root, className)}
+    />
+  );
 }
 
 export type ResizablePanelProps = ComponentProps<typeof Panel>;
 
 /** One pane. Sizes are percentages unless you pass a number, which is pixels, or a CSS unit string. */
-export function ResizablePanel({ className, ...props }: ResizablePanelProps) {
-  return <Panel {...props} className={cx('tritium-resizable__panel', className)} />;
+export function ResizablePanel(props: ResizablePanelProps) {
+  return <Panel data-slot="resizable-panel" {...props} />;
 }
 
 export type ResizableHandleProps = ComponentProps<typeof Separator> & {
@@ -30,9 +43,9 @@ export type ResizableHandleProps = ComponentProps<typeof Separator> & {
 /** The divider. It is focusable: arrow keys resize, Home and End jump to the limits, Enter collapses a collapsible panel. */
 export function ResizableHandle({ className, withHandle, children, ...props }: ResizableHandleProps) {
   return (
-    <Separator {...props} className={cx('tritium-resizable__handle', className)}>
+    <Separator data-slot="resizable-handle" {...props} className={cx(styles.handle, className)}>
       {withHandle ? (
-        <span className="tritium-resizable__grip" aria-hidden="true">
+        <span data-slot="resizable-grip" className={styles.grip} aria-hidden="true">
           <svg viewBox="0 0 16 16" fill="currentColor">
             <circle cx="6" cy="4" r="1" />
             <circle cx="10" cy="4" r="1" />

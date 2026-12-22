@@ -36,7 +36,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Text styles for headings, body copy, quotes and inline code, drawn from the Bezel typography tokens. Each variant renders a sensible HTML element; use `as` to keep the look but change the element, so the document outline stays correct. The stable `tritium-typography` class is available for overrides.',
+          'Text styles for headings, body copy, quotes and inline code, drawn from the Bezel typography tokens. Each variant renders a sensible HTML element; use `as` to keep the look but change the element, so the document outline stays correct. Target `[data-slot="typography"]` to override it.',
       },
     },
   },

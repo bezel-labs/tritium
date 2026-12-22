@@ -1,0 +1,49 @@
+.root {
+  --tritium-link-fg: var(--primary, light-dark(oklch(0.205 0 0), oklch(0.922 0 0)));
+  --tritium-link-decoration: underline;
+
+  border-radius: var(--radius-sm, 6px);
+  outline: none;
+  color: var(--tritium-link-fg);
+  font: inherit;
+  text-decoration: var(--tritium-link-decoration);
+  text-underline-offset: var(--size-1, 4px);
+  cursor: pointer;
+}
+
+:global(.dark) .root {
+  color-scheme: dark;
+}
+
+.muted {
+  --tritium-link-fg: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  --tritium-link-decoration: none;
+}
+
+/* States: hover changes the color only; links aren't underlined on hover. The default
+   link shows its resting color at the hover and pressed opacities, the shadcn way. */
+
+.default[data-hovered]:not([data-disabled]) {
+  --tritium-link-fg: color-mix(in oklab, var(--primary, light-dark(oklch(0.205 0 0), oklch(0.922 0 0))) calc(var(--opacity-hover, 0.9) * 100%), transparent);
+}
+
+.default[data-pressed]:not([data-disabled]) {
+  --tritium-link-fg: color-mix(in oklab, var(--primary, light-dark(oklch(0.205 0 0), oklch(0.922 0 0))) calc(var(--opacity-pressed, 0.8) * 100%), transparent);
+}
+
+.muted[data-hovered]:not([data-disabled]),
+.muted[data-pressed]:not([data-disabled]) {
+  --tritium-link-fg: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+}
+
+.root[data-focus-visible] {
+  outline: var(--focus-ring-width, 2px) solid var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  outline-offset: var(--focus-ring-offset, 2px);
+}
+
+.root[data-disabled] {
+  --tritium-link-fg: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  --tritium-link-decoration: none;
+
+  cursor: not-allowed;
+}

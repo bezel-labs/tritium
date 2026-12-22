@@ -1,3 +1,5 @@
+'use client';
+
 import type { ComponentProps, ReactNode } from 'react';
 import {
   FieldError,
@@ -9,8 +11,9 @@ import {
   type RadioGroupProps as AriaRadioGroupProps,
   type ValidationResult,
 } from 'react-aria-components';
-import '../_shared/field.css';
-import './radio-group.css';
+import { cx } from '../_shared/cx';
+import field from '../_shared/field.module.css';
+import styles from './radio-group.module.css';
 
 export type RadioGroupProps = AriaRadioGroupProps & {
   /** The visible label. Without one, pass an `aria-label`. */
@@ -31,23 +34,28 @@ export function RadioGroup({
 }: RadioGroupProps) {
   return (
     <AriaRadioGroup
+      data-slot="radio-group"
       {...props}
-      className={composeRenderProps(className, (className) =>
-        className
-          ? `tritium-field tritium-radio-group ${className}`
-          : 'tritium-field tritium-radio-group',
-      )}
+      className={composeRenderProps(className, (className) => cx(field.root, styles.root, className))}
     >
       {composeRenderProps(children, (children) => (
         <>
-          {label != null && <Label className="tritium-field__label">{label}</Label>}
-          <div className="tritium-radio-group__items">{children}</div>
+          {label != null && (
+            <Label data-slot="radio-group-label" className={field.label}>
+              {label}
+            </Label>
+          )}
+          <div data-slot="radio-group-items" className={styles.items}>
+            {children}
+          </div>
           {description != null && (
-            <Text slot="description" className="tritium-field__description">
+            <Text slot="description" data-slot="radio-group-description" className={field.description}>
               {description}
             </Text>
           )}
-          <FieldError className="tritium-field__error">{errorMessage}</FieldError>
+          <FieldError data-slot="radio-group-error" className={field.error}>
+            {errorMessage}
+          </FieldError>
         </>
       ))}
     </AriaRadioGroup>
@@ -59,16 +67,15 @@ export type RadioProps = ComponentProps<typeof AriaRadio>;
 export function Radio({ className, children, ...props }: RadioProps) {
   return (
     <AriaRadio
+      data-slot="radio"
       {...props}
       children={composeRenderProps(children, (children) => (
         <>
-          <span className="tritium-radio__control" aria-hidden="true" />
-          {children != null && <span className="tritium-radio__label">{children}</span>}
+          <span data-slot="radio-control" className={styles.control} aria-hidden="true" />
+          {children != null && <span data-slot="radio-label">{children}</span>}
         </>
       ))}
-      className={composeRenderProps(className, (className) =>
-        className ? `tritium-radio ${className}` : 'tritium-radio',
-      )}
+      className={composeRenderProps(className, (className) => cx(styles.radio, className))}
     />
   );
 }

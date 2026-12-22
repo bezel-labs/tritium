@@ -1,3 +1,5 @@
+'use client';
+
 import { ModalDialog, type ModalDialogProps, type ModalPlacement } from '../_shared/modal-dialog';
 
 export type SheetSide = Exclude<ModalPlacement, 'center'>;

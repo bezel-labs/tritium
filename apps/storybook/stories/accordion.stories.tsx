@@ -17,7 +17,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A vertically stacked set of sections that expand and collapse, built on the React Aria `DisclosureGroup` and `Disclosure`. Each header is a heading containing a button, so screen readers can jump between sections. Styling comes from Bezel CSS variables, and the stable `tritium-accordion` class is available for overrides.',
+          'A vertically stacked set of sections that expand and collapse, built on the React Aria `DisclosureGroup` and `Disclosure`. Each header is a heading containing a button, so screen readers can jump between sections. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="accordion"]` to override it.',
       },
     },
   },

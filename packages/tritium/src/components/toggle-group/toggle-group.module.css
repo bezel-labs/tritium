@@ -1,0 +1,40 @@
+/* The toggles in a group are joined into one segmented control: inner corners are
+   square and neighboring borders overlap so they don't double up. Toggles are matched
+   by their data-slot, never by Toggle's class names. React Aria sets data-orientation
+   on the group. */
+.root {
+  display: inline-flex;
+}
+
+.root[data-orientation='vertical'] {
+  flex-direction: column;
+}
+
+.root [data-slot='toggle']:focus-visible,
+.root [data-slot='toggle'][data-focus-visible],
+.root [data-slot='toggle'][data-selected] {
+  position: relative;
+  z-index: var(--z-raised, 1);
+}
+
+.root[data-orientation='horizontal'] [data-slot='toggle']:not(:first-child) {
+  margin-inline-start: calc(-1 * var(--border-default, 1px));
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.root[data-orientation='horizontal'] [data-slot='toggle']:not(:last-child) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.root[data-orientation='vertical'] [data-slot='toggle']:not(:first-child) {
+  margin-block-start: calc(-1 * var(--border-default, 1px));
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+
+.root[data-orientation='vertical'] [data-slot='toggle']:not(:last-child) {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}

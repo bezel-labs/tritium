@@ -1,0 +1,7 @@
+/* The card is the shared popover surface (_shared/popover.module.css) with its own width and
+   padding. The doubled class outranks the shared min-width regardless of stylesheet order. */
+.root.root {
+  width: var(--size-64, 256px);
+  min-width: 0;
+  padding: var(--size-4, 16px);
+}

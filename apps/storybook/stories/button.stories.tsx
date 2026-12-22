@@ -10,7 +10,7 @@ const meta = {
       // Examples first, then the props table (autodocs puts the props table first).
       description: {
         component:
-          'A button styled with Bezel design tokens and built on React Aria Components. React Aria provides the behavior: accessible press interactions, keyboard activation, focus management, and disabled and pending states. Colors, spacing, radius, and typography come from Bezel CSS variables. The component renders with the stable `tritium-button` class, and any `className` or `style` you pass is applied alongside it.',
+          'A button styled with Bezel design tokens and built on React Aria Components. React Aria provides the behavior: accessible press interactions, keyboard activation, focus management, and disabled and pending states. Colors, spacing, radius, and typography come from Bezel CSS variables. The component renders with `data-slot="button"`, and any `className` or `style` you pass is applied alongside its own.',
       },
     },
   },
@@ -55,7 +55,7 @@ const meta = {
     className: {
       control: false,
       description:
-        'A class name, or a function of the render props, added alongside `tritium-button`.',
+        'A class name, or a function of the render props, added alongside the component classes.',
     },
     style: {
       control: false,

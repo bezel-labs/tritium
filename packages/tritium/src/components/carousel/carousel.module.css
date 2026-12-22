@@ -1,0 +1,84 @@
+.root {
+  --tritium-carousel-gap: var(--size-4, 16px);
+
+  position: relative;
+  font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
+  color: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+}
+
+:global(.dark) .root {
+  color-scheme: dark;
+}
+
+.root:focus-visible {
+  outline: var(--focus-ring-width, 2px) solid var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  outline-offset: var(--size-1, 4px);
+  border-radius: var(--radius-md, 8px);
+}
+
+.viewport {
+  overflow: hidden;
+}
+
+.content {
+  display: flex;
+  margin-inline-start: calc(-1 * var(--tritium-carousel-gap));
+}
+
+/* Embla takes the view size from this element, so a vertical carousel needs a fixed height here;
+   without one it grows to fit every slide and there is nothing to scroll. Set
+   --tritium-carousel-vertical-height to the height of the slides you want visible; the gap is
+   added because the container is pulled up by one gap (see margin-block-start below). */
+.content[data-orientation='vertical'] {
+  flex-direction: column;
+  height: calc(var(--tritium-carousel-vertical-height, var(--size-64, 256px)) + var(--tritium-carousel-gap));
+  margin-inline-start: 0;
+  margin-block-start: calc(-1 * var(--tritium-carousel-gap));
+}
+
+.item {
+  box-sizing: border-box;
+  min-width: 0;
+  flex: 0 0 100%;
+  padding-inline-start: var(--tritium-carousel-gap);
+}
+
+.item[data-orientation='vertical'] {
+  padding-inline-start: 0;
+  padding-block-start: var(--tritium-carousel-gap);
+}
+
+/* The arrows are Buttons that get this module's .nav class. They sit over the edges of the
+   carousel, centered on the cross axis. The data-slot attribute lifts .nav above Button's own
+   border radius. */
+.nav[data-slot='button'] {
+  position: absolute;
+  border-radius: var(--radius-full, 9999px);
+}
+
+.root[data-orientation='horizontal'] .nav {
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.root[data-orientation='horizontal'] .previous {
+  inset-inline-start: calc(-1 * var(--size-12, 48px));
+}
+
+.root[data-orientation='horizontal'] .next {
+  inset-inline-end: calc(-1 * var(--size-12, 48px));
+}
+
+.root[data-orientation='vertical'] .nav {
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  rotate: 0deg;
+}
+
+.root[data-orientation='vertical'] .previous {
+  top: calc(-1 * var(--size-12, 48px));
+}
+
+.root[data-orientation='vertical'] .next {
+  bottom: calc(-1 * var(--size-12, 48px));
+}

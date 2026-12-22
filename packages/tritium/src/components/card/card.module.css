@@ -1,0 +1,64 @@
+.root {
+  --tritium-card-padding: var(--size-4, 16px);
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--tritium-card-padding);
+  padding-block: var(--tritium-card-padding);
+  /* Borderless by default: the --card fill sets the card apart. The width stays so sizes don't
+     shift, and `border-color` brings an edge back where one is wanted. */
+  border: var(--border-default, 1px) solid transparent;
+  border-radius: var(--radius-xl, 14px);
+  background: var(--card, light-dark(oklch(1 0 0), oklch(0.205 0 0)));
+  color: var(--card-foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
+  font-size: var(--typography-sm-font-size, 0.875rem);
+  font-weight: var(--typography-sm-font-weight, 400);
+  line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
+  letter-spacing: var(--typography-sm-letter-spacing, 0em);
+}
+
+:global(.dark) .root {
+  color-scheme: dark;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--size-1-5, 6px) var(--size-4, 16px);
+  padding-inline: var(--tritium-card-padding);
+}
+
+.title {
+  grid-column: 1;
+  font-size: var(--typography-base-font-size, 1rem);
+  font-weight: var(--font-weight-semi-bold, 600);
+  line-height: var(--typography-base-line-height, calc(1.5 / 1));
+  letter-spacing: var(--typography-base-letter-spacing, 0em);
+}
+
+.description {
+  grid-column: 1;
+  color: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  font-size: var(--typography-xs-font-size, 0.75rem);
+  line-height: var(--typography-xs-line-height, calc(1 / 0.75));
+  letter-spacing: var(--typography-xs-letter-spacing, 0em);
+}
+
+.action {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
+}
+
+.content {
+  padding-inline: var(--tritium-card-padding);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: var(--size-2, 8px);
+  padding-inline: var(--tritium-card-padding);
+}

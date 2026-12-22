@@ -18,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A form container, built on the React Aria `Form`. It passes validation behavior and server errors (`validationErrors`) down to the fields inside it, and stacks them with consistent spacing. Styling comes from Bezel CSS variables, and the stable `tritium-form` class is available for overrides.',
+          'A form container, built on the React Aria `Form`. It passes validation behavior and server errors (`validationErrors`) down to the fields inside it, and stacks them with consistent spacing. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="form"]` to override it.',
       },
     },
   },

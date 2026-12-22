@@ -14,7 +14,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A searchable list of actions, built on the React Aria `Autocomplete` and `Menu`. Typing filters the items while focus stays in the field, and arrow keys and Enter pick one. `CommandDialog` puts it in a modal opened with Cmd or Ctrl + K. Items are the same as `MenuItem`, so `startContent`, `shortcut` and `onAction` work. Styling comes from Bezel CSS variables, and the stable `tritium-command` class is available for overrides.',
+          'A searchable list of actions, built on the React Aria `Autocomplete` and `Menu`. Typing filters the items while focus stays in the field, and arrow keys and Enter pick one. `CommandDialog` puts it in a modal opened with Cmd or Ctrl + K. Items are the same as `MenuItem`, so `startContent`, `shortcut` and `onAction` work. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="command"]` to override it.',
       },
     },
   },

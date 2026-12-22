@@ -1,0 +1,96 @@
+.root {
+  --tritium-toggle-height: var(--size-10, 40px);
+  --tritium-toggle-padding-x: var(--size-3, 12px);
+  --tritium-toggle-bg: transparent;
+  /* A toggle has no fill at rest, so it hovers to the accent surface, like a ghost Button.
+     Pressed is that surface at the pressed opacity. */
+  --tritium-toggle-bg-hover: var(--accent, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
+  --tritium-toggle-bg-pressed: color-mix(in oklab, var(--tritium-toggle-bg-hover) calc(var(--opacity-pressed, 0.8) * 100%), transparent);
+  --tritium-toggle-fg: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  --tritium-toggle-border: transparent;
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--size-2, 8px);
+  min-height: var(--tritium-toggle-height);
+  padding: var(--size-0, 0px) var(--tritium-toggle-padding-x);
+  border: var(--border-default, 1px) solid var(--tritium-toggle-border);
+  border-radius: var(--radius-md, 8px);
+  outline: none;
+  background: var(--tritium-toggle-bg);
+  color: var(--tritium-toggle-fg);
+  font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
+  font-size: var(--typography-sm-font-size, 0.875rem);
+  font-weight: var(--typography-sm-font-weight, 400);
+  line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
+  letter-spacing: var(--typography-sm-letter-spacing, 0em);
+  cursor: pointer;
+}
+
+/* Without Bezel's theme, the light-dark() defaults follow the app's .dark class. */
+:global(.dark) .root {
+  color-scheme: dark;
+}
+
+.root > svg {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+}
+
+/* Variants */
+
+.outline {
+  --tritium-toggle-border: var(--input, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 15%)));
+}
+
+/* Sizes (default is set on .root). Heights match Button. */
+
+.sizeSm {
+  --tritium-toggle-height: var(--size-8, 32px);
+  --tritium-toggle-padding-x: var(--size-2-5, 10px);
+
+  font-size: var(--typography-xs-font-size, 0.75rem);
+  font-weight: var(--typography-xs-font-weight, 400);
+  line-height: var(--typography-xs-line-height, calc(1 / 0.75));
+  letter-spacing: var(--typography-xs-letter-spacing, 0em);
+}
+
+.sizeLg {
+  --tritium-toggle-height: var(--size-12, 48px);
+  --tritium-toggle-padding-x: var(--size-4, 16px);
+}
+
+.iconOnly {
+  --tritium-toggle-padding-x: var(--size-0, 0px);
+
+  min-width: var(--tritium-toggle-height);
+}
+
+/* States */
+
+.root[data-hovered]:not([data-disabled], [data-selected]) {
+  --tritium-toggle-bg: var(--tritium-toggle-bg-hover);
+}
+
+.root[data-pressed]:not([data-disabled]) {
+  --tritium-toggle-bg: var(--tritium-toggle-bg-pressed);
+}
+
+.root[data-selected] {
+  --tritium-toggle-bg: var(--accent, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
+  --tritium-toggle-fg: var(--accent-foreground, light-dark(oklch(0.205 0 0), oklch(0.985 0 0)));
+}
+
+.root[data-focus-visible] {
+  outline: var(--focus-ring-width, 2px) solid var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  outline-offset: var(--focus-ring-offset, 2px);
+}
+
+.root[data-disabled] {
+  --tritium-toggle-fg: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+
+  cursor: not-allowed;
+}

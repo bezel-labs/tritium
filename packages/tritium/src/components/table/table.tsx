@@ -1,3 +1,5 @@
+'use client';
+
 import type { ComponentProps, CSSProperties } from 'react';
 import {
   Cell as AriaCell,
@@ -18,8 +20,9 @@ import {
   type TableBodyProps,
   type TableHeaderProps,
 } from 'react-aria-components';
+import { cx } from '../_shared/cx';
 import { Checkbox } from '../checkbox/checkbox';
-import './table.css';
+import styles from './table.module.css';
 
 export type TableVariant = 'default' | 'striped';
 export type TableSize = 'sm' | 'default' | 'lg';
@@ -28,7 +31,9 @@ type ClassName<T> = string | ((values: T & { defaultClassName: string | undefine
 
 // Prefixes the component's base class onto a string or function className.
 const withBase = <T,>(base: string, className: ClassName<T> | undefined) =>
-  composeRenderProps(className, (className) => (className ? `${base} ${className}` : base));
+  composeRenderProps(className, (className) => cx(base, className));
+
+const SIZE_CLASS = { sm: 'sizeSm', lg: 'sizeLg' } as const;
 
 export type TableProps = ComponentProps<typeof AriaTable> & {
   /** `striped` shades every other row. */
@@ -64,16 +69,27 @@ export function Table({
   onColumnResizeEnd,
   ...props
 }: TableProps) {
-  const base = `tritium-table tritium-table--${variant} tritium-table--size-${size}${
-    isStickyHeader ? ' tritium-table--sticky-header' : ''
-  }${isResizable ? ' tritium-table--resizable' : ''}`;
-  const containerBase = containerClassName
-    ? `tritium-table-container ${containerClassName}`
-    : 'tritium-table-container';
-  const table = <AriaTable {...props} className={withBase(base, className)} />;
+  const base = cx(
+    styles.root,
+    variant === 'striped' && styles.striped,
+    size !== 'default' && styles[SIZE_CLASS[size]],
+    isStickyHeader && styles.stickyHeader,
+    isResizable && styles.resizable,
+  );
+  const containerBase = cx(styles.container, containerClassName);
+  const table = (
+    <AriaTable
+      data-slot="table"
+      data-variant={variant}
+      data-size={size}
+      {...props}
+      className={withBase(base, className)}
+    />
+  );
 
   return isResizable ? (
     <ResizableTableContainer
+      data-slot="table-container"
       className={containerBase}
       style={containerStyle}
       onResizeStart={onColumnResizeStart}
@@ -83,7 +99,7 @@ export function Table({
       {table}
     </ResizableTableContainer>
   ) : (
-    <div className={containerBase} style={containerStyle}>
+    <div data-slot="table-container" className={containerBase} style={containerStyle}>
       {table}
     </div>
   );
@@ -96,10 +112,11 @@ export function Table({
 export function TableHeader<T extends object>({ className, columns, children, ...props }: TableHeaderProps<T>) {
   const { selectionBehavior, selectionMode } = useTableOptions();
   return (
-    <AriaTableHeader {...props} className={withBase('tritium-table__header', className)}>
+    <AriaTableHeader data-slot="table-header" {...props} className={className}>
       {selectionBehavior === 'toggle' && (
         <AriaColumn
-          className="tritium-table__column tritium-table__column--select"
+          data-slot="table-column"
+          className={cx(styles.column, styles.columnSelect)}
           width={44}
           minWidth={44}
           maxWidth={44}
@@ -119,33 +136,33 @@ export type TableColumnProps = ColumnProps & {
 
 const sortIcon = (
   <svg
-    className="tritium-table__sort"
+    className={styles.sort}
     viewBox="0 0 16 16"
     fill="none"
     stroke="currentColor"
     strokeWidth="1.5"
     aria-hidden="true"
   >
-    <path className="tritium-table__sort-up" d="M4 6.5l4-4 4 4" strokeLinecap="round" strokeLinejoin="round" />
-    <path className="tritium-table__sort-down" d="M4 9.5l4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
+    <path className={styles.sortUp} d="M4 6.5l4-4 4 4" strokeLinecap="round" strokeLinejoin="round" />
+    <path className={styles.sortDown} d="M4 9.5l4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
 /** A column header. Add `allowsSorting` to make it sortable and `allowsResizing` to make it resizable. */
 export function TableColumn({ className, children, allowsResizing, ...props }: TableColumnProps) {
   return (
-    <AriaColumn {...props} className={withBase('tritium-table__column', className)}>
+    <AriaColumn data-slot="table-column" {...props} className={withBase(styles.column, className)}>
       {composeRenderProps(children, (children, { allowsSorting, sortDirection }) => (
         <>
-          <div className="tritium-table__column-content">
-            <span className="tritium-table__column-label">{children}</span>
+          <div data-slot="table-column-content" className={styles.columnContent}>
+            <span data-slot="table-column-label" className={styles.columnLabel}>{children}</span>
             {allowsSorting && (
-              <span className="tritium-table__sort-icon" data-direction={sortDirection}>
+              <span data-slot="table-sort-icon" className={styles.sortIcon} data-direction={sortDirection}>
                 {sortIcon}
               </span>
             )}
           </div>
-          {allowsResizing && <ColumnResizer className="tritium-table__resizer" />}
+          {allowsResizing && <ColumnResizer data-slot="table-resizer" className={styles.resizer} />}
         </>
       ))}
     </AriaColumn>
@@ -154,16 +171,16 @@ export function TableColumn({ className, children, allowsResizing, ...props }: T
 
 /** The body. Use `renderEmptyState` to show an `Empty` when there are no rows. */
 export function TableBody<T extends object>({ className, ...props }: TableBodyProps<T>) {
-  return <AriaTableBody {...props} className={withBase('tritium-table__body', className)} />;
+  return <AriaTableBody data-slot="table-body" {...props} className={withBase(styles.body, className)} />;
 }
 
 /** A row. With `selectionMode` set it adds the leading selection checkbox cell automatically. */
 export function TableRow<T extends object>({ className, columns, children, ...props }: RowProps<T>) {
   const { selectionBehavior } = useTableOptions();
   return (
-    <AriaRow {...props} className={withBase('tritium-table__row', className)}>
+    <AriaRow data-slot="table-row" {...props} className={withBase(styles.row, className)}>
       {selectionBehavior === 'toggle' && (
-        <AriaCell className="tritium-table__cell tritium-table__cell--select">
+        <AriaCell data-slot="table-cell" className={cx(styles.cell, styles.cellSelect)}>
           <Checkbox slot="selection" />
         </AriaCell>
       )}
@@ -173,5 +190,5 @@ export function TableRow<T extends object>({ className, columns, children, ...pr
 }
 
 export function TableCell({ className, ...props }: CellProps) {
-  return <AriaCell {...props} className={withBase('tritium-table__cell', className)} />;
+  return <AriaCell data-slot="table-cell" {...props} className={withBase(styles.cell, className)} />;
 }

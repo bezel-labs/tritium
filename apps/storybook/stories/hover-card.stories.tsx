@@ -18,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A preview card that appears when a link or button is hovered or focused, built on the React Aria `TooltipTrigger` and `Tooltip`. It stays open while the pointer is over it. Because it is a tooltip underneath, its content is not focusable: use it for supplementary previews, never for essential or interactive content (use a Popover for that). Styling comes from Bezel CSS variables, and the stable `tritium-hover-card` class is available for overrides.',
+          'A preview card that appears when a link or button is hovered or focused, built on the React Aria `TooltipTrigger` and `Tooltip`. It stays open while the pointer is over it. Because it is a tooltip underneath, its content is not focusable: use it for supplementary previews, never for essential or interactive content (use a Popover for that). Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="hover-card"]` to override it.',
       },
     },
   },
@@ -37,7 +37,7 @@ const meta = {
           <Avatar fallback="TR" alt="Tritium" />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
             <strong>@tritium</strong>
-            <span style={{ color: 'var(--muted-foreground)' }}>
+            <span style={{ color: 'var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)))' }}>
               A component library built on React Aria and Bezel tokens.
             </span>
           </div>

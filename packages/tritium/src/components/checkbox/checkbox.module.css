@@ -1,0 +1,83 @@
+.root {
+  --tritium-checkbox-size: var(--size-4, 16px);
+  --tritium-checkbox-radius: var(--radius-xs, 4px);
+  --tritium-checkbox-bg: var(--background, light-dark(oklch(1 0 0), oklch(0.145 0 0)));
+  --tritium-checkbox-fg: var(--primary-foreground, light-dark(oklch(0.985 0 0), oklch(0.205 0 0)));
+  --tritium-checkbox-border: var(--input, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 15%)));
+  --tritium-checkbox-label: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  --tritium-checkbox-checked: var(--primary, light-dark(oklch(0.205 0 0), oklch(0.922 0 0)));
+
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--size-2, 8px);
+  color: var(--tritium-checkbox-label);
+  font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
+  font-size: var(--typography-sm-font-size, 0.875rem);
+  font-weight: var(--typography-sm-font-weight, 400);
+  line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
+  letter-spacing: var(--typography-sm-letter-spacing, 0em);
+  cursor: pointer;
+}
+
+/* Without Bezel's theme, the light-dark() defaults follow the app's .dark class. */
+:global(.dark) .root {
+  color-scheme: dark;
+}
+
+.box {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--tritium-checkbox-size);
+  height: var(--tritium-checkbox-size);
+  /* Centers the box on the first line of text. */
+  margin-block: calc((1lh - var(--tritium-checkbox-size)) / 2);
+  border: var(--border-default, 1px) solid var(--tritium-checkbox-border);
+  border-radius: var(--tritium-checkbox-radius);
+  background: var(--tritium-checkbox-bg);
+  color: var(--tritium-checkbox-fg);
+}
+
+.box > svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* States */
+
+.root[data-hovered]:not([data-disabled], [data-selected], [data-indeterminate]) {
+  --tritium-checkbox-bg: var(--accent, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
+}
+
+.root[data-selected],
+.root[data-indeterminate] {
+  --tritium-checkbox-bg: var(--tritium-checkbox-checked);
+  --tritium-checkbox-border: var(--tritium-checkbox-checked);
+}
+
+/* A checked box hovers to its fill at the hover opacity, like a primary Button. The border
+   stays opaque. */
+.root[data-selected][data-hovered]:not([data-disabled]),
+.root[data-indeterminate][data-hovered]:not([data-disabled]) {
+  --tritium-checkbox-bg: color-mix(in oklab, var(--tritium-checkbox-checked) calc(var(--opacity-hover, 0.9) * 100%), transparent);
+}
+
+.root[data-invalid] {
+  --tritium-checkbox-border: var(--destructive, light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216)));
+}
+
+.root[data-focus-visible] .box {
+  outline: var(--focus-ring-width, 2px) solid var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  outline-offset: var(--focus-ring-offset, 2px);
+}
+
+.root[data-disabled] {
+  --tritium-checkbox-label: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  --tritium-checkbox-bg: var(--muted, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
+  --tritium-checkbox-border: var(--muted, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
+  --tritium-checkbox-fg: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+
+  cursor: not-allowed;
+}

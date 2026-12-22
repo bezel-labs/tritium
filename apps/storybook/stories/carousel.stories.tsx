@@ -8,10 +8,10 @@ const slide = (n: number) => (
       aspectRatio: '1 / 1',
       alignItems: 'center',
       justifyContent: 'center',
-      border: '1px solid var(--border)',
-      borderRadius: 'var(--radius-lg)',
-      background: 'var(--card)',
-      color: 'var(--card-foreground)',
+      border: '1px solid var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)))',
+      borderRadius: 'var(--radius-lg, 10px)',
+      background: 'var(--card, light-dark(oklch(1 0 0), oklch(0.205 0 0)))',
+      color: 'var(--card-foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)))',
       fontSize: 36,
       fontWeight: 600,
     }}
@@ -34,7 +34,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A swipeable set of slides, built on Embla Carousel. Drag, swipe or use the arrow buttons; Left and Right (Up and Down when vertical) scroll while it has focus. Pass Embla `opts` and `plugins` for looping, alignment or autoplay, and `setApi` to control it from outside. A vertical carousel needs a height: it defaults to 16rem, and `--tritium-carousel-vertical-height` changes it. Styling comes from Bezel CSS variables, and the stable `tritium-carousel` class is available for overrides.',
+          'A swipeable set of slides, built on Embla Carousel. Drag, swipe or use the arrow buttons; Left and Right (Up and Down when vertical) scroll while it has focus. Pass Embla `opts` and `plugins` for looping, alignment or autoplay, and `setApi` to control it from outside. A vertical carousel needs a height: it defaults to 16rem, and `--tritium-carousel-vertical-height` changes it. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="carousel"]` to override it.',
       },
     },
   },

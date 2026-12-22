@@ -1,7 +1,9 @@
+'use client';
+
 import type { ReactNode } from 'react';
 import { Button } from '../button/button';
 import { Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle, type DialogProps } from '../dialog/dialog';
-import './alert-dialog.css';
+import styles from './alert-dialog.module.css';
 
 export type AlertDialogProps = Omit<DialogProps, 'children' | 'role' | 'isDismissable'> & {
   /** What is being asked, for example "Delete this project?". */
@@ -52,7 +54,9 @@ export function AlertDialog({
         };
         return (
           <div
-            className="tritium-alert-dialog__content"
+            data-slot="alert-dialog-content"
+            data-variant={variant}
+            className={styles.content}
             onKeyDown={(event) => {
               if (event.key !== 'Escape') return;
               event.stopPropagation();

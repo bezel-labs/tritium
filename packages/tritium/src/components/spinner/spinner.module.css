@@ -1,0 +1,31 @@
+/* The spinner is 1em square and uses currentColor, so it scales with the
+   surrounding text size and color. */
+.root {
+  --tritium-spinner-duration: var(--duration-spinner, 700ms);
+  --tritium-spinner-ease: cubic-bezier(var(--ease-linear, 0, 0, 1, 1));
+
+  box-sizing: border-box;
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  border: var(--border-2, 2px) solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: var(--radius-full, 9999px);
+  animation-name: spin;
+  animation-duration: var(--tritium-spinner-duration);
+  animation-timing-function: var(--tritium-spinner-ease);
+  animation-iteration-count: infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    --tritium-spinner-duration: var(--duration-spinner-reduced, 2000ms);
+  }
+}

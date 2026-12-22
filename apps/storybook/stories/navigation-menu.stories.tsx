@@ -15,7 +15,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A site\'s main navigation: links, and buttons that open a panel of more links. It follows the disclosure navigation pattern: Enter or Space toggles a panel, Tab moves through its links, and Escape closes it. Panels also open on hover. It renders a `nav` landmark, so give it an `aria-label`. Styling comes from Bezel CSS variables, and the stable `tritium-navigation-menu` class is available for overrides.',
+          'A site\'s main navigation: links, and buttons that open a panel of more links. It follows the disclosure navigation pattern: Enter or Space toggles a panel, Tab moves through its links, and Escape closes it. Panels also open on hover. It renders a `nav` landmark, so give it an `aria-label`. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="navigation-menu"]` to override it.',
       },
     },
   },

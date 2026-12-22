@@ -16,7 +16,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A visual divider between sections of content, built on the React Aria `Separator` (role `separator`). Styling comes from Bezel CSS variables, and the stable `tritium-separator` class is available for overrides.',
+          'A visual divider between sections of content, built on the React Aria `Separator` (role `separator`). Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="separator"]` to override it.',
       },
     },
   },

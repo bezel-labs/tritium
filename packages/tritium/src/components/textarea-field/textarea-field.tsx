@@ -1,3 +1,5 @@
+'use client';
+
 import type { ReactNode } from 'react';
 import {
   FieldError,
@@ -8,9 +10,10 @@ import {
   type TextFieldProps as AriaTextFieldProps,
   type ValidationResult,
 } from 'react-aria-components';
+import { cx } from '../_shared/cx';
 import type { InputSize } from '../input/input';
 import { Textarea } from '../textarea/textarea';
-import '../_shared/field.css';
+import field from '../_shared/field.module.css';
 
 export type TextareaFieldProps = Omit<AriaTextFieldProps, 'children'> & {
   /** The visible label. Without one, pass an `aria-label`. */
@@ -37,19 +40,25 @@ export function TextareaField({
 }: TextareaFieldProps) {
   return (
     <AriaTextField
+      data-slot="textarea-field"
+      data-size={size ?? 'default'}
       {...props}
-      className={composeRenderProps(className, (className) =>
-        className ? `tritium-field ${className}` : 'tritium-field',
-      )}
+      className={composeRenderProps(className, (className) => cx(field.root, className))}
     >
-      {label != null && <Label className="tritium-field__label">{label}</Label>}
+      {label != null && (
+        <Label data-slot="textarea-field-label" className={field.label}>
+          {label}
+        </Label>
+      )}
       <Textarea placeholder={placeholder} rows={rows} size={size} />
       {description != null && (
-        <Text slot="description" className="tritium-field__description">
+        <Text slot="description" data-slot="textarea-field-description" className={field.description}>
           {description}
         </Text>
       )}
-      <FieldError className="tritium-field__error">{errorMessage}</FieldError>
+      <FieldError data-slot="textarea-field-error" className={field.error}>
+        {errorMessage}
+      </FieldError>
     </AriaTextField>
   );
 }

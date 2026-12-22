@@ -1,5 +1,8 @@
+'use client';
+
 import type { ComponentProps, ElementType } from 'react';
-import './typography.css';
+import { cx } from '../_shared/cx';
+import styles from './typography.module.css';
 
 export type TypographyVariant =
   | 'h1'
@@ -37,6 +40,12 @@ export type TypographyProps = ComponentProps<'p'> & {
 
 export function Typography({ className, variant = 'p', as, ...props }: TypographyProps) {
   const Component = as ?? defaultElement[variant];
-  const base = `tritium-typography tritium-typography--${variant}`;
-  return <Component {...props} className={className ? `${base} ${className}` : base} />;
+  return (
+    <Component
+      data-slot="typography"
+      data-variant={variant}
+      {...props}
+      className={cx(styles.root, variant !== 'p' && styles[variant], className)}
+    />
+  );
 }

@@ -10,7 +10,7 @@ const meta = {
       // Examples first, then the props table (autodocs puts the props table first).
       description: {
         component:
-          'A labelled text field: a label, an `Input`, help text and an error message, wired together with React Aria Components so the label, description and error are announced with the input. Validation props such as `isRequired`, `isInvalid` and `validate` come from React Aria. The component renders with the stable `tritium-field` class.',
+          'A labelled text field: a label, an `Input`, help text and an error message, wired together with React Aria Components so the label, description and error are announced with the input. Validation props such as `isRequired`, `isInvalid` and `validate` come from React Aria. The component renders with `data-slot="text-field"`.',
       },
     },
   },
@@ -30,7 +30,7 @@ const meta = {
     isReadOnly: { control: 'boolean', description: 'Makes the field read-only.' },
     isRequired: { control: 'boolean', description: 'Requires a value and shows a required marker on the label.' },
     isInvalid: { control: 'boolean', description: 'Marks the field as invalid.' },
-    className: { control: false, description: 'A class name, or a function of the render props, added alongside `tritium-field`.' },
+    className: { control: false, description: 'A class name, or a function of the render props, added alongside the component classes.' },
   },
   args: {
     label: 'Email',

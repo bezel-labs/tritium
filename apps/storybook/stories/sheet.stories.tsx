@@ -27,7 +27,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A modal panel that slides in from an edge of the screen, built on the React Aria `Modal` and `Dialog`. It behaves like Dialog (focus trap, Escape, outside click) but suits longer, secondary content. Use it inside a `DialogTrigger`. For a bottom panel with a grab handle, use Drawer. Styling comes from Bezel CSS variables, and the stable `tritium-modal` class is available for overrides.',
+          'A modal panel that slides in from an edge of the screen, built on the React Aria `Modal` and `Dialog`. It behaves like Dialog (focus trap, Escape, outside click) but suits longer, secondary content. Use it inside a `DialogTrigger`. For a bottom panel with a grab handle, use Drawer. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="modal"]` to override it.',
       },
     },
   },

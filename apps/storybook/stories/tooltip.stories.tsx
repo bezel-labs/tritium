@@ -19,7 +19,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A short text hint shown when the trigger is hovered or focused, built on the React Aria `Tooltip` (role `tooltip`). It appears after a short delay and closes on Escape. Keep it to plain text: tooltips are not focusable, so put anything interactive in a Popover instead. Do not rely on it for essential information. Styling comes from Bezel CSS variables, and the stable `tritium-tooltip` class is available for overrides.',
+          'A short text hint shown when the trigger is hovered or focused, built on the React Aria `Tooltip` (role `tooltip`). It appears after a short delay and closes on Escape. Keep it to plain text: tooltips are not focusable, so put anything interactive in a Popover instead. Do not rely on it for essential information. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="tooltip"]` to override it.',
       },
     },
   },

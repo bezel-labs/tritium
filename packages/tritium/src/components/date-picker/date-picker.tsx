@@ -1,4 +1,6 @@
-import type { ComponentProps } from 'react';
+'use client';
+
+import type { ComponentProps, ReactNode } from 'react';
 import {
   Button as AriaButton,
   DateInput as AriaDateInput,
@@ -11,11 +13,13 @@ import {
   composeRenderProps,
   type DateValue,
 } from 'react-aria-components';
+import { cx } from '../_shared/cx';
+import popover from '../_shared/popover.module.css';
 import { Calendar, RangeCalendar } from '../calendar/calendar';
 import type { InputSize } from '../input/input';
-import '../input/input.css';
-import '../_shared/popover.css';
-import './date-picker.css';
+import styles from './date-picker.module.css';
+
+const SIZE_CLASS = { sm: styles.sizeSm, default: undefined, lg: styles.sizeLg } as const;
 
 function CalendarIcon() {
   return (
@@ -26,19 +30,37 @@ function CalendarIcon() {
   );
 }
 
-function Segments() {
+function Segments({ slot }: { slot?: 'start' | 'end' }) {
   return (
-    <AriaDateInput className="tritium-date-picker__input">
-      {(segment) => <AriaDateSegment segment={segment} className="tritium-date-picker__segment" />}
+    <AriaDateInput slot={slot} data-slot="date-picker-input" className={styles.input}>
+      {(segment) => <AriaDateSegment segment={segment} data-slot="date-picker-segment" className={styles.segment} />}
     </AriaDateInput>
+  );
+}
+
+function FieldGroup({ size, children }: { size: InputSize; children: ReactNode }) {
+  return (
+    <AriaGroup data-slot="date-picker-group" data-size={size} className={cx(styles.group, SIZE_CLASS[size])}>
+      {children}
+    </AriaGroup>
   );
 }
 
 function PickerButton() {
   return (
-    <AriaButton className="tritium-date-picker__button">
+    <AriaButton data-slot="date-picker-button" className={styles.button}>
       <CalendarIcon />
     </AriaButton>
+  );
+}
+
+function PickerPopover({ children }: { children: ReactNode }) {
+  return (
+    <AriaPopover data-slot="date-picker-popover" offset={8} className={cx(popover.root, styles.popover)}>
+      <AriaDialog data-slot="popover-dialog" className={cx(popover.dialog, styles.dialog)}>
+        {children}
+      </AriaDialog>
+    </AriaPopover>
   );
 }
 
@@ -57,20 +79,18 @@ export type DatePickerProps<T extends DateValue = DateValue> = Omit<
 export function DatePicker<T extends DateValue>({ className, size = 'default', ...props }: DatePickerProps<T>) {
   return (
     <AriaDatePicker
+      data-slot="date-picker"
+      data-size={size}
       {...props}
-      className={composeRenderProps(className, (className) =>
-        className ? `tritium-date-picker ${className}` : 'tritium-date-picker',
-      )}
+      className={composeRenderProps(className, (className) => cx(styles.root, className))}
     >
-      <AriaGroup className={`tritium-input-group tritium-input--size-${size} tritium-date-picker__group`}>
+      <FieldGroup size={size}>
         <Segments />
         <PickerButton />
-      </AriaGroup>
-      <AriaPopover offset={8} className="tritium-popover tritium-popover--panel tritium-date-picker__popover">
-        <AriaDialog className="tritium-popover__dialog">
-          <Calendar />
-        </AriaDialog>
-      </AriaPopover>
+      </FieldGroup>
+      <PickerPopover>
+        <Calendar />
+      </PickerPopover>
     </AriaDatePicker>
   );
 }
@@ -91,28 +111,22 @@ export function DateRangePicker<T extends DateValue>({
 }: DateRangePickerProps<T>) {
   return (
     <AriaDateRangePicker
+      data-slot="date-range-picker"
+      data-size={size}
       {...props}
-      className={composeRenderProps(className, (className) =>
-        className ? `tritium-date-picker ${className}` : 'tritium-date-picker',
-      )}
+      className={composeRenderProps(className, (className) => cx(styles.root, className))}
     >
-      <AriaGroup className={`tritium-input-group tritium-input--size-${size} tritium-date-picker__group`}>
-        <AriaDateInput slot="start" className="tritium-date-picker__input">
-          {(segment) => <AriaDateSegment segment={segment} className="tritium-date-picker__segment" />}
-        </AriaDateInput>
-        <span aria-hidden="true" className="tritium-date-picker__separator">
+      <FieldGroup size={size}>
+        <Segments slot="start" />
+        <span aria-hidden="true" data-slot="date-picker-separator" className={styles.separator}>
           –
         </span>
-        <AriaDateInput slot="end" className="tritium-date-picker__input">
-          {(segment) => <AriaDateSegment segment={segment} className="tritium-date-picker__segment" />}
-        </AriaDateInput>
+        <Segments slot="end" />
         <PickerButton />
-      </AriaGroup>
-      <AriaPopover offset={8} className="tritium-popover tritium-popover--panel tritium-date-picker__popover">
-        <AriaDialog className="tritium-popover__dialog">
-          <RangeCalendar visibleDuration={{ months: 2 }} />
-        </AriaDialog>
-      </AriaPopover>
+      </FieldGroup>
+      <PickerPopover>
+        <RangeCalendar visibleDuration={{ months: 2 }} />
+      </PickerPopover>
     </AriaDateRangePicker>
   );
 }

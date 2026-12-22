@@ -1,0 +1,120 @@
+/* The region React Aria renders the toasts into. Its custom properties reach every toast. */
+.root {
+  --tritium-toast-z: var(--z-toast, 100);
+  --tritium-toast-duration: var(--duration-quick, 200ms);
+
+  position: fixed;
+  inset-block-end: var(--size-4, 16px);
+  inset-inline-end: var(--size-4, 16px);
+  z-index: var(--tritium-toast-z);
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--size-2, 8px);
+  width: min(var(--size-96, 384px), calc(100vw - var(--size-8, 32px)));
+  outline: none;
+}
+
+:global(.dark) .root {
+  color-scheme: dark;
+}
+
+.toast {
+  --tritium-toast-accent: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  --tritium-toast-shadow: 0 var(--size-1, 4px) var(--size-3, 12px) oklch(0 0 0 / 0.12);
+
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--size-3, 12px);
+  padding: var(--size-3, 12px) var(--size-3, 12px) var(--size-3, 12px) var(--size-4, 16px);
+  border: var(--border-default, 1px) solid
+    var(--tritium-toast-border, var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%))));
+  border-radius: var(--radius-lg, 10px);
+  outline: none;
+  background: var(--popover, light-dark(oklch(1 0 0), oklch(0.205 0 0)));
+  box-shadow: var(--tritium-toast-shadow);
+  color: var(--popover-foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
+  font-size: var(--typography-sm-font-size, 0.875rem);
+  line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
+  letter-spacing: var(--typography-sm-letter-spacing, 0em);
+}
+
+/* Variants only color the border, as in Alert, so the text keeps its contrast. */
+
+.success {
+  --tritium-toast-border: var(--success, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+}
+
+.info {
+  --tritium-toast-border: var(--info, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+}
+
+.warning {
+  --tritium-toast-border: var(--warning, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+}
+
+.destructive {
+  --tritium-toast-border: var(--destructive, light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216)));
+}
+
+.toast[data-focus-visible] {
+  outline: var(--focus-ring-width, 2px) solid var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  outline-offset: var(--focus-ring-offset, 2px);
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--size-1, 4px);
+  min-width: 0;
+}
+
+.title {
+  font-weight: var(--font-weight-semi-bold, 600);
+}
+
+.description {
+  color: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  font-size: var(--typography-xs-font-size, 0.75rem);
+  line-height: var(--typography-xs-line-height, calc(1 / 0.75));
+  letter-spacing: var(--typography-xs-letter-spacing, 0em);
+}
+
+/* Animation. React Aria sets data-animation on each toast. Toasts rise in and slide out
+   sideways, so they keep their own keyframes rather than the shared overlay ones. */
+
+.toast[data-animation='entering'] {
+  animation-name: toast-in;
+  animation-duration: var(--tritium-toast-duration);
+  animation-timing-function: cubic-bezier(var(--ease-out, 0, 0, 0.58, 1));
+}
+
+.toast[data-animation='exiting'] {
+  animation-name: toast-out;
+  animation-duration: var(--tritium-toast-duration);
+  animation-timing-function: cubic-bezier(var(--ease-in, 0.42, 0, 1, 1));
+  animation-fill-mode: forwards;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--size-4, 16px));
+  }
+}
+
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translateX(var(--size-4, 16px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast[data-animation='entering'],
+  .toast[data-animation='exiting'] {
+    animation-name: none;
+  }
+}

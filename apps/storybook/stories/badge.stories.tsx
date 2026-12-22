@@ -18,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A small label for status, counts or categories. It is a plain `<span>` and not interactive. Styling comes from Bezel CSS variables, and the stable `tritium-badge` class is available for overrides.',
+          'A small label for status, counts or categories. It is a plain `<span>` and not interactive. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="badge"]` to override it.',
       },
     },
   },

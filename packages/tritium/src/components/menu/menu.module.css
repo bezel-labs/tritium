@@ -1,0 +1,71 @@
+/* Menu items reuse the option styles in _shared/list-box.module.css; these are the additions.
+   React Aria always gives an item a role, so `.item[role]` outranks the shared `.item`
+   regardless of stylesheet order. */
+
+.item[role] {
+  justify-content: flex-start;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+}
+
+.icon > svg {
+  width: 1.25em;
+  height: 1.25em;
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shortcut {
+  flex: none;
+  margin-inline-start: var(--size-6, 24px);
+  color: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  font-size: var(--typography-xs-font-size, 0.75rem);
+  letter-spacing: var(--letter-spacing-0, 0rem);
+}
+
+.item.destructive:not([data-disabled]) {
+  color: var(--destructive, light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216)));
+}
+
+.item.destructive[data-focused]:not([data-disabled]),
+.item.destructive[data-hovered]:not([data-disabled]) {
+  background: var(--destructive, light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216)));
+  color: var(--destructive-foreground, oklch(0.985 0 0));
+}
+
+.item[data-focused] .icon,
+.item[data-focused] .shortcut {
+  color: inherit;
+}
+
+.header {
+  padding: var(--size-1-5, 6px) var(--size-2, 8px);
+  color: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  font-size: var(--typography-xs-font-size, 0.75rem);
+  font-weight: var(--font-weight-semi-bold, 600);
+  line-height: var(--typography-xs-line-height, calc(1 / 0.75));
+  letter-spacing: var(--typography-xs-letter-spacing, 0em);
+}
+
+.separator {
+  height: var(--border-default, 1px);
+  margin: var(--size-1, 4px) calc(-1 * var(--size-1, 4px));
+  background: var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)));
+}
+
+/* The popover a menu opens in, used by Dropdown Menu, Context Menu and Menubar through
+   MenuPopover. The look comes from _shared/popover.module.css; this sets the width. The
+   doubled class outranks the shared min-width regardless of stylesheet order. */
+.popover.popover {
+  min-width: max(var(--trigger-width, 0px), var(--size-48, 192px));
+}

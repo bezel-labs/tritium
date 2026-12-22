@@ -16,7 +16,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Keeps its content at a fixed width-to-height ratio, using the CSS `aspect-ratio` property. A child `<img>` or `<video>` fills the box and is cropped to fit. The stable `tritium-aspect-ratio` class is available for overrides.',
+          'Keeps its content at a fixed width-to-height ratio, using the CSS `aspect-ratio` property. A child `<img>` or `<video>` fills the box and is cropped to fit. Target `[data-slot="aspect-ratio"]` to override it.',
       },
     },
   },
@@ -37,8 +37,8 @@ const placeholder = {
   alignItems: 'center',
   justifyContent: 'center',
   height: '100%',
-  background: 'var(--muted)',
-  color: 'var(--muted-foreground)',
+  background: 'var(--muted, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)))',
+  color: 'var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)))',
 };
 
 export const Default: Story = {

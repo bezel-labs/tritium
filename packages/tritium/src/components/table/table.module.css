@@ -1,0 +1,210 @@
+/* The scrolling wrapper around the table. */
+.container {
+  position: relative;
+  overflow: auto;
+  border: var(--border-default, 1px) solid var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)));
+  border-radius: var(--radius-lg, 10px);
+  background: var(--background, light-dark(oklch(1 0 0), oklch(0.145 0 0)));
+}
+
+:global(.dark) .container {
+  color-scheme: dark;
+}
+
+.root {
+  --tritium-table-cell-px: var(--size-3, 12px);
+  --tritium-table-cell-py: var(--size-2-5, 10px);
+  --tritium-table-header-bg: var(--background, light-dark(oklch(1 0 0), oklch(0.145 0 0)));
+  --tritium-table-row-hover-bg: var(--muted, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
+  --tritium-table-row-selected-bg: var(--accent, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
+  --tritium-table-row-stripe-bg: var(--muted, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
+  --tritium-table-sticky-z: var(--z-sticky, 1);
+  --tritium-table-resizer-width: var(--size-2, 8px);
+
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
+  font-size: var(--typography-sm-font-size, 0.875rem);
+  font-weight: var(--typography-sm-font-weight, 400);
+  line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
+  letter-spacing: var(--typography-sm-letter-spacing, 0em);
+  text-align: start;
+}
+
+:global(.dark) .root {
+  color-scheme: dark;
+}
+
+/* Resizing columns need a fixed layout so React Aria's widths are respected. */
+.resizable {
+  table-layout: fixed;
+}
+
+.sizeSm {
+  --tritium-table-cell-px: var(--size-2-5, 10px);
+  --tritium-table-cell-py: var(--size-1-5, 6px);
+}
+
+.sizeLg {
+  --tritium-table-cell-px: var(--size-4, 16px);
+  --tritium-table-cell-py: var(--size-4, 16px);
+}
+
+/* Header */
+
+.column {
+  position: relative;
+  box-sizing: border-box;
+  padding: var(--tritium-table-cell-py) var(--tritium-table-cell-px);
+  border-bottom: var(--border-default, 1px) solid var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)));
+  background: var(--tritium-table-header-bg);
+  color: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  font-family: var(--typography-xs-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
+  font-size: var(--typography-xs-font-size, 0.75rem);
+  font-weight: var(--font-weight-semi-bold, 600);
+  line-height: var(--typography-xs-line-height, calc(1 / 0.75));
+  letter-spacing: var(--typography-xs-letter-spacing, 0em);
+  text-align: start;
+  white-space: nowrap;
+  outline: none;
+}
+
+.stickyHeader .column {
+  position: sticky;
+  top: 0;
+  z-index: var(--tritium-table-sticky-z);
+}
+
+.columnSelect {
+  width: var(--size-11, 44px);
+  padding-inline-end: 0;
+}
+
+.columnContent {
+  display: flex;
+  align-items: center;
+  gap: var(--size-1-5, 6px);
+  min-width: 0;
+}
+
+.columnLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sortIcon {
+  display: inline-flex;
+  flex: none;
+  opacity: var(--opacity-faint, 0.4);
+}
+
+.sort {
+  width: var(--size-4, 16px);
+  height: var(--size-4, 16px);
+}
+
+.column[data-hovered] .sortIcon,
+.column[data-focus-visible] .sortIcon {
+  opacity: var(--opacity-muted, 0.7);
+}
+
+.sortIcon[data-direction] {
+  opacity: 1;
+  color: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+}
+
+/* Show only the arrow for the active direction. */
+.sortIcon[data-direction='ascending'] .sortDown,
+.sortIcon[data-direction='descending'] .sortUp {
+  display: none;
+}
+
+.column[data-allows-sorting] {
+  cursor: pointer;
+}
+
+.column[data-focus-visible] {
+  outline: var(--focus-ring-width, 2px) solid var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  outline-offset: calc(var(--border-2, 2px) * -1);
+}
+
+/* Resize handle */
+
+.resizer {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  box-sizing: border-box;
+  width: var(--tritium-table-resizer-width);
+  background-clip: content-box;
+  border-inline-end: var(--border-2, 2px) solid transparent;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.resizer[data-resizable-direction='left'] {
+  cursor: w-resize;
+}
+
+.resizer[data-resizable-direction='right'] {
+  cursor: e-resize;
+}
+
+.resizer[data-hovered],
+.resizer[data-resizing],
+.resizer[data-focus-visible] {
+  border-inline-end-color: var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+}
+
+/* Rows and cells */
+
+.row {
+  outline: none;
+}
+
+.cell {
+  box-sizing: border-box;
+  padding: var(--tritium-table-cell-py) var(--tritium-table-cell-px);
+  border-bottom: var(--border-default, 1px) solid var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  outline: none;
+}
+
+.body .row:last-child .cell {
+  border-bottom: none;
+}
+
+.cellSelect {
+  width: var(--size-11, 44px);
+  padding-inline-end: 0;
+}
+
+.striped .row:nth-child(even) {
+  background: var(--tritium-table-row-stripe-bg);
+}
+
+.row[data-hovered]:not([data-disabled]) {
+  background: var(--tritium-table-row-hover-bg);
+}
+
+.row[data-pressed]:not([data-disabled]) {
+  background: color-mix(in oklab, var(--tritium-table-row-hover-bg) calc(var(--opacity-pressed, 0.8) * 100%), transparent);
+}
+
+.row[data-selected] {
+  background: var(--tritium-table-row-selected-bg);
+}
+
+.row[data-disabled] {
+  color: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+}
+
+.row[data-focus-visible] .cell:first-child,
+.cell[data-focus-visible] {
+  outline: var(--focus-ring-width, 2px) solid var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  outline-offset: calc(var(--border-2, 2px) * -1);
+}

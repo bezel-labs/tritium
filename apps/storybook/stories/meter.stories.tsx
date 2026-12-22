@@ -23,7 +23,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Shows a measurement within a known range, such as disk usage, built on the React Aria `Meter` (role `meter`). Unlike Progress, it does not represent a task that completes. It shares its track and fill styles with Progress. Styling comes from Bezel CSS variables, and the stable `tritium-meter` class is available for overrides.',
+          'Shows a measurement within a known range, such as disk usage, built on the React Aria `Meter` (role `meter`). Unlike Progress, it does not represent a task that completes. It shares its track and fill styles with Progress. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="meter"]` to override it.',
       },
     },
   },

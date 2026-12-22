@@ -1,6 +1,9 @@
+'use client';
+
 import type { ComponentPropsWithRef } from 'react';
+import { cx } from '../_shared/cx';
 import type { InputSize } from '../input/input';
-import './native-select.css';
+import styles from './native-select.module.css';
 
 export type NativeSelectProps = Omit<ComponentPropsWithRef<'select'>, 'size'> & {
   size?: InputSize;
@@ -9,6 +12,8 @@ export type NativeSelectProps = Omit<ComponentPropsWithRef<'select'>, 'size'> & 
   /** Marks the select as invalid. Same as `aria-invalid`. */
   isInvalid?: boolean;
 };
+
+const SIZE_CLASS = { sm: 'sizeSm', lg: 'sizeLg' } as const;
 
 // className and style go on the wrapper, which sets the width; every other prop goes on the <select>.
 export function NativeSelect({
@@ -19,17 +24,23 @@ export function NativeSelect({
   isInvalid,
   ...props
 }: NativeSelectProps) {
-  const base = `tritium-native-select tritium-native-select--size-${size}`;
   return (
-    <span className={className ? `${base} ${className}` : base} style={style}>
+    <span
+      data-slot="native-select"
+      data-size={size}
+      className={cx(styles.root, size !== 'default' && styles[SIZE_CLASS[size]], className)}
+      style={style}
+    >
       <select
+        data-slot="native-select-control"
         {...props}
         disabled={props.disabled || isDisabled}
         aria-invalid={props['aria-invalid'] || (isInvalid ? true : undefined)}
-        className="tritium-native-select__control"
+        className={styles.control}
       />
       <svg
-        className="tritium-native-select__chevron"
+        data-slot="native-select-icon"
+        className={styles.chevron}
         viewBox="0 0 16 16"
         fill="none"
         stroke="currentColor"

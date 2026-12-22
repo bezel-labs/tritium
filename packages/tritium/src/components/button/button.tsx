@@ -1,7 +1,10 @@
+'use client';
+
 import type { ComponentProps, ReactNode } from 'react';
 import { Button as AriaButton, composeRenderProps } from 'react-aria-components';
+import { cx } from '../_shared/cx';
 import { Spinner } from '../spinner/spinner';
-import './button.css';
+import styles from './button.module.css';
 
 export type ButtonVariant =
   | 'primary'
@@ -27,6 +30,8 @@ export type ButtonProps = ComponentProps<typeof AriaButton> & {
   isFullWidth?: boolean;
 };
 
+const SIZE_CLASS = { xs: 'sizeXs', sm: 'sizeSm', lg: 'sizeLg' } as const;
+
 export function Button({
   className,
   children,
@@ -38,17 +43,18 @@ export function Button({
   isFullWidth = false,
   ...props
 }: ButtonProps) {
-  const base = [
-    'tritium-button',
-    `tritium-button--${variant}`,
-    `tritium-button--size-${size}`,
-    isIconOnly && 'tritium-button--icon-only',
-    isFullWidth && 'tritium-button--full-width',
-  ]
-    .filter(Boolean)
-    .join(' ');
+  const base = cx(
+    styles.root,
+    styles[variant],
+    size !== 'default' && styles[SIZE_CLASS[size]],
+    isIconOnly && styles.iconOnly,
+    isFullWidth && styles.fullWidth,
+  );
   return (
     <AriaButton
+      data-slot="button"
+      data-variant={variant}
+      data-size={size}
       {...props}
       // While pending, a spinner takes the place of the start icon (or of the icon in an
       // icon-only button). The label stays so the width doesn't jump.
@@ -61,23 +67,21 @@ export function Button({
               spinner
             ) : (
               startContent && (
-                <span className="tritium-button__content">
+                <span data-slot="button-start" className={styles.content}>
                   {startContent}
                 </span>
               )
             )}
             {children}
             {endContent && (
-              <span className="tritium-button__content">
+              <span data-slot="button-end" className={styles.content}>
                 {endContent}
               </span>
             )}
           </>
         );
       })}
-      className={composeRenderProps(className, (className) =>
-        className ? `${base} ${className}` : base,
-      )}
+      className={composeRenderProps(className, (className) => cx(base, className))}
     />
   );
 }

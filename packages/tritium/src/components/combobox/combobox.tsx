@@ -1,3 +1,5 @@
+'use client';
+
 import type { ReactNode } from 'react';
 import {
   ComboBox as AriaComboBox,
@@ -13,10 +15,11 @@ import {
 import { Button } from '../button/button';
 import { Input, type InputSize } from '../input/input';
 import { InputGroup, InputGroupAddon } from '../input-group/input-group';
+import { cx } from '../_shared/cx';
+import field from '../_shared/field.module.css';
+import listBox from '../_shared/list-box.module.css';
 import { Option, type OptionProps } from '../_shared/option';
-import '../_shared/field.css';
-import '../_shared/popover.css';
-import '../_shared/list-box.css';
+import popover from '../_shared/popover.module.css';
 
 export type ComboboxProps<T extends object> = Omit<AriaComboBoxProps<T>, 'children'> & {
   /** The visible label. Without one, pass an `aria-label`. */
@@ -50,12 +53,16 @@ export function Combobox<T extends object>({
 }: ComboboxProps<T>) {
   return (
     <AriaComboBox
+      data-slot="combobox"
+      data-size={size}
       {...props}
-      className={composeRenderProps(className, (className) =>
-        className ? `tritium-field tritium-combobox ${className}` : 'tritium-field tritium-combobox',
-      )}
+      className={composeRenderProps(className, (className) => cx(field.root, className))}
     >
-      {label != null && <Label className="tritium-field__label">{label}</Label>}
+      {label != null && (
+        <Label data-slot="combobox-label" className={field.label}>
+          {label}
+        </Label>
+      )}
       <InputGroup size={size}>
         <Input placeholder={placeholder} />
         <InputGroupAddon>
@@ -67,16 +74,24 @@ export function Combobox<T extends object>({
         </InputGroupAddon>
       </InputGroup>
       {description != null && (
-        <Text slot="description" className="tritium-field__description">
+        <Text slot="description" data-slot="combobox-description" className={field.description}>
           {description}
         </Text>
       )}
-      <FieldError className="tritium-field__error">{errorMessage}</FieldError>
-      <Popover className="tritium-popover">
+      <FieldError data-slot="combobox-error" className={field.error}>
+        {errorMessage}
+      </FieldError>
+      {/* Portalled, so the popover classes go on the popover itself. */}
+      <Popover data-slot="combobox-popover" className={popover.root}>
         <ListBox
+          data-slot="combobox-list-box"
           items={items}
-          className="tritium-list-box"
-          renderEmptyState={() => <div className="tritium-list-box__empty">{emptyState}</div>}
+          className={listBox.root}
+          renderEmptyState={() => (
+            <div data-slot="combobox-empty" className={listBox.empty}>
+              {emptyState}
+            </div>
+          )}
         >
           {children}
         </ListBox>

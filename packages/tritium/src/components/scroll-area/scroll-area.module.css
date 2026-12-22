@@ -1,0 +1,36 @@
+.root {
+  --tritium-scroll-area-thumb: var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)));
+  --tritium-scroll-area-thumb-hover: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--tritium-scroll-area-thumb) transparent;
+  outline: none;
+}
+
+:global(.dark) .root {
+  color-scheme: dark;
+}
+
+.root:hover {
+  scrollbar-color: var(--tritium-scroll-area-thumb-hover) transparent;
+}
+
+.vertical {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.horizontal {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.both {
+  overflow: auto;
+}
+
+.root:focus-visible {
+  outline: var(--focus-ring-width, 2px) solid var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  outline-offset: calc(-1 * var(--border-2, 2px));
+}

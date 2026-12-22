@@ -1,7 +1,8 @@
-import type { ComponentProps } from 'react';
-import './item.css';
+'use client';
 
-const cx = (base: string, className?: string) => (className ? `${base} ${className}` : base);
+import type { ComponentProps } from 'react';
+import { cx } from '../_shared/cx';
+import styles from './item.module.css';
 
 export type ItemVariant = 'default' | 'outline' | 'muted';
 export type ItemSize = 'default' | 'sm';
@@ -15,15 +16,23 @@ export type ItemProps = ComponentProps<'div'> & {
 export function Item({ className, variant = 'default', size = 'default', ...props }: ItemProps) {
   return (
     <div
+      data-slot="item"
+      data-variant={variant}
+      data-size={size}
       {...props}
-      className={cx(`tritium-item tritium-item--${variant} tritium-item--size-${size}`, className)}
+      className={cx(
+        styles.root,
+        variant !== 'default' && styles[variant],
+        size === 'sm' && styles.sizeSm,
+        className,
+      )}
     />
   );
 }
 
 /** Stacks several items. */
 export function ItemGroup({ className, ...props }: ComponentProps<'div'>) {
-  return <div role="list" {...props} className={cx('tritium-item-group', className)} />;
+  return <div data-slot="item-group" role="list" {...props} className={cx(styles.group, className)} />;
 }
 
 export type ItemMediaProps = ComponentProps<'div'> & {
@@ -31,22 +40,31 @@ export type ItemMediaProps = ComponentProps<'div'> & {
   variant?: 'default' | 'icon' | 'image';
 };
 
+const MEDIA_CLASS = { icon: 'mediaIcon', image: 'mediaImage' } as const;
+
 export function ItemMedia({ className, variant = 'default', ...props }: ItemMediaProps) {
-  return <div {...props} className={cx(`tritium-item__media tritium-item__media--${variant}`, className)} />;
+  return (
+    <div
+      data-slot="item-media"
+      data-variant={variant}
+      {...props}
+      className={cx(styles.media, variant !== 'default' && styles[MEDIA_CLASS[variant]], className)}
+    />
+  );
 }
 
 export function ItemContent({ className, ...props }: ComponentProps<'div'>) {
-  return <div {...props} className={cx('tritium-item__content', className)} />;
+  return <div data-slot="item-content" {...props} className={cx(styles.content, className)} />;
 }
 
 export function ItemTitle({ className, ...props }: ComponentProps<'div'>) {
-  return <div {...props} className={cx('tritium-item__title', className)} />;
+  return <div data-slot="item-title" {...props} className={cx(styles.title, className)} />;
 }
 
 export function ItemDescription({ className, ...props }: ComponentProps<'div'>) {
-  return <div {...props} className={cx('tritium-item__description', className)} />;
+  return <div data-slot="item-description" {...props} className={cx(styles.description, className)} />;
 }
 
 export function ItemActions({ className, ...props }: ComponentProps<'div'>) {
-  return <div {...props} className={cx('tritium-item__actions', className)} />;
+  return <div data-slot="item-actions" {...props} className={cx(styles.actions, className)} />;
 }

@@ -1,9 +1,10 @@
+'use client';
+
 import type { ComponentProps } from 'react';
 import { DialogTrigger as AriaDialogTrigger, Heading, type DialogTriggerProps } from 'react-aria-components';
+import { cx } from '../_shared/cx';
 import { ModalDialog, type ModalDialogProps, type ModalSize } from '../_shared/modal-dialog';
-import './dialog.css';
-
-const cx = (base: string, className?: string) => (className ? `${base} ${className}` : base);
+import styles from './dialog.module.css';
 
 export type { ModalSize as DialogSize };
 
@@ -23,17 +24,19 @@ export function Dialog(props: DialogProps) {
 }
 
 export function DialogHeader({ className, ...props }: ComponentProps<'div'>) {
-  return <div {...props} className={cx('tritium-dialog__header', className)} />;
+  return <div data-slot="dialog-header" {...props} className={cx(styles.header, className)} />;
 }
 
 export function DialogTitle({ className, ...props }: ComponentProps<typeof Heading>) {
-  return <Heading slot="title" level={2} {...props} className={cx('tritium-dialog__title', className)} />;
+  return (
+    <Heading data-slot="dialog-title" slot="title" level={2} {...props} className={cx(styles.title, className)} />
+  );
 }
 
 export function DialogDescription({ className, ...props }: ComponentProps<'p'>) {
-  return <p {...props} className={cx('tritium-dialog__description', className)} />;
+  return <p data-slot="dialog-description" {...props} className={cx(styles.description, className)} />;
 }
 
 export function DialogFooter({ className, ...props }: ComponentProps<'div'>) {
-  return <div {...props} className={cx('tritium-dialog__footer', className)} />;
+  return <div data-slot="dialog-footer" {...props} className={cx(styles.footer, className)} />;
 }

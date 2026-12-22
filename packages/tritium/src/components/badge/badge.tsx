@@ -1,5 +1,8 @@
+'use client';
+
 import type { ComponentProps } from 'react';
-import './badge.css';
+import { cx } from '../_shared/cx';
+import styles from './badge.module.css';
 
 export type BadgeVariant = 'primary' | 'secondary' | 'tertiary' | 'destructive' | 'outline';
 
@@ -8,6 +11,12 @@ export type BadgeProps = ComponentProps<'span'> & {
 };
 
 export function Badge({ className, variant = 'primary', ...props }: BadgeProps) {
-  const base = `tritium-badge tritium-badge--${variant}`;
-  return <span {...props} className={className ? `${base} ${className}` : base} />;
+  return (
+    <span
+      data-slot="badge"
+      data-variant={variant}
+      {...props}
+      className={cx(styles.root, styles[variant], className)}
+    />
+  );
 }

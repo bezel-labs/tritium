@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import {
   Button as AriaButton,
@@ -5,10 +7,9 @@ import {
   Link as AriaLink,
   composeRenderProps,
 } from 'react-aria-components';
+import { cx } from '../_shared/cx';
 import { Popover } from '../popover/popover';
-import './navigation-menu.css';
-
-const cx = (base: string, className?: string) => (className ? `${base} ${className}` : base);
+import styles from './navigation-menu.module.css';
 
 export type NavigationMenuProps = ComponentProps<'nav'>;
 
@@ -21,14 +22,16 @@ export type NavigationMenuProps = ComponentProps<'nav'>;
  */
 export function NavigationMenu({ className, children, ...props }: NavigationMenuProps) {
   return (
-    <nav {...props} className={cx('tritium-navigation-menu', className)}>
-      <ul className="tritium-navigation-menu__list">{children}</ul>
+    <nav data-slot="navigation-menu" {...props} className={cx(styles.root, className)}>
+      <ul data-slot="navigation-menu-list" className={styles.list}>
+        {children}
+      </ul>
     </nav>
   );
 }
 
 export function NavigationMenuItem({ className, ...props }: ComponentProps<'li'>) {
-  return <li {...props} className={cx('tritium-navigation-menu__item', className)} />;
+  return <li data-slot="navigation-menu-item" {...props} className={className} />;
 }
 
 export type NavigationMenuLinkProps = Omit<ComponentProps<typeof AriaLink>, 'className'> & {
@@ -41,10 +44,11 @@ export type NavigationMenuLinkProps = Omit<ComponentProps<typeof AriaLink>, 'cla
 export function NavigationMenuLink({ isActive, className, ...props }: NavigationMenuLinkProps) {
   return (
     <AriaLink
+      data-slot="navigation-menu-link"
       {...props}
       data-active={isActive || undefined}
       aria-current={isActive ? 'page' : undefined}
-      className={composeRenderProps(className, (className) => cx('tritium-navigation-menu__link', className))}
+      className={composeRenderProps(className, (className) => cx(styles.link, className))}
     />
   );
 }
@@ -84,7 +88,8 @@ export function NavigationMenuTrigger({
   return (
     <DialogTrigger isOpen={isOpen} onOpenChange={setOpen}>
       <AriaButton
-        className={composeRenderProps(className, (className) => cx('tritium-navigation-menu__trigger', className))}
+        data-slot="navigation-menu-trigger"
+        className={composeRenderProps(className, (className) => cx(styles.trigger, className))}
         onHoverStart={() => {
           if (!openOnHover) return;
           cancelClose();
@@ -94,7 +99,8 @@ export function NavigationMenuTrigger({
       >
         {label}
         <svg
-          className="tritium-navigation-menu__chevron"
+          data-slot="navigation-menu-chevron"
+          className={styles.chevron}
           viewBox="0 0 16 16"
           fill="none"
           stroke="currentColor"
@@ -111,10 +117,12 @@ export function NavigationMenuTrigger({
         // and makes a hover-opened panel close and reopen in a loop.
         isNonModal
         aria-label={typeof label === 'string' ? label : undefined}
-        className="tritium-navigation-menu__popover"
+        data-slot="navigation-menu-popover"
+        className={styles.popover}
       >
         <div
-          className="tritium-navigation-menu__panel"
+          data-slot="navigation-menu-panel"
+          className={styles.panel}
           onMouseEnter={cancelClose}
           onMouseLeave={() => openOnHover && scheduleClose()}
         >
@@ -133,9 +141,15 @@ export type NavigationMenuLinkCardProps = Omit<NavigationMenuLinkProps, 'childre
 /** A link with a title and a short description, for use inside a panel. */
 export function NavigationMenuLinkCard({ title, children, className, ...props }: NavigationMenuLinkCardProps) {
   return (
-    <NavigationMenuLink {...props} className={cx('tritium-navigation-menu__card', className)}>
-      <span className="tritium-navigation-menu__card-title">{title}</span>
-      {children != null && <span className="tritium-navigation-menu__card-description">{children}</span>}
+    <NavigationMenuLink data-slot="navigation-menu-card" {...props} className={cx(styles.card, className)}>
+      <span data-slot="navigation-menu-card-title" className={styles.cardTitle}>
+        {title}
+      </span>
+      {children != null && (
+        <span data-slot="navigation-menu-card-description" className={styles.cardDescription}>
+          {children}
+        </span>
+      )}
     </NavigationMenuLink>
   );
 }

@@ -1,13 +1,16 @@
+'use client';
+
 import {
   Menu,
   MenuTrigger,
-  Popover,
+  composeRenderProps,
   type MenuProps,
   type MenuTriggerProps,
   type PopoverProps,
 } from 'react-aria-components';
-import '../_shared/popover.css';
-import '../menu/menu.css';
+import { cx } from '../_shared/cx';
+import listBox from '../_shared/list-box.module.css';
+import { MenuPopover } from '../menu/menu';
 
 /**
  * Wraps the trigger and the `DropdownMenuContent`. Any pressable element, such as a `Button`, can
@@ -29,17 +32,12 @@ export function DropdownMenuContent<T extends object>({
   ...props
 }: DropdownMenuContentProps<T>) {
   return (
-    <Popover placement={placement} offset={4} className="tritium-popover tritium-popover--menu">
+    <MenuPopover data-slot="dropdown-menu-popover" placement={placement} offset={4}>
       <Menu
+        data-slot="dropdown-menu-content"
         {...props}
-        className={
-          typeof className === 'function'
-            ? (renderProps) => `tritium-list-box tritium-menu ${className(renderProps)}`
-            : className
-              ? `tritium-list-box tritium-menu ${className}`
-              : 'tritium-list-box tritium-menu'
-        }
+        className={composeRenderProps(className, (className) => cx(listBox.root, className))}
       />
-    </Popover>
+    </MenuPopover>
   );
 }

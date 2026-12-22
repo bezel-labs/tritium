@@ -22,7 +22,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Selects a number, or a range, by dragging a thumb, built on the React Aria `Slider` (role `slider`). Arrow keys, Home, End and Page Up/Down adjust the value. Pass an array as the value for a range. Styling comes from Bezel CSS variables, and the stable `tritium-slider` class is available for overrides.',
+          'Selects a number, or a range, by dragging a thumb, built on the React Aria `Slider` (role `slider`). Arrow keys, Home, End and Page Up/Down adjust the value. Pass an array as the value for a range. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="slider"]` to override it.',
       },
     },
   },

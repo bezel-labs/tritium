@@ -1,10 +1,15 @@
+'use client';
+
 import { useContext, type ComponentPropsWithRef, type ReactNode } from 'react';
 import { Input as AriaInput, composeRenderProps } from 'react-aria-components';
 import { focusInput } from './focus-input';
+import { cx } from '../_shared/cx';
 import { InputGroupContext } from './input-group-context';
-import './input.css';
+import styles from './input.module.css';
 
 export type InputSize = 'sm' | 'default' | 'lg';
+
+const SIZE_CLASS = { sm: 'sizeSm', lg: 'sizeLg' } as const;
 
 // React 19 treats `ref` as a regular prop, so ComponentPropsWithRef carries the
 // HTMLInputElement ref through. AriaInput still reads TextField's InputContext.
@@ -36,36 +41,42 @@ export function Input({
   // Inside an InputGroup the group draws the box, so the input is always the bare, grouped kind.
   const inGroup = useContext(InputGroupContext);
   const hasContent = startContent != null || endContent != null;
-  const base = [
-    'tritium-input',
-    `tritium-input--size-${size}`,
-    (hasContent || inGroup) && 'tritium-input--grouped',
-  ]
-    .filter(Boolean)
-    .join(' ');
+  const sizeClass = size !== 'default' && styles[SIZE_CLASS[size]];
+  const base = cx(styles.root, sizeClass, (hasContent || inGroup) && styles.bare);
 
   const input = (
     <AriaInput
+      data-slot="input"
+      data-size={size}
       {...props}
       disabled={props.disabled || isDisabled}
       readOnly={props.readOnly || isReadOnly}
       aria-invalid={props['aria-invalid'] || (isInvalid ? true : undefined)}
-      className={composeRenderProps(className, (className) =>
-        className ? `${base} ${className}` : base,
-      )}
+      className={composeRenderProps(className, (className) => cx(base, className))}
     />
   );
 
   if (!hasContent) return input;
 
-  // The group draws the border, background and focus ring so the start and end content sit inside them.
+  // The wrapper draws the border, background and focus ring so the start and end content sit inside them.
   return (
-    <div className={`tritium-input-group tritium-input--size-${size}`} onMouseDown={focusInput}>
+    <div
+      data-slot="input-wrapper"
+      data-size={size}
+      className={cx(styles.group, sizeClass)}
+      onMouseDown={focusInput}
+    >
       {startContent != null && (
-        <span className="tritium-input__content">{startContent}</span>
+        <span data-slot="input-content" className={styles.content}>
+          {startContent}
+        </span>
       )}
       {input}
-      {endContent != null && <span className="tritium-input__content">{endContent}</span>}
+      {endContent != null && (
+        <span data-slot="input-content" className={styles.content}>
+          {endContent}
+        </span>
+      )}
     </div>
   );
 }

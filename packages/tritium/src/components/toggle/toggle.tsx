@@ -1,7 +1,10 @@
+'use client';
+
 import { useContext, type ComponentProps } from 'react';
 import { ToggleButton as AriaToggleButton, composeRenderProps } from 'react-aria-components';
+import { cx } from '../_shared/cx';
 import { ToggleGroupContext, type ToggleSize, type ToggleVariant } from './toggle-context';
-import './toggle.css';
+import styles from './toggle.module.css';
 
 export type { ToggleSize, ToggleVariant };
 
@@ -14,6 +17,8 @@ export type ToggleProps = ComponentProps<typeof AriaToggleButton> & {
   isIconOnly?: boolean;
 };
 
+const SIZE_CLASS = { sm: 'sizeSm', lg: 'sizeLg' } as const;
+
 export function Toggle({
   className,
   variant,
@@ -22,20 +27,21 @@ export function Toggle({
   ...props
 }: ToggleProps) {
   const group = useContext(ToggleGroupContext);
-  const base = [
-    'tritium-toggle',
-    `tritium-toggle--${variant ?? group.variant ?? 'default'}`,
-    `tritium-toggle--size-${size ?? group.size ?? 'default'}`,
-    isIconOnly && 'tritium-toggle--icon-only',
-  ]
-    .filter(Boolean)
-    .join(' ');
+  const resolvedVariant = variant ?? group.variant ?? 'default';
+  const resolvedSize = size ?? group.size ?? 'default';
+  const base = cx(
+    styles.root,
+    resolvedVariant === 'outline' && styles.outline,
+    resolvedSize !== 'default' && styles[SIZE_CLASS[resolvedSize]],
+    isIconOnly && styles.iconOnly,
+  );
   return (
     <AriaToggleButton
+      data-slot="toggle"
+      data-variant={resolvedVariant}
+      data-size={resolvedSize}
       {...props}
-      className={composeRenderProps(className, (className) =>
-        className ? `${base} ${className}` : base,
-      )}
+      className={composeRenderProps(className, (className) => cx(base, className))}
     />
   );
 }

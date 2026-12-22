@@ -1,0 +1,24 @@
+.root {
+  --tritium-separator-color: var(--border-subtle, light-dark(oklch(0.922 0 0 / 40%), oklch(1 0 0 / 5%)));
+
+  flex: none;
+  align-self: stretch;
+  /* Reset the native hr so only the token-sized line is drawn. */
+  border: 0;
+  margin: var(--size-0, 0px);
+  background: var(--tritium-separator-color);
+}
+
+:global(.dark) .root {
+  color-scheme: dark;
+}
+
+.horizontal {
+  width: 100%;
+  height: var(--border-default, 1px);
+}
+
+.vertical {
+  width: var(--border-default, 1px);
+  height: auto;
+}

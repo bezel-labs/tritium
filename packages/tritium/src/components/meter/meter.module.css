@@ -1,0 +1,14 @@
+/* Meter uses Progress's layout and classes; it only recolors the fill. The data-slot
+   attribute raises specificity above the base fill set on Progress's root. */
+
+[data-slot='meter'].success {
+  --tritium-progress-fill: var(--success, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+}
+
+[data-slot='meter'].warning {
+  --tritium-progress-fill: var(--warning, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+}
+
+[data-slot='meter'].destructive {
+  --tritium-progress-fill: var(--destructive, light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216)));
+}

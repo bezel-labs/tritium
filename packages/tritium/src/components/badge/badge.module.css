@@ -1,0 +1,57 @@
+.root {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--size-1, 4px);
+  width: fit-content;
+  padding: var(--size-0-5, 2px) var(--size-2, 8px);
+  border: var(--border-default, 1px) solid var(--tritium-badge-border, transparent);
+  border-radius: var(--radius-4xl, 26px);
+  background: var(--tritium-badge-bg);
+  color: var(--tritium-badge-fg);
+  font-family: var(--typography-xs-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
+  font-size: var(--typography-xs-font-size, 0.75rem);
+  font-weight: var(--font-weight-semi-bold, 600);
+  line-height: var(--typography-xs-line-height, calc(1 / 0.75));
+  letter-spacing: var(--typography-xs-letter-spacing, 0em);
+  white-space: nowrap;
+}
+
+:global(.dark) .root {
+  color-scheme: dark;
+}
+
+.root > svg {
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+
+/* Variants */
+
+.primary {
+  --tritium-badge-bg: var(--primary, light-dark(oklch(0.205 0 0), oklch(0.922 0 0)));
+  --tritium-badge-fg: var(--primary-foreground, light-dark(oklch(0.985 0 0), oklch(0.205 0 0)));
+}
+
+.secondary {
+  --tritium-badge-bg: var(--secondary, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
+  --tritium-badge-fg: var(--secondary-foreground, light-dark(oklch(0.205 0 0), oklch(0.985 0 0)));
+}
+
+.tertiary {
+  --tritium-badge-bg: var(--tertiary, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
+  --tritium-badge-fg: var(--tertiary-foreground, light-dark(oklch(0.205 0 0), oklch(0.985 0 0)));
+}
+
+.destructive {
+  --tritium-badge-bg: var(--destructive, light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216)));
+  --tritium-badge-fg: var(--destructive-foreground, oklch(0.985 0 0));
+}
+
+.outline {
+  --tritium-badge-bg: transparent;
+  --tritium-badge-fg: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  --tritium-badge-border: var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)));
+}

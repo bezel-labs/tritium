@@ -1,0 +1,54 @@
+/* Field's root, description and error take their look from _shared/field.module.css,
+   which Text Field, Select and the other built-in fields share. This module adds the
+   horizontal orientation, FieldGroup and FieldSet. */
+
+.root {
+  composes: root from '../_shared/field.module.css';
+}
+
+/* Two classes so this wins over the shared column layout whatever order the CSS loads in. */
+.root.horizontal {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--size-3, 12px);
+}
+
+.description {
+  composes: description from '../_shared/field.module.css';
+}
+
+.error {
+  composes: error from '../_shared/field.module.css';
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-6, 24px);
+}
+
+.set {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4, 16px);
+  min-width: 0;
+  margin: var(--size-0, 0px);
+  padding: var(--size-0, 0px);
+  border: 0;
+}
+
+/* Without Bezel's theme, the light-dark() defaults follow the app's .dark class. */
+:global(.dark) .set {
+  color-scheme: dark;
+}
+
+.legend {
+  padding: var(--size-0, 0px);
+  margin-block-end: var(--size-1, 4px);
+  color: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
+  font-size: var(--typography-sm-font-size, 0.875rem);
+  font-weight: var(--font-weight-semi-bold, 600);
+  line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
+  letter-spacing: var(--typography-sm-letter-spacing, 0em);
+}

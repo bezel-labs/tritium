@@ -24,7 +24,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Switches between panels of related content, built on the React Aria `Tabs`, `TabList`, `Tab` and `TabPanel`. Arrow keys move between tabs, and each tab is linked to its panel for screen readers. Give the `TabList` an `aria-label`. Styling comes from Bezel CSS variables, and the stable `tritium-tabs` class is available for overrides.',
+          'Switches between panels of related content, built on the React Aria `Tabs`, `TabList`, `Tab` and `TabPanel`. Arrow keys move between tabs, and each tab is linked to its panel for screen readers. Give the `TabList` an `aria-label`. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="tabs"]` to override it.',
       },
     },
   },

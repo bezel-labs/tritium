@@ -1,6 +1,6 @@
 # Tritium
 
-A React component library built on React Aria Components, plain CSS and [Bezel](https://bezel.new) design tokens. This repository holds the library, its Storybook and its docs site.
+A React component library built on React Aria Components, CSS Modules and [Bezel](https://bezel.new) design tokens. This repository holds the library, its Storybook and its docs site.
 
 The npm package is [`@bezel-labs/tritium`](packages/tritium); its [README](packages/tritium/README.md) covers installing and using it.
 
@@ -12,7 +12,7 @@ The npm package is [`@bezel-labs/tritium`](packages/tritium); its [README](packa
 | `apps/storybook` | Storybook: the Foundations token pages and every component's stories, which also run as tests |
 | `apps/site` | The Next.js docs site: landing page, Foundations, and a page per component that renders its stories live |
 
-The site uses the library's built `dist`, the same files npm users get. Storybook uses the library source, for fast reloads and prop tables.
+Both apps use the library source: Storybook through a Vite alias, and the site through Next.js `transpilePackages`. Their bundlers compile each component's CSS Module, the same way an app that installs a component's source does.
 
 ## Development
 
@@ -23,12 +23,12 @@ npm install
 npm run dev
 ```
 
-`npm run dev` builds the library, then runs it in watch mode alongside Storybook on http://localhost:6006 and the site on http://localhost:3000.
+`npm run dev` generates the design tokens, then runs Storybook on http://localhost:6006 and the site on http://localhost:3000.
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Library watch build, Storybook and the site |
-| `npm run build` | Build the library, a static Storybook and the site |
+| `npm run dev` | Storybook and the site |
+| `npm run build` | Generate the tokens, then build a static Storybook and the site |
 | `npm run lint` | ESLint in every workspace |
 | `npm run typecheck` | TypeScript in every workspace |
 | `npm test` | Run the stories as tests in headless Chromium (first run `npx playwright install chromium`) |
@@ -47,7 +47,7 @@ Netlify runs `npm run build` and copies the static Storybook into `apps/site/out
 
 ## Releases
 
-semantic-release publishes `packages/tritium` from `main`. It reads every commit in the repository, so use `docs:` or `chore(site):` for changes that only touch the apps.
+`packages/tritium` is marked `private`, so it is no longer published to npm; components will be distributed through a shadcn registry instead. Existing versions of `@bezel-labs/tritium` stay on npm.
 
 ## License
 

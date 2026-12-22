@@ -1,3 +1,5 @@
+'use client';
+
 import type { ComponentProps } from 'react';
 import {
   Tooltip,
@@ -5,8 +7,9 @@ import {
   composeRenderProps,
   type TooltipTriggerComponentProps,
 } from 'react-aria-components';
-import '../_shared/popover.css';
-import './hover-card.css';
+import { cx } from '../_shared/cx';
+import popover from '../_shared/popover.module.css';
+import styles from './hover-card.module.css';
 
 /**
  * Wraps the trigger and the `HoverCardContent`. The trigger must be focusable, such as a `Link` or
@@ -21,11 +24,10 @@ export type HoverCardContentProps = ComponentProps<typeof Tooltip>;
 export function HoverCardContent({ className, offset = 8, ...props }: HoverCardContentProps) {
   return (
     <Tooltip
+      data-slot="hover-card"
       {...props}
       offset={offset}
-      className={composeRenderProps(className, (className) =>
-        className ? `tritium-popover tritium-hover-card ${className}` : 'tritium-popover tritium-hover-card',
-      )}
+      className={composeRenderProps(className, (className) => cx(popover.root, styles.root, className))}
     />
   );
 }

@@ -1,0 +1,154 @@
+.root {
+  display: inline-flex;
+  color: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
+  font-size: var(--typography-sm-font-size, 0.875rem);
+  line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
+  letter-spacing: var(--typography-sm-letter-spacing, 0em);
+}
+
+:global(.dark) .root {
+  color-scheme: dark;
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  gap: var(--size-1, 4px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link,
+.trigger {
+  --tritium-navigation-menu-bg: transparent;
+  --tritium-navigation-menu-fg: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-1, 4px);
+  min-height: var(--size-9, 36px);
+  padding: var(--size-0, 0px) var(--size-4, 16px);
+  border: 0;
+  border-radius: var(--radius-md, 8px);
+  outline: none;
+  background: var(--tritium-navigation-menu-bg);
+  color: var(--tritium-navigation-menu-fg);
+  font: inherit;
+  font-weight: var(--font-weight-semi-bold, 600);
+  letter-spacing: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.link[data-hovered],
+.link[data-active],
+.trigger[data-hovered],
+.trigger[aria-expanded='true'] {
+  --tritium-navigation-menu-bg: var(--accent, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
+  --tritium-navigation-menu-fg: var(--accent-foreground, light-dark(oklch(0.205 0 0), oklch(0.985 0 0)));
+}
+
+.link[data-focus-visible],
+.trigger[data-focus-visible] {
+  outline: var(--focus-ring-width, 2px) solid var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  outline-offset: calc(-1 * var(--border-2, 2px));
+}
+
+.link[data-disabled] {
+  opacity: var(--opacity-disabled, 0.5);
+  cursor: not-allowed;
+}
+
+.chevron {
+  width: 1em;
+  height: 1em;
+  color: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  transition-property: rotate;
+  transition-duration: var(--duration-fast, 150ms);
+  transition-timing-function: cubic-bezier(var(--ease-default, 0.25, 0.1, 0.25, 1));
+}
+
+.trigger[aria-expanded='true'] .chevron {
+  rotate: 180deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition-property: none;
+  }
+}
+
+/* The shared panel (_shared/popover.module.css) caps its width at --size-96 and pads the dialog;
+   the panel below sets its own width and padding. The doubled class outranks the shared one
+   regardless of stylesheet order. */
+.popover.popover {
+  --tritium-overlay-duration: var(--duration-instant, 80ms); /* closes quickly once the pointer leaves */
+
+  min-width: 0;
+  max-width: none;
+}
+
+.popover > [data-slot='popover-dialog'] {
+  padding: var(--size-0, 0px);
+  outline: none;
+}
+
+/* An invisible strip over the gap between the button and the panel, so crossing it counts as
+   hovering the panel and the panel can close the moment the pointer truly leaves. */
+.panel::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  height: var(--size-3, 12px);
+}
+
+.popover[data-placement='top'] .panel::before {
+  top: 100%;
+  bottom: auto;
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-1, 4px);
+  width: max-content;
+  min-width: var(--size-56, 224px);
+  max-width: min(var(--size-96, 384px), 90vw);
+  padding: var(--size-2, 8px);
+}
+
+/* Inside a panel the links stack and use the full width. */
+.panel .link {
+  align-items: flex-start;
+  width: 100%;
+  min-height: 0;
+  padding: var(--size-2, 8px) var(--size-3, 12px);
+  font-weight: var(--font-weight-regular, 400);
+  white-space: normal;
+}
+
+.card {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--size-1, 4px);
+}
+
+.cardTitle {
+  font-weight: var(--font-weight-semi-bold, 600);
+}
+
+.cardDescription {
+  color: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  font-size: var(--typography-xs-font-size, 0.75rem);
+  line-height: var(--typography-xs-line-height, calc(1 / 0.75));
+}
+
+.link[data-hovered] .cardDescription {
+  color: inherit;
+}

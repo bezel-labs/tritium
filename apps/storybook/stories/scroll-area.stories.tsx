@@ -15,7 +15,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A region that scrolls its content with a slim, themed scrollbar. It uses the browser\'s native scrolling, so touch, wheel and keyboard behave as expected, and it is focusable so keyboard users can scroll with the arrow keys. Set a height (or width) on it. Styling comes from Bezel CSS variables, and the stable `tritium-scroll-area` class is available for overrides.',
+          'A region that scrolls its content with a slim, themed scrollbar. It uses the browser\'s native scrolling, so touch, wheel and keyboard behave as expected, and it is focusable so keyboard users can scroll with the arrow keys. Set a height (or width) on it. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="scroll-area"]` to override it.',
       },
     },
   },
@@ -28,11 +28,11 @@ export const Default: Story = {
   render: (args) => (
     <ScrollArea
       {...args}
-      style={{ width: 240, height: 200, border: '1px solid var(--border)', borderRadius: 8 }}
+      style={{ width: 240, height: 200, border: '1px solid var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)))', borderRadius: 8 }}
     >
       <div style={{ padding: 16 }}>
         {tags.map((tag) => (
-          <div key={tag} style={{ padding: '6px 0', borderBottom: '1px solid var(--border)' }}>
+          <div key={tag} style={{ padding: '6px 0', borderBottom: '1px solid var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)))' }}>
             {tag}
           </div>
         ))}
@@ -46,13 +46,13 @@ export const Horizontal: Story = {
   render: (args) => (
     <ScrollArea
       {...args}
-      style={{ width: 320, border: '1px solid var(--border)', borderRadius: 8 }}
+      style={{ width: 320, border: '1px solid var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)))', borderRadius: 8 }}
     >
       <div style={{ display: 'flex', gap: 12, padding: 16, width: 'max-content' }}>
         {Array.from({ length: 12 }, (_, index) => (
           <div
             key={index}
-            style={{ width: 96, height: 96, borderRadius: 8, background: 'var(--muted)' }}
+            style={{ width: 96, height: 96, borderRadius: 8, background: 'var(--muted, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)))' }}
           />
         ))}
       </div>

@@ -296,7 +296,7 @@ const PRINCIPLES: Principle[] = [
   },
   {
     title: 'Plain CSS, no runtime',
-    text: 'Each component ships one stylesheet with stable .tritium-* classes you can override. There is no Tailwind or CSS-in-JS to set up.',
+    text: 'Each component ships one scoped CSS Module with stable data-slot hooks you can style. It works without any tokens, and there is no Tailwind or CSS-in-JS to set up.',
     link: 'Install it',
     href: '/docs/installation',
     icon: CssIcon,

@@ -1,6 +1,9 @@
+'use client';
+
 import type { ComponentProps } from 'react';
 import { ListBoxItem, composeRenderProps } from 'react-aria-components';
-import './list-box.css';
+import { cx } from './cx';
+import listBox from './list-box.module.css';
 
 export type OptionProps = ComponentProps<typeof ListBoxItem>;
 
@@ -11,19 +14,19 @@ export type OptionProps = ComponentProps<typeof ListBoxItem>;
 export function Option({ className, children, textValue, ...props }: OptionProps) {
   return (
     <ListBoxItem
+      data-slot="list-box-item"
       {...props}
       textValue={
         textValue ?? (typeof children === 'string' || typeof children === 'number' ? String(children) : undefined)
       }
-      className={composeRenderProps(className, (className) =>
-        className ? `tritium-list-box__item ${className}` : 'tritium-list-box__item',
-      )}
+      className={composeRenderProps(className, (className) => cx(listBox.item, className))}
       children={composeRenderProps(children, (children, { isSelected }) => (
         <>
-          <span className="tritium-list-box__item-text">{children}</span>
+          <span data-slot="list-box-item-text" className={listBox.itemText}>{children}</span>
           {isSelected && (
             <svg
-              className="tritium-list-box__item-check"
+              data-slot="list-box-item-check"
+              className={listBox.itemCheck}
               viewBox="0 0 16 16"
               fill="none"
               stroke="currentColor"

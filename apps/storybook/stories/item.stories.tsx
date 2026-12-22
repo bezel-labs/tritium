@@ -29,7 +29,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A flexible row that pairs content with optional media and actions, for list entries, settings and notices. Compose it from `ItemMedia`, `ItemContent` (with `ItemTitle` and `ItemDescription`) and `ItemActions`. Styling comes from Bezel CSS variables, and the stable `tritium-item` class is available for overrides.',
+          'A flexible row that pairs content with optional media and actions, for list entries, settings and notices. Compose it from `ItemMedia`, `ItemContent` (with `ItemTitle` and `ItemDescription`) and `ItemActions`. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="item"]` to override it.',
       },
     },
   },

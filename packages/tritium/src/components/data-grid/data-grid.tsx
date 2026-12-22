@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useMemo, type ReactNode } from 'react';
 import {
   columnSizingFeature,
@@ -42,7 +44,7 @@ import {
   TableRow,
   type TableProps,
 } from '../table/table';
-import './data-grid.css';
+import styles from './data-grid.module.css';
 
 // Stable, module-level registry: TanStack recomputes row models when this changes identity.
 const features = tableFeatures({
@@ -226,12 +228,12 @@ export function DataGrid<TData extends RowData>({
   const pageCount = table.getPageCount();
 
   return (
-    <div className="tritium-data-grid">
+    <div data-slot="data-grid" className={styles.root}>
       {hasToolbar && (
-        <div className="tritium-data-grid__toolbar">
+        <div data-slot="data-grid-toolbar" className={styles.toolbar}>
           {enableGlobalFilter && (
             <Input
-              className="tritium-data-grid__search"
+              className={styles.search}
               type="search"
               aria-label="Search"
               placeholder="Search…"
@@ -319,14 +321,14 @@ export function DataGrid<TData extends RowData>({
       </Table>
 
       {(enablePagination || enableRowSelection) && (
-        <div className="tritium-data-grid__footer">
-          <div className="tritium-data-grid__summary" aria-live="polite">
+        <div data-slot="data-grid-footer" className={styles.footer}>
+          <div data-slot="data-grid-summary" aria-live="polite">
             {enableRowSelection &&
               `${selectedCount} of ${filteredRows.length} row${filteredRows.length === 1 ? '' : 's'} selected`}
           </div>
           {enablePagination && (
-            <div className="tritium-data-grid__pager">
-              <label className="tritium-data-grid__page-size">
+            <div data-slot="data-grid-pager" className={styles.pager}>
+              <label data-slot="data-grid-page-size" className={styles.pageSize}>
                 Rows per page
                 <NativeSelect
                   size="sm"

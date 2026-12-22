@@ -29,7 +29,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A text input with a filterable list of suggestions, built on the React Aria `ComboBox`. Typing filters the list, arrow keys move through it and Enter picks an option. It reuses InputGroup for the field and the shared list styles from Select. Add options with `ComboboxItem`. Styling comes from Bezel CSS variables, and the stable `tritium-combobox` class is available for overrides.',
+          'A text input with a filterable list of suggestions, built on the React Aria `ComboBox`. Typing filters the list, arrow keys move through it and Enter picks an option. It reuses InputGroup for the field and the shared list styles from Select. Add options with `ComboboxItem`. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="combobox"]` to override it.',
       },
     },
   },

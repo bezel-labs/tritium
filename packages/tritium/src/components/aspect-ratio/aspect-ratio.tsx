@@ -1,5 +1,8 @@
+'use client';
+
 import type { ComponentProps } from 'react';
-import './aspect-ratio.css';
+import { cx } from '../_shared/cx';
+import styles from './aspect-ratio.module.css';
 
 export type AspectRatioProps = ComponentProps<'div'> & {
   /** Width divided by height, for example `16 / 9`. Defaults to 1 (square). */
@@ -9,8 +12,9 @@ export type AspectRatioProps = ComponentProps<'div'> & {
 export function AspectRatio({ className, style, ratio = 1, ...props }: AspectRatioProps) {
   return (
     <div
+      data-slot="aspect-ratio"
       {...props}
-      className={className ? `tritium-aspect-ratio ${className}` : 'tritium-aspect-ratio'}
+      className={cx(styles.root, className)}
       style={{ aspectRatio: ratio, ...style }}
     />
   );

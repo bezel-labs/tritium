@@ -92,8 +92,8 @@ export type { InputGroupAddonProps, InputGroupProps } from './components/input-g
 export { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from './components/item/item';
 export type { ItemMediaProps, ItemProps, ItemSize, ItemVariant } from './components/item/item';
 
-export { Kbd } from './components/kbd/kbd';
-export type { KbdProps } from './components/kbd/kbd';
+export { Kbd, KbdGroup } from './components/kbd/kbd';
+export type { KbdGroupProps, KbdProps } from './components/kbd/kbd';
 
 export { Label } from './components/label/label';
 export type { LabelProps } from './components/label/label';

@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A row of menus for an application, built on the React Aria `Toolbar` and `Menu`. Left and Right move between the buttons; while a menu is open, hovering another button or pressing Left or Right switches to it. Items are the same `MenuItem`, `MenuSection` and `MenuSeparator` as `DropdownMenu`. Note that it is announced as a toolbar of menu buttons, not as an ARIA `menubar`. Styling comes from Bezel CSS variables, and the stable `tritium-menubar` class is available for overrides.',
+          'A row of menus for an application, built on the React Aria `Toolbar` and `Menu`. Left and Right move between the buttons; while a menu is open, hovering another button or pressing Left or Right switches to it. Items are the same `MenuItem`, `MenuSection` and `MenuSeparator` as `DropdownMenu`. Note that it is announced as a toolbar of menu buttons, not as an ARIA `menubar`. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="menubar"]` to override it.',
       },
     },
   },

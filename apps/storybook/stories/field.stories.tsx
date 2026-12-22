@@ -22,7 +22,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Layout building blocks for forms: `Field` arranges a control with its label, description and error; `FieldGroup` spaces several fields; `FieldSet` and `FieldLegend` group related fields semantically. For a ready-made labeled input, use TextField instead. Styling comes from Bezel CSS variables, and the stable `tritium-field` class is available for overrides.',
+          'Layout building blocks for forms: `Field` arranges a control with its label, description and error; `FieldGroup` spaces several fields; `FieldSet` and `FieldLegend` group related fields semantically. For a ready-made labeled input, use TextField instead. Styling comes from Bezel CSS variables, with neutral defaults when they are missing. Target `[data-slot="field"]` to override it.',
       },
     },
   },

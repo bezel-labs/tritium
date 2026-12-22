@@ -226,8 +226,10 @@ pre {
 
 /* The Tritium logo: the mark and the outlined wordmark at one height, spaced as in the logo pack
    (21 units between them at a height of 88). */
+/* 20px: the new pack's letters fill 83% of the logo height (the old pack's filled 61%), so this
+   keeps the wordmark the size it was at 28px. */
 .site-logo {
-  --site-logo-height: var(--size-7);
+  --site-logo-height: var(--size-5);
 
   display: inline-flex;
   align-items: center;

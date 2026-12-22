@@ -15,7 +15,8 @@ const config: StorybookConfig = {
     "@storybook/addon-mcp",
   ],
   framework: "@storybook/react-vite",
-  // public/favicon.svg is the Tritium t mark (same file as the docs site), which Storybook uses as its tab icon.
+  // public/ holds the Tritium logo pack files: favicon.svg (the tab icon, same as the docs site)
+  // and the logos the sidebar shows (manager.ts).
   staticDirs: ["../public"],
   typescript: {
     reactDocgen: "react-docgen-typescript",

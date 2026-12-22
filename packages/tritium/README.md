@@ -8,28 +8,35 @@ Browse the docs and live components at https://tritium.bezel.new.
 
 ## Using Tritium in an app
 
-### Install
+Tritium components install with the [shadcn CLI](https://ui.shadcn.com/docs/cli) as source in your app, each in its own folder with its CSS Module. You need React 19 and a bundler that supports CSS Modules, which Vite and Next.js do. You don't need Tailwind, Bezel or any other Bezel package. The [installation guide](https://tritium.bezel.new/docs/installation) covers every step.
 
-```sh
-npm install @bezel-labs/tritium react-aria-components @internationalized/date
+Moving off the old `@bezel-labs/tritium` npm package? See the [migration guide](https://tritium.bezel.new/docs/migration).
+
+### Add the registry
+
+Add Tritium's registry to your app's `components.json` (run `npx shadcn@latest init` first if you don't have one):
+
+```json
+{
+  "registries": {
+    "@tritium": "https://tritium.bezel.new/r/{name}.json"
+  }
+}
 ```
 
-Tritium needs React 19. `react`, `react-dom`, `react-aria-components` and `@internationalized/date` are peer dependencies, so your app installs them and everything shares one copy. Your bundler must handle CSS imports from packages, which Vite and Next.js do.
+### Add components
 
-### Load the design tokens
+```sh
+npx shadcn@latest add @tritium/button @tritium/text-field
+```
 
-Tritium components read their colors, typography, spacing and other values from CSS variables. Without any of them, components still render in a neutral black, white and gray theme like shadcn/ui's. Themes, dark mode included, come from your Bezel contexts. To apply a design, import one file of variables near your app's root:
-
-- **Tritium's own tokens:** `import '@bezel-labs/tritium/variables.css';`
-- **Your own tokens:** if your app uses [Bezel Kit](https://www.npmjs.com/package/@bezel-labs/bezel-kit), import its generated `variables.css` instead (by default `src/bezel/variables.css`). The variable names must match the ones in Tritium's [`design-tokens.json`](design-tokens.json), so start your app's tokens from that file. A variable your app doesn't define falls back to the neutral default.
-
-Import one of the two, not both.
+The CLI also adds the Tritium components they build on, the shared helpers, and their npm dependencies such as `react-aria-components`. `@tritium/all` adds every component.
 
 ### Use components
 
 ```tsx
-import '@bezel-labs/tritium/variables.css';
-import { Button, TextField } from '@bezel-labs/tritium';
+import { Button } from '@/components/tritium/button/button';
+import { TextField } from '@/components/tritium/text-field/text-field';
 
 export function SignUp() {
   return (
@@ -41,15 +48,23 @@ export function SignUp() {
 }
 ```
 
-Each component brings its own CSS Module, and your bundler includes only the components you import.
+### Theme components
+
+Components read their colors, typography, spacing and other values from CSS variables, each with a neutral default like shadcn/ui's, so they render in black, white and gray with nothing else set up. To apply a design, define the variables:
+
+- **Your own CSS:** set any variable, such as `--primary` or `--radius-md`, in your app's CSS. The installation guide lists every variable and its default.
+- **Your Bezel tokens:** if your app uses [Bezel Kit](https://www.npmjs.com/package/@bezel-labs/bezel-kit), import the `variables.css` it generates (by default `src/bezel/variables.css`). Its variable names match the ones in Tritium's [`design-tokens.json`](design-tokens.json).
+- **Tritium's own tokens:** `npx shadcn@latest add @tritium/tokens`, then import `components/tritium/bezel/variables.css` once near your app's root.
+
+Use one source of tokens, not two.
 
 ### Customize components
 
-Class names are scoped to each component, so they never collide with your app's styles and aren't meant to be targeted directly. To style a component:
+The source is in your app, so you can edit a component's `.tsx` or CSS Module directly. Class names are scoped to each component, so they never collide with your app's styles and aren't meant to be targeted directly. To style a component without editing it:
 
 - **`className`:** every component merges the classes you pass with its own.
 - **`data-slot`:** each component and its parts carry a stable attribute, such as `data-slot="button"` or `data-slot="dialog"`, with visual options in `data-variant` and `data-size`. Select these from your own CSS, for example `[data-slot='button'][data-variant='outline']`.
-- **`--tritium-*` variables:** some components read local variables you can set, such as `--tritium-sidebar-width`.
+- **`--tritium-*` variables:** some components read local variables, such as `--tritium-sidebar-width`. Most are set by the component's own CSS, so set yours with a selector more specific than one class (for example `.app [data-slot='sidebar']`) or in the `style` prop. The installation guide lists them.
 
 Hover and pressed states show the background at `--opacity-hover` (0.9) and `--opacity-pressed` (0.8), so a theme needs no separate hover colors.
 

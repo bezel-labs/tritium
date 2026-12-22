@@ -14,7 +14,7 @@ const BUILT_FROM = [
   },
   {
     term: 'Plain CSS',
-    text: 'One file per component, imported by the component itself. Your bundler only loads the CSS of the components you use.',
+    text: 'One CSS Module per component, installed next to it with the shadcn CLI. No Tailwind, and the source is yours to edit.',
     icon: CssIcon,
     tone: 'secondary',
   },
@@ -68,7 +68,7 @@ export default function IntroductionPage() {
       <h2 id="next-steps">Next steps</h2>
       <NextSteps
         steps={[
-          { href: '/docs/installation', title: 'Installation', text: 'Add the package, load the tokens, render a component.' },
+          { href: '/docs/installation', title: 'Installation', text: 'Add components with the shadcn CLI and theme them with CSS variables.' },
           { href: '/foundations/colors', title: 'Foundations', text: 'The colors, type, spacing and radii your Bezel tokens define.' },
           { href: '/components/accordion', title: 'Components', text: 'Every component, live, with its examples and code.' },
         ]}

@@ -165,7 +165,7 @@ components:
 
 The site is the library running on its own tokens. Every card, toggle, badge and meter a visitor sees is a working `@bezel-labs/tritium` component wired to Bezel CSS variables, so flipping the context in the header (or in the hero's Context card) re-dresses the whole page at once. The composition takes its layout and feel from astryx.atmeta.com as inspiration only; nothing is imported from it. Components, code, assets and copy are all Tritium's own.
 
-The ground is a quiet, violet-tinted neutral that reads as paper in the default context and as midnight in dark. Depth comes from stepping tones, not from lines or shadows: the page ground, a raised `surface-subtle` sheet with very round top corners, and `muted` panels inside it. Saturation is rationed. The Bezel brand gradient appears as a masked atmospheric plate under the hero cards and the closing panel (the hero plate is the pixel raster, inset 40% from the top), and once as type in the giant "Tritium" wordmark. Everything else is ink on neutral, with the semantic colors shown as specimens.
+The ground is a quiet, violet-tinted neutral that reads as paper in the default context and as midnight in dark. Depth comes from stepping tones, not from lines or shadows: the page ground, a raised `surface-subtle` sheet with very round top corners, and `muted` panels inside it. Saturation is rationed. The Bezel brand gradient appears as a masked atmospheric plate under the hero cards and the closing panel (the hero plate is the pixel raster, inset 40% from the top), and once inside the giant Tritium wordmark, which masks it. Everything else is ink on neutral, with the semantic colors shown as specimens.
 
 Density is relaxed on the landing (generous 64 to 96px section padding, a 76rem max width) and reading-first in the docs (a 46rem column, a muted lead, a sticky "On this page" rail).
 
@@ -181,7 +181,7 @@ Density is relaxed on the landing (generous 64 to 96px section padding, a 76rem 
 A cool, faintly violet neutral system carrying one electric blue and two acid greens that appear mostly as live component specimens.
 
 ### Primary
-- **Electric Violet** (`primary`, #7C3AED since Bezel revision 24): the library's primary. On the site itself it is used sparingly: the Tritium favicons, the agent-card chat bubble, the primary-toned principle icon tile, `accent-color` and the text caret. Its heaviest use is inside showcased Tritium components (default Button, Badge), where it belongs to the component, not the page.
+- **Electric Violet** (`primary`, #7C3AED since Bezel revision 24): the library's primary. On the site itself it is used sparingly: the agent-card chat bubble, the primary-toned principle icon tile, `accent-color` and the text caret. Its heaviest use is inside showcased Tritium components (default Button, Badge), where it belongs to the component, not the page.
 - **Primary Foreground** (`primary-foreground`): text and icons on a `primary` fill. **Known token issue:** since Bezel revision 24 (`primary` moved to Electric Violet 500) this pair measures 5.5:1 in the default context but 3.5:1 in the dark context, below WCAG AA for text (the hero Contrast card reports it live). The dark fix is pending a Bezel token change; it is a defect, not an accepted value. Don't set new small text on a `primary` fill until it lands.
 
 ### Secondary
@@ -367,4 +367,9 @@ The four hero cards rise 32px from 0.97 scale and a 6px blur to rest over 1.1s o
 
 ## Logo
 
-The Tritium mark is a lowercase t drawn in the Bezel b's construction: 200-unit blocks on the b's 1000x1200 grid (stem, a bar crossing both sides at the b's bar height, a foot), 88-unit rounded outer corners (softer than the b's 64), square inner corners, and the b's bowl curve mirrored as the hook. The empty square right of the stem echoes the b's counter. In the UI it is `TritiumMark` (`components/icons.tsx`, `currentColor`, coloured `--foreground` to match the wordmark, 20px tall) beside the "Tritium" wordmark in Montserrat 600. Favicons: `public/favicon.svg` (#7C3AED, the literal `--primary` value, since favicons can't read CSS variables), `favicon.ico` (16/32/48), and `apple-touch-icon.png` (white mark on a #7C3AED tile). If `--primary` changes in Bezel, re-export the favicons.
+The Tritium logo comes from the Tritium logo pack: a square-frame mark (a T inside a rounded square) beside the "Tritium" wordmark, set in Space Grotesk Bold and converted to outlines, so no font is needed. Use only these files; earlier marks are retired.
+
+- **In the UI:** `TritiumMark` and `TritiumWordmark` (`components/icons.tsx`) are the pack's `currentColor` SVGs, coloured `--foreground`. The header and footer set both at one height (`--site-logo-height`, 28px), spaced as in the pack's horizontal logo (29 units at a height of 120). On narrow screens the header shows the mark alone.
+- **Hero:** the giant wordmark is `public/brand/tritium-wordmark-black.svg` used as a CSS mask over the Bezel gradient, the one place the logo takes the gradient.
+- **Files:** `public/brand/` holds the black and white logo, mark and wordmark SVGs and the 1200x630 share image (`openGraph` and `twitter` in `app/layout.tsx`). `public/` holds the pack's favicons (`favicon.svg`, `favicon.ico` at 16/32/48, `apple-touch-icon.png`, `android-chrome-192/512.png`) and `site.webmanifest`, all white on black. Storybook uses the same `favicon.svg`, and its sidebar shows `tritium-logo-black.svg` or `tritium-logo-white.svg` (`apps/storybook/public`, `.storybook/manager.ts`).
+- To change the logo, replace these files from a new pack export rather than editing paths by hand.

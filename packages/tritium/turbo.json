@@ -3,7 +3,8 @@
   "extends": ["//"],
   "tasks": {
     "build": {
-      "outputs": ["src/bezel/**"]
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/apps/storybook/stories/**"],
+      "outputs": ["src/bezel/**", "dist/**"]
     }
   }
 }

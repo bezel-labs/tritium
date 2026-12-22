@@ -18,13 +18,27 @@ export type StorySource = {
   code: string;
 };
 
+/** One name a story file imports, from Tritium or any other module except Storybook's. */
+export type ImportBinding = {
+  /** The module the story imports it from, e.g. `@bezel-labs/tritium` or `react`. */
+  module: string;
+  /** The name the story uses. */
+  local: string;
+  /** The exported name, or `default` / `*` for default and namespace imports. */
+  imported: string;
+  typeOnly: boolean;
+};
+
 export type StoryFileSource = {
   title: string;
   description?: string;
-  /** Tritium exports the stories import, for the Usage snippet. */
-  imports: string[];
+  /** Every import the story file makes, so a snippet can carry the ones its code uses. */
+  bindings: ImportBinding[];
   stories: StorySource[];
 };
+
+/** Imports that only exist for Storybook itself and never belong in a snippet. */
+const STORYBOOK_MODULE = /^(@storybook\/|storybook($|\/))/;
 
 // next build and next dev run from apps/site; the stories live in the sibling Storybook app.
 const storiesDir = path.join(process.cwd(), '../storybook/stories');
@@ -37,13 +51,28 @@ export async function readStorySource(slug: string): Promise<StoryFileSource> {
 
   let meta: ts.ObjectLiteralExpression | undefined;
   const storyNodes: { exportName: string; object: ts.ObjectLiteralExpression }[] = [];
-  const imports: string[] = [];
+  const bindings: ImportBinding[] = [];
 
   for (const statement of sf.statements) {
-    if (ts.isImportDeclaration(statement) && src(statement.moduleSpecifier).slice(1, -1) === '@bezel-labs/tritium') {
-      const named = statement.importClause?.namedBindings;
-      if (named && ts.isNamedImports(named)) {
-        for (const el of named.elements) if (!el.isTypeOnly && !statement.importClause?.isTypeOnly) imports.push(el.name.text);
+    if (ts.isImportDeclaration(statement) && ts.isStringLiteral(statement.moduleSpecifier)) {
+      const module = statement.moduleSpecifier.text;
+      const clause = statement.importClause;
+      if (clause && !STORYBOOK_MODULE.test(module)) {
+        const typeOnly = clause.isTypeOnly;
+        if (clause.name) bindings.push({ module, local: clause.name.text, imported: 'default', typeOnly });
+        const named = clause.namedBindings;
+        if (named && ts.isNamespaceImport(named)) {
+          bindings.push({ module, local: named.name.text, imported: '*', typeOnly });
+        } else if (named) {
+          for (const el of named.elements) {
+            bindings.push({
+              module,
+              local: el.name.text,
+              imported: (el.propertyName ?? el.name).text,
+              typeOnly: typeOnly || el.isTypeOnly,
+            });
+          }
+        }
       }
     }
     if (!ts.isVariableStatement(statement)) continue;
@@ -114,7 +143,7 @@ export async function readStorySource(slug: string): Promise<StoryFileSource> {
   return {
     title,
     description: stringValue(path_(metaProps.get('parameters'), ['docs', 'description', 'component'])),
-    imports,
+    bindings,
     stories,
   };
 }

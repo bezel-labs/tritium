@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 100 1000 1000" role="img" aria-label="Tritium">
-<!-- The Tritium mark: a lowercase t drawn in the Bezel b's construction, on the b's 1000x1200
-     grid with 200-unit blocks, 88-unit rounded outer corners, square inner corners, and the b's
-     bowl curve mirrored as the hook. Fill: --primary (#7C3AED). -->
-<g fill="#7C3AED">
-<path d="M400 288A88 88 0 0 1 488 200H512A88 88 0 0 1 600 288V800H400V288Z"/>
-<path d="M200 488A88 88 0 0 1 288 400H712A88 88 0 0 1 800 488V512A88 88 0 0 1 712 600H288A88 88 0 0 1 200 512V488Z"/>
-<path d="M600 800V1000C489.543 1000 400 910.457 400 800H600Z"/>
-<path d="M600 800H712A88 88 0 0 1 800 888V912A88 88 0 0 1 712 1000H600V800Z"/>
-</g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 310" width="310" height="310" role="img" aria-label="Tritium"><title>Tritium</title><rect width="100%" height="100%" fill="#000000"/><g transform="translate(30 30)"><rect x="8" y="8" width="234" height="234" rx="48" fill="none" stroke="#FFFFFF" stroke-width="16"/><path d="M70 76H180V92H133V178H117V92H70Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round"/></g></svg>

@@ -65,7 +65,6 @@ export function TryTokenCard() {
       <CardContent className="try-token__controls">
         <PreviewControl name="hue" label="Primary" compact />
         <PreviewControl name="corners" label="Corners" compact />
-        <PreviewControl name="typeface" label="Type" compact />
       </CardContent>
     </Card>
   );

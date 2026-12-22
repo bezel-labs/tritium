@@ -41,6 +41,7 @@ import { AccessIcon, AgentIcon, ArrowRight, CssIcon, GitHubIcon, TokenIcon, Trit
 import { ContextCard, ContrastCard, SemanticColorsCard, TryTokenCard } from './token-cards';
 import { asStyle, previewVars, usePreview } from './token-preview';
 import { BezelSection } from './bezel-section';
+import { ProWaitlist, WaitlistSignup } from './pro-waitlist';
 
 /** The landing page. Every control on it is a Tritium component, so it is also the live example. */
 export function Landing({ componentCount }: { componentCount: number }) {
@@ -48,12 +49,12 @@ export function Landing({ componentCount }: { componentCount: number }) {
   const preview = usePreview();
   return (
     <div className="landing" style={asStyle(previewVars(preview))}>
-      <Hero />
+      <Hero componentCount={componentCount} />
       <Sheet componentCount={componentCount} />
       <BezelSection />
       <Principles />
       <Discover />
-      <ProTeaser />
+      <ProWaitlist />
       <SiteFooter />
     </div>
   );
@@ -61,11 +62,14 @@ export function Landing({ componentCount }: { componentCount: number }) {
 
 // ---------- Hero ----------
 
-function Hero() {
+/**
+ * One large rounded panel: the headline, the live component count and the two actions in the
+ * middle, live token cards on its edges, and the Bezel pixel gradient rising along its floor.
+ */
+function Hero({ componentCount }: { componentCount: number }) {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero__glow" aria-hidden="true" />
-      <div className="hero__wordmark" aria-hidden="true" />
       <div className="hero__side hero__side--start">
         <div className="hero__float" style={{ '--i': 0 } as CSSProperties}>
           <SemanticColorsCard />
@@ -81,16 +85,19 @@ function Hero() {
           React components that wear
           <strong> your design tokens</strong>
         </h1>
+        <p className="hero__lead">
+          {componentCount} components on React Aria and your Bezel tokens. Add them with the shadcn CLI.
+        </p>
         <div className="hero__actions">
           <Pill href="/docs/introduction" solid>
             Get started
           </Pill>
           <Pill href="/components/accordion">Browse components</Pill>
         </div>
-        <p className="hero__meta">
-          Early access, 0.1 · Built on <a href="https://react-aria.adobe.com/">React Aria</a> and{' '}
-          <a href="https://bezel.new">Bezel</a> tokens
-        </p>
+        <div className="hero__waitlist">
+          <p className="hero__waitlist-label">Get an email when new components ship.</p>
+          <WaitlistSignup />
+        </div>
       </div>
 
       <div className="hero__side hero__side--end">
@@ -409,37 +416,12 @@ function Discover() {
   );
 }
 
-// ---------- Tritium Pro ----------
-
-/** Points to the Tritium Pro pages (/pro), which run as their own app on this domain. */
-function ProTeaser() {
-  return (
-    <section className="discover discover--single" aria-labelledby="pro-title">
-      <div className="discover__copy">
-        <p className="discover__eyebrow">Tritium Pro · Coming soon</p>
-        <h2 id="pro-title">More components and complete page blocks</h2>
-        <p>
-          Pro adds a larger set of components and ready-made blocks, built the same way as this
-          library and installed the same way. Join the waitlist to hear when it opens.
-        </p>
-        <div className="hero__actions">
-          <Pill href="/pro/pricing#waitlist" solid>
-            Join the waitlist
-          </Pill>
-          <Pill href="/pro/pricing">See plans</Pill>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 // ---------- Footer ----------
 
 const FOOTER_LINKS = [
   { href: '/docs/introduction', label: 'Docs' },
   { href: '/foundations/colors', label: 'Foundations' },
   { href: '/components/accordion', label: 'Components' },
-  { href: '/pro/pricing', label: 'Pricing' },
   { href: '/docs/code-of-conduct', label: 'Code of conduct' },
   { href: 'https://bezel.new', label: 'Bezel' },
   { href: '/docs/installation', label: 'Install' },

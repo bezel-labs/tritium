@@ -163,9 +163,9 @@ components:
 
 **Creative North Star: "The Living Specimen"**
 
-The site is the library running on its own tokens. Every card, toggle, badge and meter a visitor sees is a working `@bezel-labs/tritium` component wired to Bezel CSS variables, so flipping the context in the header (or in the hero's Context card) re-dresses the whole page at once. The composition takes its layout and feel from astryx.atmeta.com as inspiration only; nothing is imported from it. Components, code, assets and copy are all Tritium's own.
+The site is the library running on its own tokens. Every card, toggle, badge and meter a visitor sees is a working `@bezel-labs/tritium` component wired to Bezel CSS variables, so flipping the context in the header (or in the hero's Context card) re-dresses the whole page at once. The composition takes its layout and feel from astryx.atmeta.com, and the landing hero and waitlist panels from uiarc.dev, as inspiration only; nothing is imported from either. Components, code, assets and copy are all Tritium's own.
 
-The ground is a quiet, violet-tinted neutral that reads as paper in the default context and as midnight in dark. Depth comes from stepping tones, not from lines or shadows: the page ground, a raised `surface-subtle` sheet with very round top corners, and `muted` panels inside it. Saturation is rationed. The Bezel brand gradient appears as a masked atmospheric plate under the hero cards and the closing panel (the hero plate is the pixel raster, inset 40% from the top), and once inside the giant Tritium wordmark, which masks it. Everything else is ink on neutral, with the semantic colors shown as specimens.
+The ground is a quiet, violet-tinted neutral that reads as paper in the default context and as midnight in dark. Depth comes from stepping tones, not from lines or shadows: the page ground, a raised `surface-subtle` sheet with very round top corners, and `muted` panels inside it. Saturation is rationed. The Bezel brand gradient appears only as masked atmospheric plates: the pixel raster rising along the hero panel's floor (from 45% down, fading upward) and the closing panel's glow. Everything else is ink on neutral, with the semantic colors shown as specimens.
 
 Density is relaxed on the landing (generous 64 to 96px section padding, a 76rem max width) and reading-first in the docs (a 46rem column, a muted lead, a sticky "On this page" rail).
 
@@ -207,7 +207,7 @@ Code highlighting maps the Shiki css-variables theme onto the Bezel palette ramp
 ### Named Rules
 **The Token-Only Rule.** Every color, size, radius, weight, duration and easing is a Bezel variable from `@bezel-labs/tritium/variables.css`. Site-local custom properties (`--site-text`, `--site-ease`, `--site-header-height`) only alias Bezel tokens. To change a value, change the token in Bezel, never the site CSS.
 
-**The Rationed Gradient Rule.** The Bezel brand gradient rasters (`public/brand/*.webp`, from the bezel.new site) appear only as masked, low-opacity atmospheric plates (hero glow at 0.55 in dark and 0.28 in light; the discover panel at 0.5) and as the hero wordmark's fill. They are never card fills, button fills or section backgrounds at full strength.
+**The Rationed Gradient Rule.** The Bezel brand gradient rasters (`public/brand/*.webp`, from the bezel.new site) appear only as masked, low-opacity atmospheric plates (hero glow at 0.55 in dark and 0.28 in light; the discover panel at 0.5). They are never card fills, button fills or section backgrounds at full strength.
 
 ## Typography
 
@@ -218,7 +218,6 @@ Code highlighting maps the Shiki css-variables theme onto the Bezel palette ramp
 **Character:** One geometric sans carrying everything, with tight negative tracking on headings and semibold (600) as the only emphasis weight; mono is reserved for code and code-block labels.
 
 ### Hierarchy
-- **Display** (600, `clamp(5rem, 15vw, 13.5rem)`, 1, -0.04em): the hero "Tritium" wordmark only, filled with the Bezel gradient and set on its own full-width row above everything else in the hero. Decorative (`aria-hidden`); the real H1 follows it.
 - **Headline Large** (600, `--text-9xl`, 1.1, -0.03em): doc page H1 and the closing panel title; drops to `--text-8xl` under 768px / 720px.
 - **Headline** (600, `--text-8xl`, 1.15 to 1.2, -0.02em): landing section titles. The hero H1 uses this size at regular (400) weight for its first line, with the second line set semibold and on its own line.
 - **Headline Small** (600, `--text-7xl`, 1.2, -0.02em): doc H2 anchors.
@@ -231,7 +230,7 @@ Code highlighting maps the Shiki css-variables theme onto the Bezel palette ramp
 ### Named Rules
 **The Shifted Scale Rule.** Bezel's `--text-*` names run small, so the site maps roles onto them deliberately: `--text-2xl` (16px) is body, `--text-3xl` is lead, `--text-4xl` is panel titles, `--text-7xl` to `--text-9xl` are headings. Never use `--text-base`/`--text-sm` assuming Tailwind-like sizes.
 
-**The One Gradient Word Rule.** Gradient-filled type is reserved for the hero wordmark (a user decision). No other heading, number or label is gradient-filled.
+**The No Gradient Type Rule.** No heading, number or label is gradient-filled. (The hero's gradient wordmark was retired when the hero became a panel.)
 
 ## Layout
 
@@ -239,19 +238,19 @@ The shell is a full-width sticky header (`--size-14`, 56px) over a row of the bo
 
 Docs pages are a centered grid of a 46rem article column and a `--size-52` (208px) TOC rail, `--size-16` gap, padded `--size-12` / `--size-8` / `--size-24`. The TOC hides under 1240px.
 
-The landing runs in four bands: the hero (a three-column grid, top-aligned, padded `--size-10` above and `--size-20` below: the wordmark spans all three columns on its own row, centered, with `--size-2` beneath it; under it both card stacks start level beside the centered headline, pill pair and meta line, hugging the edges of the main column); the raised sheet holding a 3-column bento (76rem max) whose rows stretch so panels in a row share one height; a principles row (a wider lead column plus three); and a closing "discover" panel with a fan of live cards, then the footer. Content bands cap at 76rem.
+The landing runs in five bands: the hero (one rounded `--radius-4xl` panel on `--muted`, 80rem max, inset from the main column; a three-column grid, vertically centred: the headline, a lead line with the live component count, the pill pair and the meta line in the middle, the two card stacks on the panel's edges, the right one lower); the raised sheet holding a 3-column bento (76rem max) whose rows stretch so panels in a row share one height; a principles row (a wider lead column plus three); a closing "discover" panel with a fan of live cards; and the Tritium Pro waitlist panel (the hero's `--muted` panel again: the pitch on the left, sticky beside the form, and the full sign-up form on a `--card` surface on the right; no prices), then the footer. Content bands cap at 76rem.
 
 Spacing follows the Bezel `--size-*` 4px scale. Internal gaps sit at 8 to 20px; panels pad at 32px; sections pad at 64 to 96px vertically.
 
-Breakpoints: 1280px (hero collapses to one column in the order wordmark, centre, card stacks, the stacks wrapping and centering; bento goes to 2 columns), 1240px (TOC hides), 1024px (header nav hides), 768px (menu button appears; doc padding tightens), 720px (bento and principles to 1 column; sheet goes full-bleed), 520px (header pill hides).
+Breakpoints: 1280px (hero collapses to one column in the order centre, card stacks, the stacks wrapping and centering; bento goes to 2 columns), 1240px (TOC hides), 1024px (header nav hides), 768px (menu button appears; doc padding tightens), 720px (bento and principles to 1 column; sheet goes full-bleed), 520px (header pill hides).
 
 ## Elevation & Depth
 
 Depth is tonal first. The ground, the `surface-subtle` sheet and the `muted` panels step up in tone with no shadows and no borders between them. Shadows exist in exactly one role: live Tritium cards that float over the page (the hero token cards and the fanned cards in the closing panel) cast a soft, long, `overlay`-colored drop so they read as objects lifted off the desk. Hairline borders are for reading surfaces (code blocks, preview canvases, doc rules, the TOC rail), not for containers.
 
 ### Shadow Vocabulary
-- **Float** (`box-shadow: 0 32px 64px -28px var(--overlay), 0 4px 12px -4px var(--overlay)`): hero token cards, which are borderless on a raised fill (`surface-subtle`, `muted` in dark).
-- **Fan** (`box-shadow: 0 32px 64px -24px var(--overlay)`): the rotated cards in the closing panel.
+- **Float** (`box-shadow: 0 24px 48px -28px color-mix(in oklch, var(--overlay) 22%, transparent), 0 2px 8px -4px color-mix(in oklch, var(--overlay) 14%, transparent)`): hero token cards, tilted up toward the headline (top cards 4.5°, lower cards 3.5° at 0.96 scale, set in toward the centre), which are borderless on a raised fill (`surface-subtle`, `muted` in dark).
+- **Fan** (`box-shadow: 0 24px 48px -24px color-mix(in oklch, var(--overlay) 22%, transparent)`): the rotated cards in the closing panel.
 - **Swatch hairline** (`box-shadow: inset 0 0 0 var(--border-default) var(--border)`): keeps pale swatch chips visible on light grounds.
 
 ### Named Rules
@@ -283,7 +282,7 @@ Soft, confident capsules.
 - **Panel:** `muted`, 22px corners, 32px padding, a 32px gap between copy (title, muted text, arrow link) and a live demo pinned to the bottom. Demos sit directly on the panel with no inner box or frame; the panel is the only container.
 - **Context pair:** the themes panel renders one identical Tritium mini `Card` per Bezel context (title "Invite", the context name as description, a full-width small "Send invite" button), each scoped to its context, at full panel height in an auto-fit grid with 12px gaps.
 - **Palette grid:** five equal columns of 10px-cornered tiles, one row per Bezel ramp (sky-blue, emerald-green, electric-violet, deep-orange, hot-pink, lime-green) at steps 100/300/500/700/900, filling the remaining panel height.
-- **Hero / fan cards:** real Tritium `Card` components on their own tokens, with the Float or Fan shadow. Hero cards drop the border and take a raised fill instead. They sit in two stacks that flank the headline on a centred stage (`22rem / 34–36rem / 22rem`): the left stack starts beside the headline, the right one lower, and in each a second card is tucked toward the centre, overlapping only the first card's bottom padding. Hero cards that only demonstrate (the agent card) say so: an "Example" badge and disabled controls, never a fake working input.
+- **Hero / fan cards:** real Tritium `Card` components on their own tokens, with the Float or Fan shadow. Hero cards drop the border and take a raised fill instead. They sit in two stacks that flank the headline on a centred stage inside the hero panel (`20rem / 30–36rem / 20rem`): the left stack centred on the headline, the right one lower, and in each a second card is tucked toward the centre, overlapping only the first card's bottom padding. Hero cards that only demonstrate (the agent card) say so: an "Example" badge and disabled controls, never a fake working input.
 
 ### Inputs / Fields
 Not site-styled. Inputs appear only as real Tritium components (the disabled example `InputGroup`s in the hero agent card and the bento agent panel, the live search field in the components panel, the header context switcher) and use the library's own styling. A demonstration input that does nothing is disabled and labelled as an example.

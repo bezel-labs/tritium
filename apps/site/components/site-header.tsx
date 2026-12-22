@@ -11,7 +11,6 @@ const LINKS = [
   { href: '/docs/introduction', label: 'Docs', match: '/docs' },
   { href: '/foundations/colors', label: 'Foundations', match: '/foundations' },
   { href: '/components/accordion', label: 'Components', match: '/components' },
-  { href: '/pro/pricing', label: 'Pricing', match: '/pro' },
 ];
 
 export function SiteHeader() {
@@ -27,7 +26,7 @@ export function SiteHeader() {
       </div>
       <nav aria-label="Main" className="site-header__nav">
         {LINKS.map(({ href, label, match }) => {
-          const current = pathname.startsWith(match);
+          const current = match !== null && pathname.startsWith(match);
           return (
             <AriaLink key={href} href={href} className="site-nav-link" aria-current={current ? 'page' : undefined}>
               {label}

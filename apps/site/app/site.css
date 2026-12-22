@@ -224,26 +224,25 @@ pre {
   display: none;
 }
 
+/* The Tritium logo: the mark and the outlined wordmark at one height, spaced as in the logo pack
+   (29 units between them at a height of 120). */
 .site-logo {
+  --site-logo-height: var(--size-7);
+
   display: inline-flex;
   align-items: center;
-  gap: var(--size-2);
+  gap: calc(var(--site-logo-height) * 29 / 120);
   color: var(--foreground);
   text-decoration: none;
   border-radius: var(--radius-sm);
   outline: none;
 }
 
-.site-logo__mark {
-  width: auto;
-  height: var(--size-5);
-  color: var(--foreground);
-}
-
+.site-logo__mark,
 .site-logo__word {
-  font-size: var(--text-3xl);
-  font-weight: var(--font-weight-semi-bold);
-  letter-spacing: -0.02em;
+  flex: none;
+  width: auto;
+  height: var(--site-logo-height);
 }
 
 .site-icon-link {
@@ -1494,19 +1493,17 @@ html:not(.dark) .hero__glow {
   padding-inline: var(--size-4);
 }
 
-/* The one place gradient type is earned: the brand wordmark, cut from the Bezel gradient. */
+/* The one place gradient type is earned: the Tritium wordmark (public/brand, from the logo pack)
+   used as a mask over the Bezel gradient. */
 .hero__wordmark {
   grid-column: 1 / -1;
   justify-self: center;
+  width: clamp(17.5rem, 52vw, 47rem);
+  aspect-ratio: 334 / 120;
   margin: var(--size-0) var(--size-0) var(--size-2);
-  font-size: clamp(5rem, 15vw, 13.5rem);
-  font-weight: var(--font-weight-semi-bold);
-  line-height: 1;
-  letter-spacing: -0.04em;
   background: url('/brand/bezel-gradient-2560x800.webp') 30% 40% / 180% auto no-repeat;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  -webkit-mask: url('/brand/tritium-wordmark-black.svg') center / contain no-repeat;
+  mask: url('/brand/tritium-wordmark-black.svg') center / contain no-repeat;
 }
 
 .hero__title {

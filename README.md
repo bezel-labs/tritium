@@ -1,4 +1,9 @@
-# Tritium
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="apps/site/public/brand/tritium-logo-white.svg">
+    <img src="apps/site/public/brand/tritium-logo-black.svg" alt="Tritium" height="48">
+  </picture>
+</h1>
 
 A React component library built on React Aria Components, CSS Modules and [Bezel](https://bezel.new) design tokens. This repository holds the library, its Storybook and its docs site.
 

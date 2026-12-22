@@ -37,7 +37,7 @@ import { GITHUB_URL, STORYBOOK_URL } from '@/lib/site';
 import { ContextScope } from '../context-scope';
 import { Pill } from '../pill';
 import { useTheme } from '../use-context';
-import { AccessIcon, AgentIcon, ArrowRight, CssIcon, GitHubIcon, TokenIcon, TritiumMark } from '../icons';
+import { AccessIcon, AgentIcon, ArrowRight, CssIcon, GitHubIcon, TokenIcon, TritiumMark, TritiumWordmark } from '../icons';
 import { ContextCard, ContrastCard, SemanticColorsCard, TryTokenCard } from './token-cards';
 import { asStyle, previewVars, usePreview } from './token-preview';
 import { BezelSection } from './bezel-section';
@@ -64,9 +64,7 @@ function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero__glow" aria-hidden="true" />
-      <p className="hero__wordmark" aria-hidden="true">
-        tritium
-      </p>
+      <div className="hero__wordmark" aria-hidden="true" />
       <div className="hero__side hero__side--start">
         <div className="hero__float" style={{ '--i': 0 } as CSSProperties}>
           <SemanticColorsCard />
@@ -427,7 +425,7 @@ function SiteFooter() {
       <div className="site-footer__row">
         <AriaLink href="/" className="site-logo" aria-label="Tritium home">
           <TritiumMark className="site-logo__mark" />
-          <span className="site-logo__word">tritium</span>
+          <TritiumWordmark className="site-logo__word" />
         </AriaLink>
         <nav aria-label="Footer" className="site-footer__links">
           {[...FOOTER_LINKS, { href: STORYBOOK_URL, label: 'Storybook' }].map(({ href, label }) => (

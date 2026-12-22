@@ -4,7 +4,7 @@ import { SidebarTrigger } from '@bezel-labs/tritium';
 import { usePathname } from 'next/navigation';
 import { Link as AriaLink } from 'react-aria-components';
 import { GITHUB_URL, STORYBOOK_URL } from '@/lib/site';
-import { ArrowUpRight, TritiumMark, GitHubIcon } from './icons';
+import { ArrowUpRight, GitHubIcon, TritiumMark, TritiumWordmark } from './icons';
 import { ThemeSwitcher } from './theme-switcher';
 
 const LINKS = [
@@ -21,7 +21,7 @@ export function SiteHeader() {
         <SidebarTrigger className="site-header__menu" aria-label="Open navigation" />
         <AriaLink href="/" className="site-logo" aria-label="Tritium home">
           <TritiumMark className="site-logo__mark" />
-          <span className="site-logo__word">tritium</span>
+          <TritiumWordmark className="site-logo__word" />
         </AriaLink>
       </div>
       <nav aria-label="Main" className="site-header__nav">

@@ -9,13 +9,24 @@ import { LivePreview } from '@/components/live-preview';
 import { Providers } from '@/components/providers';
 import { SiteShell } from '@/components/site-shell';
 
+// Icons and the share image come from the Tritium logo pack (public/ and public/brand/).
 export const metadata: Metadata = {
+  metadataBase: new URL('https://tritium.bezel.new'),
   title: { default: 'Tritium', template: '%s · Tritium' },
   description: 'Accessible React components built on React Aria, plain CSS and Bezel design tokens.',
   icons: {
-    icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }, { url: '/favicon.ico' }],
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+    ],
     apple: '/apple-touch-icon.png',
   },
+  manifest: '/site.webmanifest',
+  openGraph: {
+    siteName: 'Tritium',
+    images: [{ url: '/brand/tritium-social-on-black-1200x630.png', width: 1200, height: 630, alt: 'Tritium' }],
+  },
+  twitter: { card: 'summary_large_image', images: ['/brand/tritium-social-on-black-1200x630.png'] },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

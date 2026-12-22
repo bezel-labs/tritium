@@ -303,7 +303,7 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Hero \"Tritium\" wordmark only, on its own full-width hero row, filled with the Bezel gradient image; decorative, aria-hidden."
+        "purpose": "Not used for the logo: the hero wordmark is the logo pack's outlined Tritium wordmark (public/brand/tritium-wordmark-black.svg) used as a mask over the Bezel gradient image; decorative, aria-hidden."
       },
       "headline-lg": {
         "displayName": "Headline Large",
@@ -323,7 +323,7 @@
       },
       "lead": {
         "displayName": "Lead",
-        "purpose": "Doc lead, closing-panel paragraph, header wordmark (--text-3xl)."
+        "purpose": "Doc lead and closing-panel paragraph (--text-3xl). The header logo is the logo pack's outlined mark and wordmark, not type."
       },
       "body": {
         "displayName": "Body",
@@ -530,7 +530,7 @@
       },
       {
         "name": "The One Gradient Word Rule",
-        "body": "Gradient-filled type is reserved for the hero wordmark (a user decision). No other heading, number or label is gradient-filled.",
+        "body": "The Bezel gradient fills only the hero wordmark, the logo pack's outlined Tritium wordmark used as a mask (a user decision). No heading, number or label is gradient-filled.",
         "section": "typography"
       },
       {

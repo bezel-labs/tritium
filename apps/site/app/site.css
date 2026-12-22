@@ -225,13 +225,13 @@ pre {
 }
 
 /* The Tritium logo: the mark and the outlined wordmark at one height, spaced as in the logo pack
-   (29 units between them at a height of 120). */
+   (21 units between them at a height of 88). */
 .site-logo {
   --site-logo-height: var(--size-7);
 
   display: inline-flex;
   align-items: center;
-  gap: calc(var(--site-logo-height) * 29 / 120);
+  gap: calc(var(--site-logo-height) * 21 / 88);
   color: var(--foreground);
   text-decoration: none;
   border-radius: var(--radius-sm);
@@ -1499,7 +1499,7 @@ html:not(.dark) .hero__glow {
   grid-column: 1 / -1;
   justify-self: center;
   width: clamp(17.5rem, 52vw, 47rem);
-  aspect-ratio: 334 / 120;
+  aspect-ratio: 334 / 80;
   margin: var(--size-0) var(--size-0) var(--size-2);
   background: url('/brand/bezel-gradient-2560x800.webp') 30% 40% / 180% auto no-repeat;
   -webkit-mask: url('/brand/tritium-wordmark-black.svg') center / contain no-repeat;

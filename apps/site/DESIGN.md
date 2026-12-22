@@ -367,9 +367,9 @@ The four hero cards rise 32px from 0.97 scale and a 6px blur to rest over 1.1s o
 
 ## Logo
 
-The Tritium logo comes from the Tritium logo pack: a square-frame mark (a T inside a rounded square) beside the "Tritium" wordmark, set in Space Grotesk Bold and converted to outlines, so no font is needed. Use only these files; earlier marks are retired.
+The Tritium logo comes from the Tritium logo pack: a square-frame mark (a T with curved joins inside a rounded square) beside the "Tritium" wordmark, set in Space Grotesk Bold and converted to outlines, so no font is needed. Use only these files; earlier marks are retired.
 
-- **In the UI:** `TritiumMark` and `TritiumWordmark` (`components/icons.tsx`) are the pack's `currentColor` SVGs, coloured `--foreground`. The header and footer set both at one height (`--site-logo-height`, 28px), spaced as in the pack's horizontal logo (29 units at a height of 120). On narrow screens the header shows the mark alone.
+- **In the UI:** `TritiumMark` and `TritiumWordmark` (`components/icons.tsx`) are the pack's `currentColor` SVGs, coloured `--foreground`. The header and footer set both at one height (`--site-logo-height`, 28px), spaced as in the pack's horizontal logo (21 units at a height of 88). On narrow screens the header shows the mark alone.
 - **Hero:** the giant wordmark is `public/brand/tritium-wordmark-black.svg` used as a CSS mask over the Bezel gradient, the one place the logo takes the gradient.
 - **Files:** `public/brand/` holds the black and white logo, mark and wordmark SVGs and the 1200x630 share image (`openGraph` and `twitter` in `app/layout.tsx`). `public/` holds the pack's favicons (`favicon.svg`, `favicon.ico` at 16/32/48, `apple-touch-icon.png`, `android-chrome-192/512.png`) and `site.webmanifest`, all white on black. Storybook uses the same `favicon.svg`, and its sidebar shows `tritium-logo-black.svg` or `tritium-logo-white.svg` (`apps/storybook/public`, `.storybook/manager.ts`).
 - To change the logo, replace these files from a new pack export rather than editing paths by hand.

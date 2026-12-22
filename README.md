@@ -50,7 +50,7 @@ The registry picks up the new folder on the next build: its item takes its title
 
 ## Deployment
 
-Netlify runs `npm run build` and copies the static Storybook into `apps/site/out/storybook/` before publishing `apps/site/out`. The site's build copies the registry from `packages/tritium/dist/r/` into `apps/site/public/r/`, so it is served at `https://tritium.bezel.new/r/{name}.json`. The [docs site](https://tritium.bezel.new) links to [Storybook](https://tritium.bezel.new/storybook/). In development, those links use http://localhost:6006.
+[tritium.bezel.new](https://tritium.bezel.new) is hosted on AWS (S3 and CloudFront). A deploy runs `npm run build`, copies the static Storybook into `apps/site/out/storybook/` and uploads `apps/site/out`. Registry items are served as JSON with open CORS and a five-minute cache. The site's build copies the registry from `packages/tritium/dist/r/` into `apps/site/public/r/`, so it is served at `https://tritium.bezel.new/r/{name}.json`. The [docs site](https://tritium.bezel.new) links to [Storybook](https://tritium.bezel.new/storybook/). In development, those links use http://localhost:6006.
 
 ## Releases
 

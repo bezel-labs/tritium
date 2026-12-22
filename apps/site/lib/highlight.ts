@@ -7,7 +7,7 @@ const theme = createCssVariablesTheme({ name: 'tritium', variablePrefix: '--shik
 
 let highlighter: Promise<Highlighter> | undefined;
 
-export async function highlight(code: string, lang: 'tsx' | 'bash' | 'css' = 'tsx') {
-  highlighter ??= createHighlighter({ themes: [theme], langs: ['tsx', 'bash', 'css'] });
+export async function highlight(code: string, lang: 'tsx' | 'bash' | 'css' | 'json' = 'tsx') {
+  highlighter ??= createHighlighter({ themes: [theme], langs: ['tsx', 'bash', 'css', 'json'] });
   return (await highlighter).codeToHtml(code, { lang, theme: 'tritium' });
 }

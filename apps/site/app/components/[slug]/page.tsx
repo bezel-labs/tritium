@@ -1,13 +1,14 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { CodePanel } from '@/components/code-panel';
+import { CodePanel, CodeTabs } from '@/components/code-panel';
 import { Pager } from '@/components/component-pager';
 import { DocPage, InlineMarkdown, slugify, type TocItem } from '@/components/doc-page';
 import { ArrowUpRight } from '@/components/icons';
 import { ComponentPreview } from '@/components/story-preview';
 import { highlight } from '@/lib/highlight';
 import { COMPONENTS } from '@/lib/nav';
+import { addCommands, pageItems, snippetImports } from '@/lib/registry';
 import { githubComponentUrl, storybookDocsUrl } from '@/lib/site';
 import { readStorySource } from '@/lib/story-source';
 
@@ -50,16 +51,28 @@ export default async function ComponentPage({ params }: Props) {
 
   const source = await readStorySource(slug);
   const [first] = source.stories;
-  const importLine = `import { ${source.imports.join(', ')} } from '@bezel-labs/tritium';`;
-  const usageCode = first ? `${importLine}\n\n${first.code}` : importLine;
-  const [usageHtml, stories] = await Promise.all([
+  const items = pageItems(slug, source.bindings);
+  // Every snippet carries the imports its own code uses, so any example can be copied as is.
+  const withImports = (code: string) => {
+    const imports = snippetImports(source.bindings, code);
+    return imports ? `${imports}\n\n${code}` : code;
+  };
+  const usageCode = withImports(first?.code ?? '');
+  const [installTabs, usageHtml, stories] = await Promise.all([
+    Promise.all(addCommands(items).map(async (tab) => ({ ...tab, html: await highlight(tab.code, 'bash') }))),
     highlight(usageCode),
-    Promise.all(source.stories.map(async (story) => ({ ...story, id: slugify(story.name), html: await highlight(story.code) }))),
+    Promise.all(
+      source.stories.map(async (story) => {
+        const code = withImports(story.code);
+        return { ...story, code, id: slugify(story.name), html: await highlight(code) };
+      }),
+    ),
   ]);
   const [hero, ...examples] = stories;
   const { lead, rest } = splitLead(source.description ?? '');
 
   const toc: TocItem[] = [
+    { id: 'installation', label: 'Installation' },
     { id: 'usage', label: 'Usage' },
     ...(examples.length ? [{ id: 'examples', label: 'Examples' } as TocItem] : []),
     ...examples.map((story) => ({ id: story.id, label: story.name, depth: 3 as const })),
@@ -91,11 +104,17 @@ export default async function ComponentPage({ params }: Props) {
 
       {hero && <ComponentPreview slug={slug} exportName={hero.exportName} code={hero.code} html={hero.html} />}
 
-      <h2 id="usage">Usage</h2>
+      <h2 id="installation">Installation</h2>
       <p>
-        Import it from the package. New to Tritium? <Link href="/docs/installation">Install it and load the tokens</Link>{' '}
-        first.
+        {items.length > 1
+          ? 'Add it with the shadcn CLI, together with the other components its examples use. '
+          : 'Add it with the shadcn CLI. '}
+        The source lands in your project under <code>components/tritium</code>, ready to edit. New to Tritium?{' '}
+        <Link href="/docs/installation">Set up the registry</Link> first.
       </p>
+      <CodeTabs label="Package manager" tabs={installTabs} />
+
+      <h2 id="usage">Usage</h2>
       <CodePanel code={usageCode} html={usageHtml} label={`${slug}.tsx`} />
 
       {examples.length > 0 && <h2 id="examples">Examples</h2>}

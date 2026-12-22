@@ -4,3 +4,7 @@
 /src/bezel/fonts.ts
 /.bezel/sync.json
 # bezel:end
+
+# shadcn registry build (scripts/build-registry.mjs)
+/dist/
+/registry.json

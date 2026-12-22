@@ -2,13 +2,13 @@
 
 A React component library built on React Aria Components, CSS Modules and [Bezel](https://bezel.new) design tokens. This repository holds the library, its Storybook and its docs site.
 
-The npm package is [`@bezel-labs/tritium`](packages/tritium); its [README](packages/tritium/README.md) covers installing and using it.
+Components install with the [shadcn CLI](https://ui.shadcn.com/docs/cli) from the registry at `https://tritium.bezel.new/r/`, as source the app owns. The library's [README](packages/tritium/README.md) covers installing and using them, and the [migration guide](https://tritium.bezel.new/docs/migration) covers moving off the old npm package.
 
 ## Layout
 
 | Path | What it is |
 | --- | --- |
-| `packages/tritium` | The published library: components, `design-tokens.json`, and the Bezel files that generate `src/bezel/` |
+| `packages/tritium` | The library: components, `design-tokens.json`, the Bezel files that generate `src/bezel/`, and `scripts/build-registry.mjs`, which builds the shadcn registry into `dist/r/` |
 | `apps/storybook` | Storybook: the Foundations token pages and every component's stories, which also run as tests |
 | `apps/site` | The Next.js docs site: landing page, Foundations, and a page per component that renders its stories live |
 
@@ -28,7 +28,7 @@ npm run dev
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Storybook and the site |
-| `npm run build` | Generate the tokens, then build a static Storybook and the site |
+| `npm run build` | Generate the tokens and the registry, then build a static Storybook and the site |
 | `npm run lint` | ESLint in every workspace |
 | `npm run typecheck` | TypeScript in every workspace |
 | `npm test` | Run the stories as tests in headless Chromium (first run `npx playwright install chromium`) |
@@ -41,13 +41,15 @@ Design tokens: edit `packages/tritium/design-tokens.json`, then run `npm run tok
 2. Add `apps/storybook/stories/<name>.stories.tsx`, importing from `@bezel-labs/tritium`.
 3. Add a line for it to `apps/storybook/stories/registry.ts` and `loaders.ts`. The docs site picks up the page, its live examples and their code from the stories.
 
+The registry picks up the new folder on the next build: its item takes its title and description from the story, and its dependencies from the folder's imports. The build fails if an export has no registry item, if a component reads a theme variable without a fallback, or if a component imports a `@bezel-labs` package.
+
 ## Deployment
 
-Netlify runs `npm run build` and copies the static Storybook into `apps/site/out/storybook/` before publishing `apps/site/out`. The [docs site](https://tritium.bezel.new) links to [Storybook](https://tritium.bezel.new/storybook/). In development, those links use http://localhost:6006.
+Netlify runs `npm run build` and copies the static Storybook into `apps/site/out/storybook/` before publishing `apps/site/out`. The site's build copies the registry from `packages/tritium/dist/r/` into `apps/site/public/r/`, so it is served at `https://tritium.bezel.new/r/{name}.json`. The [docs site](https://tritium.bezel.new) links to [Storybook](https://tritium.bezel.new/storybook/). In development, those links use http://localhost:6006.
 
 ## Releases
 
-`packages/tritium` is marked `private`, so it is no longer published to npm; components will be distributed through a shadcn registry instead. Existing versions of `@bezel-labs/tritium` stay on npm.
+There are no package releases: a deploy publishes the registry, and apps pick up changes when they run `shadcn add` again. `packages/tritium` is marked `private` and is no longer published to npm. Existing versions of `@bezel-labs/tritium` stay on npm for apps that haven't migrated.
 
 ## License
 

@@ -16,6 +16,7 @@ import {
   TableColumn,
   TableHeader,
   TableRow,
+  type TableProps,
 } from '@bezel-labs/tritium';
 
 type Person = { id: number; name: string; role: string; email: string };
@@ -112,7 +113,7 @@ export const Selectable: Story = {
   args: { selectionMode: 'multiple', defaultSelectedKeys: [2] },
 };
 
-function SortableTable(args: Story['args']) {
+function SortableTable(args: Partial<TableProps>) {
   const [sort, setSort] = useState<SortDescriptor>({ column: 'name', direction: 'ascending' });
   const rows = [...people].sort((a, b) => {
     const key = sort.column as 'name' | 'role' | 'email';

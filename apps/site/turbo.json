@@ -15,6 +15,10 @@
         ".next/**",
         "!.next/cache/**",
         "out/**"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/apps/storybook/stories/**"
       ]
     },
     "dev": {

@@ -39,3 +39,6 @@ next-env.d.ts
 # Third-party reference screenshots (design inspiration, never shipped)
 apps/site/.impeccable/reference/
 out
+
+# shadcn registry, copied from packages/tritium/dist/r at build time
+apps/site/public/r/

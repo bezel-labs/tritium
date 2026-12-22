@@ -5,11 +5,6 @@
   display: inline-flex;
 }
 
-/* The divider between filled buttons uses the page background. */
-:global(.dark) .root {
-  color-scheme: dark;
-}
-
 .vertical {
   flex-direction: column;
   align-items: stretch;
@@ -39,7 +34,7 @@
 /* Filled buttons get a thin divider so the segments stay distinct. */
 .horizontal
   > [data-slot='button']:not(:first-child, [data-variant='outline'], [data-variant='ghost'], [data-variant='link']) {
-  border-inline-start: var(--border-default, 1px) solid var(--background, light-dark(oklch(1 0 0), oklch(0.145 0 0)));
+  border-inline-start: var(--border-default, 1px) solid var(--background, oklch(1 0 0));
 }
 
 /* Vertical */
@@ -60,5 +55,5 @@
 
 .vertical
   > [data-slot='button']:not(:first-child, [data-variant='outline'], [data-variant='ghost'], [data-variant='link']) {
-  border-block-start: var(--border-default, 1px) solid var(--background, light-dark(oklch(1 0 0), oklch(0.145 0 0)));
+  border-block-start: var(--border-default, 1px) solid var(--background, oklch(1 0 0));
 }

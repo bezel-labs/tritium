@@ -16,11 +16,11 @@
 .radio {
   --tritium-radio-size: var(--size-4, 16px);
   --tritium-radio-dot-size: var(--size-2, 8px);
-  --tritium-radio-bg: var(--background, light-dark(oklch(1 0 0), oklch(0.145 0 0)));
-  --tritium-radio-border: var(--input, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 15%)));
+  --tritium-radio-bg: var(--background, oklch(1 0 0));
+  --tritium-radio-border: var(--input, oklch(0.922 0 0));
   --tritium-radio-dot: transparent;
-  --tritium-radio-label: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
-  --tritium-radio-checked: var(--primary, light-dark(oklch(0.205 0 0), oklch(0.922 0 0)));
+  --tritium-radio-label: var(--foreground, oklch(0.145 0 0));
+  --tritium-radio-checked: var(--primary, oklch(0.205 0 0));
 
   display: inline-flex;
   align-items: flex-start;
@@ -32,11 +32,6 @@
   line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
   letter-spacing: var(--typography-sm-letter-spacing, 0em);
   cursor: pointer;
-}
-
-/* Without Bezel's theme, the light-dark() defaults follow the app's .dark class. */
-:global(.dark) .radio {
-  color-scheme: dark;
 }
 
 .control {
@@ -64,7 +59,7 @@
 /* States */
 
 .radio[data-hovered]:not([data-disabled], [data-selected]) {
-  --tritium-radio-bg: var(--accent, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
+  --tritium-radio-bg: var(--accent, oklch(0.97 0 0));
 }
 
 .radio[data-selected] {
@@ -78,26 +73,26 @@
 }
 
 .radio[data-invalid] {
-  --tritium-radio-border: var(--destructive, light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216)));
+  --tritium-radio-border: var(--destructive, oklch(0.577 0.245 27.325));
 }
 
 .radio[data-invalid][data-selected] {
-  --tritium-radio-dot: var(--destructive, light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216)));
+  --tritium-radio-dot: var(--destructive, oklch(0.577 0.245 27.325));
 }
 
 .radio[data-focus-visible] .control {
-  outline: var(--focus-ring-width, 2px) solid var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  outline: var(--focus-ring-width, 2px) solid var(--ring, oklch(0.708 0 0));
   outline-offset: var(--focus-ring-offset, 2px);
 }
 
 .radio[data-disabled] {
-  --tritium-radio-label: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
-  --tritium-radio-bg: var(--muted, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
-  --tritium-radio-border: var(--muted, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
+  --tritium-radio-label: var(--muted-foreground, oklch(0.556 0 0));
+  --tritium-radio-bg: var(--muted, oklch(0.97 0 0));
+  --tritium-radio-border: var(--muted, oklch(0.97 0 0));
 
   cursor: not-allowed;
 }
 
 .radio[data-disabled][data-selected] {
-  --tritium-radio-dot: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  --tritium-radio-dot: var(--muted-foreground, oklch(0.556 0 0));
 }

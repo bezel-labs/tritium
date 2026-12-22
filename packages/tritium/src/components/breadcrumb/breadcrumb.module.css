@@ -5,16 +5,12 @@
   gap: var(--size-1-5, 6px);
   margin: var(--size-0, 0px);
   padding: var(--size-0, 0px);
-  color: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  color: var(--muted-foreground, oklch(0.556 0 0));
   font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
   font-size: var(--typography-sm-font-size, 0.875rem);
   line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
   letter-spacing: var(--typography-sm-letter-spacing, 0em);
   list-style: none;
-}
-
-:global(.dark) .root {
-  color-scheme: dark;
 }
 
 .item {
@@ -27,13 +23,13 @@
    accessible name. */
 .item:not(:last-child)::after {
   content: '/' / '';
-  color: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  color: var(--muted-foreground, oklch(0.556 0 0));
 }
 
 /* React Aria marks the last crumb as the current page and disables its link. The Link
    is matched by its data-slot, never by Link's class names. */
 .item > [data-slot='link'][aria-current='page'] {
-  --tritium-link-fg: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  --tritium-link-fg: var(--foreground, oklch(0.145 0 0));
 
   font-weight: var(--font-weight-semi-bold, 600);
   cursor: default;

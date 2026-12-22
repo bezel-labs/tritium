@@ -37,7 +37,7 @@ const meta = {
           <Avatar fallback="TR" alt="Tritium" />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
             <strong>@tritium</strong>
-            <span style={{ color: 'var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)))' }}>
+            <span style={{ color: 'var(--muted-foreground, oklch(0.556 0 0))' }}>
               A component library built on React Aria and Bezel tokens.
             </span>
           </div>

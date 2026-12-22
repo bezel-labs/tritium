@@ -3,10 +3,10 @@
   --tritium-switch-track-height: var(--size-5, 20px);
   --tritium-switch-thumb-size: var(--size-4, 16px);
   --tritium-switch-padding: var(--size-0-5, 2px);
-  --tritium-switch-track-bg: var(--input, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 15%)));
-  --tritium-switch-thumb-bg: var(--background, light-dark(oklch(1 0 0), oklch(0.145 0 0)));
-  --tritium-switch-label: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
-  --tritium-switch-on: var(--primary, light-dark(oklch(0.205 0 0), oklch(0.922 0 0)));
+  --tritium-switch-track-bg: var(--input, oklch(0.922 0 0));
+  --tritium-switch-thumb-bg: var(--background, oklch(1 0 0));
+  --tritium-switch-label: var(--foreground, oklch(0.145 0 0));
+  --tritium-switch-on: var(--primary, oklch(0.205 0 0));
   --tritium-switch-duration: var(--duration-fast, 150ms);
 
   display: inline-flex;
@@ -19,11 +19,6 @@
   line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
   letter-spacing: var(--typography-sm-letter-spacing, 0em);
   cursor: pointer;
-}
-
-/* Without Bezel's theme, the light-dark() defaults follow the app's .dark class. */
-:global(.dark) .root {
-  color-scheme: dark;
 }
 
 .track {
@@ -63,7 +58,7 @@
 
 .root[data-selected] {
   --tritium-switch-track-bg: var(--tritium-switch-on);
-  --tritium-switch-thumb-bg: var(--primary-foreground, light-dark(oklch(0.985 0 0), oklch(0.205 0 0)));
+  --tritium-switch-thumb-bg: var(--primary-foreground, oklch(0.985 0 0));
 }
 
 .root[data-selected] .thumb {
@@ -76,7 +71,7 @@
 }
 
 .root[data-hovered]:not([data-disabled], [data-selected]) {
-  --tritium-switch-track-bg: var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  --tritium-switch-track-bg: var(--ring, oklch(0.708 0 0));
 }
 
 /* An on switch hovers to its track color at the hover opacity, like a primary Button. */
@@ -85,14 +80,14 @@
 }
 
 .root[data-focus-visible] .track {
-  outline: var(--focus-ring-width, 2px) solid var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  outline: var(--focus-ring-width, 2px) solid var(--ring, oklch(0.708 0 0));
   outline-offset: var(--focus-ring-offset, 2px);
 }
 
 .root[data-disabled] {
-  --tritium-switch-label: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
-  --tritium-switch-track-bg: var(--muted, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
-  --tritium-switch-thumb-bg: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  --tritium-switch-label: var(--muted-foreground, oklch(0.556 0 0));
+  --tritium-switch-track-bg: var(--muted, oklch(0.97 0 0));
+  --tritium-switch-thumb-bg: var(--muted-foreground, oklch(0.556 0 0));
 
   cursor: not-allowed;
 }

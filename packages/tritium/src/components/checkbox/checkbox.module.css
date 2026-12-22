@@ -1,11 +1,11 @@
 .root {
   --tritium-checkbox-size: var(--size-4, 16px);
   --tritium-checkbox-radius: var(--radius-xs, 4px);
-  --tritium-checkbox-bg: var(--background, light-dark(oklch(1 0 0), oklch(0.145 0 0)));
-  --tritium-checkbox-fg: var(--primary-foreground, light-dark(oklch(0.985 0 0), oklch(0.205 0 0)));
-  --tritium-checkbox-border: var(--input, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 15%)));
-  --tritium-checkbox-label: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
-  --tritium-checkbox-checked: var(--primary, light-dark(oklch(0.205 0 0), oklch(0.922 0 0)));
+  --tritium-checkbox-bg: var(--background, oklch(1 0 0));
+  --tritium-checkbox-fg: var(--primary-foreground, oklch(0.985 0 0));
+  --tritium-checkbox-border: var(--input, oklch(0.922 0 0));
+  --tritium-checkbox-label: var(--foreground, oklch(0.145 0 0));
+  --tritium-checkbox-checked: var(--primary, oklch(0.205 0 0));
 
   display: inline-flex;
   align-items: flex-start;
@@ -17,11 +17,6 @@
   line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
   letter-spacing: var(--typography-sm-letter-spacing, 0em);
   cursor: pointer;
-}
-
-/* Without Bezel's theme, the light-dark() defaults follow the app's .dark class. */
-:global(.dark) .root {
-  color-scheme: dark;
 }
 
 .box {
@@ -48,7 +43,7 @@
 /* States */
 
 .root[data-hovered]:not([data-disabled], [data-selected], [data-indeterminate]) {
-  --tritium-checkbox-bg: var(--accent, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
+  --tritium-checkbox-bg: var(--accent, oklch(0.97 0 0));
 }
 
 .root[data-selected],
@@ -65,19 +60,19 @@
 }
 
 .root[data-invalid] {
-  --tritium-checkbox-border: var(--destructive, light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216)));
+  --tritium-checkbox-border: var(--destructive, oklch(0.577 0.245 27.325));
 }
 
 .root[data-focus-visible] .box {
-  outline: var(--focus-ring-width, 2px) solid var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  outline: var(--focus-ring-width, 2px) solid var(--ring, oklch(0.708 0 0));
   outline-offset: var(--focus-ring-offset, 2px);
 }
 
 .root[data-disabled] {
-  --tritium-checkbox-label: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
-  --tritium-checkbox-bg: var(--muted, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
-  --tritium-checkbox-border: var(--muted, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
-  --tritium-checkbox-fg: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  --tritium-checkbox-label: var(--muted-foreground, oklch(0.556 0 0));
+  --tritium-checkbox-bg: var(--muted, oklch(0.97 0 0));
+  --tritium-checkbox-border: var(--muted, oklch(0.97 0 0));
+  --tritium-checkbox-fg: var(--muted-foreground, oklch(0.556 0 0));
 
   cursor: not-allowed;
 }

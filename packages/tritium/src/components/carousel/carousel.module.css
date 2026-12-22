@@ -3,15 +3,11 @@
 
   position: relative;
   font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
-  color: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
-}
-
-:global(.dark) .root {
-  color-scheme: dark;
+  color: var(--foreground, oklch(0.145 0 0));
 }
 
 .root:focus-visible {
-  outline: var(--focus-ring-width, 2px) solid var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  outline: var(--focus-ring-width, 2px) solid var(--ring, oklch(0.708 0 0));
   outline-offset: var(--size-1, 4px);
   border-radius: var(--radius-md, 8px);
 }

@@ -29,9 +29,9 @@ const meta = {
         justifyContent: 'center',
         width: 320,
         height: 160,
-        border: '1px dashed var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)))',
+        border: '1px dashed var(--border, oklch(0.922 0 0))',
         borderRadius: 12,
-        color: 'var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)))',
+        color: 'var(--muted-foreground, oklch(0.556 0 0))',
       }}
       menu={
         <>

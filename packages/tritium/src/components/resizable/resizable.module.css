@@ -2,12 +2,8 @@
   font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
 }
 
-:global(.dark) .root {
-  color-scheme: dark;
-}
-
 .handle {
-  --tritium-resizable-handle-bg: var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)));
+  --tritium-resizable-handle-bg: var(--border, oklch(0.922 0 0));
 
   position: relative;
   display: flex;
@@ -41,13 +37,13 @@
 
 .handle[data-separator='hover'],
 .handle[data-separator='active'] {
-  --tritium-resizable-handle-bg: var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  --tritium-resizable-handle-bg: var(--ring, oklch(0.708 0 0));
 }
 
 .handle[data-separator='focus'] {
-  --tritium-resizable-handle-bg: var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  --tritium-resizable-handle-bg: var(--ring, oklch(0.708 0 0));
 
-  outline: var(--focus-ring-width, 2px) solid var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  outline: var(--focus-ring-width, 2px) solid var(--ring, oklch(0.708 0 0));
   outline-offset: var(--border-default, 1px);
 }
 
@@ -62,10 +58,10 @@
   justify-content: center;
   width: var(--size-3-5, 14px);
   height: var(--size-4, 16px);
-  border: var(--border-default, 1px) solid var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)));
+  border: var(--border-default, 1px) solid var(--border, oklch(0.922 0 0));
   border-radius: var(--radius-sm, 6px);
-  background: var(--background, light-dark(oklch(1 0 0), oklch(0.145 0 0)));
-  color: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  background: var(--background, oklch(1 0 0));
+  color: var(--muted-foreground, oklch(0.556 0 0));
 }
 
 .grip > svg {

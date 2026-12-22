@@ -4,9 +4,9 @@
 .root {
   --tritium-textarea-min-height: var(--size-16, 64px);
   --tritium-textarea-padding-x: var(--size-3, 12px);
-  --tritium-textarea-bg: var(--background, light-dark(oklch(1 0 0), oklch(0.145 0 0)));
-  --tritium-textarea-fg: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
-  --tritium-textarea-border: var(--input, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 15%)));
+  --tritium-textarea-bg: var(--background, oklch(1 0 0));
+  --tritium-textarea-fg: var(--foreground, oklch(0.145 0 0));
+  --tritium-textarea-border: var(--input, oklch(0.922 0 0));
 
   box-sizing: border-box;
   display: block;
@@ -28,14 +28,9 @@
   resize: vertical;
 }
 
-/* Without Bezel's theme, the light-dark() defaults follow the app's .dark class. */
-:global(.dark) .root {
-  color-scheme: dark;
-}
-
 .root::placeholder {
   opacity: 1; /* Firefox dims placeholders by default; the color token controls it. */
-  color: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  color: var(--muted-foreground, oklch(0.556 0 0));
 }
 
 /* Sizes (default is set on .root). Padding and text size match Input. */
@@ -57,28 +52,28 @@
    data-invalid. Read-only uses the native `readonly` attribute. */
 
 .root[data-hovered]:not([data-disabled], [readonly]) {
-  --tritium-textarea-bg: var(--accent, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
+  --tritium-textarea-bg: var(--accent, oklch(0.97 0 0));
 }
 
 .root[data-invalid],
 .root[aria-invalid='true'] {
-  --tritium-textarea-border: var(--destructive, light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216)));
+  --tritium-textarea-border: var(--destructive, oklch(0.577 0.245 27.325));
 }
 
 /* The focus ring is an outline, separate from the border, so an invalid field
    keeps the destructive border and still shows the ring. */
 .root[data-focus-visible] {
-  outline: var(--focus-ring-width, 2px) solid var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  outline: var(--focus-ring-width, 2px) solid var(--ring, oklch(0.708 0 0));
   outline-offset: var(--focus-ring-offset, 2px);
 }
 
 .root[readonly] {
-  --tritium-textarea-bg: var(--muted, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
+  --tritium-textarea-bg: var(--muted, oklch(0.97 0 0));
 }
 
 .root[data-disabled] {
-  --tritium-textarea-bg: var(--muted, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
-  --tritium-textarea-fg: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  --tritium-textarea-bg: var(--muted, oklch(0.97 0 0));
+  --tritium-textarea-fg: var(--muted-foreground, oklch(0.556 0 0));
 
   cursor: not-allowed;
 }

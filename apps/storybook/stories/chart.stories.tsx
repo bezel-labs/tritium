@@ -278,10 +278,10 @@ export const DonutWithCenterLabel: Story = {
                 if (!viewBox || !('cx' in viewBox)) return null;
                 return (
                   <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle" dominantBaseline="middle">
-                    <tspan x={viewBox.cx} y={viewBox.cy} fontSize="var(--typography-lg-font-size, 1.125rem)" fontWeight="600" fill="var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)))">
+                    <tspan x={viewBox.cx} y={viewBox.cy} fontSize="var(--typography-lg-font-size, 1.125rem)" fontWeight="600" fill="var(--foreground, oklch(0.145 0 0))">
                       {total.toLocaleString()}
                     </tspan>
-                    <tspan x={viewBox.cx} y={(viewBox.cy ?? 0) + 24} fill="var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)))">
+                    <tspan x={viewBox.cx} y={(viewBox.cy ?? 0) + 24} fill="var(--muted-foreground, oklch(0.556 0 0))">
                       Visitors
                     </tspan>
                   </text>
@@ -323,7 +323,7 @@ export const TooltipIndicators: Story = {
 export const CustomColors: Story = {
   args: {
     config: {
-      desktop: { label: 'Desktop', color: 'var(--destructive, light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216)))' },
+      desktop: { label: 'Desktop', color: 'var(--destructive, oklch(0.577 0.245 27.325))' },
       mobile: { label: 'Mobile' },
     },
   },

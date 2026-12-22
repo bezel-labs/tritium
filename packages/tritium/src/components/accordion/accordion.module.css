@@ -5,12 +5,8 @@
   font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
 }
 
-:global(.dark) .root {
-  color-scheme: dark;
-}
-
 .item {
-  border-bottom: var(--border-default, 1px) solid var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)));
+  border-bottom: var(--border-default, 1px) solid var(--border, oklch(0.922 0 0));
 }
 
 .heading {
@@ -19,7 +15,7 @@
 }
 
 .trigger {
-  --tritium-accordion-trigger-fg: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  --tritium-accordion-trigger-fg: var(--foreground, oklch(0.145 0 0));
 
   box-sizing: border-box;
   display: flex;
@@ -46,7 +42,7 @@
   flex: none;
   width: 1.25em;
   height: 1.25em;
-  color: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  color: var(--muted-foreground, oklch(0.556 0 0));
   transition-property: transform;
   transition-duration: var(--tritium-accordion-duration, var(--duration-quick, 200ms));
   transition-timing-function: cubic-bezier(var(--ease-out, 0, 0, 0.58, 1));
@@ -56,25 +52,20 @@
   transform: rotate(180deg);
 }
 
-.trigger[data-hovered]:not([data-disabled]) .title {
-  text-decoration: underline;
-  text-underline-offset: var(--size-1, 4px);
-}
-
 .trigger[data-focus-visible] {
-  outline: var(--focus-ring-width, 2px) solid var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  outline: var(--focus-ring-width, 2px) solid var(--ring, oklch(0.708 0 0));
   outline-offset: calc(-1 * var(--border-2, 2px));
 }
 
 .trigger[data-disabled] {
-  --tritium-accordion-trigger-fg: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  --tritium-accordion-trigger-fg: var(--muted-foreground, oklch(0.556 0 0));
 
   cursor: not-allowed;
 }
 
 .content {
   padding-block-end: var(--size-4, 16px);
-  color: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  color: var(--foreground, oklch(0.145 0 0));
   font-size: var(--typography-sm-font-size, 0.875rem);
   line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
   letter-spacing: var(--typography-sm-letter-spacing, 0em);

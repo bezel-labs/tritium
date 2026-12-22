@@ -3,14 +3,9 @@
 .root {
   --tritium-select-height: var(--size-10, 40px);
   --tritium-select-padding-x: var(--size-3, 12px);
-  --tritium-select-bg: var(--background, light-dark(oklch(1 0 0), oklch(0.145 0 0)));
-  --tritium-select-fg: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
-  --tritium-select-border: var(--input, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 15%)));
-}
-
-/* Without Bezel's theme, the light-dark() defaults follow the app's .dark class. */
-:global(.dark) .root {
-  color-scheme: dark;
+  --tritium-select-bg: var(--background, oklch(1 0 0));
+  --tritium-select-fg: var(--foreground, oklch(0.145 0 0));
+  --tritium-select-border: var(--input, oklch(0.922 0 0));
 }
 
 .trigger {
@@ -45,14 +40,14 @@
 }
 
 .value[data-placeholder] {
-  color: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  color: var(--muted-foreground, oklch(0.556 0 0));
 }
 
 .chevron {
   flex: none;
   width: 1.25em;
   height: 1.25em;
-  color: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  color: var(--muted-foreground, oklch(0.556 0 0));
 }
 
 /* Sizes (default is set above). Heights match Button and Input. */
@@ -78,21 +73,21 @@
    are set on the select, so they are read from the root. */
 
 .trigger[data-hovered]:not([data-disabled]) {
-  --tritium-select-bg: var(--accent, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
+  --tritium-select-bg: var(--accent, oklch(0.97 0 0));
 }
 
 .trigger[data-focus-visible] {
-  outline: var(--focus-ring-width, 2px) solid var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  outline: var(--focus-ring-width, 2px) solid var(--ring, oklch(0.708 0 0));
   outline-offset: var(--focus-ring-offset, 2px);
 }
 
 .root[data-invalid] {
-  --tritium-select-border: var(--destructive, light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216)));
+  --tritium-select-border: var(--destructive, oklch(0.577 0.245 27.325));
 }
 
 .root[data-disabled] {
-  --tritium-select-bg: var(--muted, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
-  --tritium-select-fg: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  --tritium-select-bg: var(--muted, oklch(0.97 0 0));
+  --tritium-select-fg: var(--muted-foreground, oklch(0.556 0 0));
 }
 
 .root[data-disabled] .trigger {

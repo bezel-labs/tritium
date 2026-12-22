@@ -1,5 +1,5 @@
 .root {
-  --tritium-skeleton-bg: var(--muted, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
+  --tritium-skeleton-bg: var(--muted, oklch(0.97 0 0));
   --tritium-skeleton-duration: var(--duration-pulse, 2000ms);
   --tritium-skeleton-opacity-low: var(--opacity-pulse-low, 0.5);
 
@@ -10,10 +10,6 @@
   animation-duration: var(--tritium-skeleton-duration);
   animation-timing-function: cubic-bezier(var(--ease-in-out, 0.42, 0, 0.58, 1));
   animation-iteration-count: infinite;
-}
-
-:global(.dark) .root {
-  color-scheme: dark;
 }
 
 .rectangle {

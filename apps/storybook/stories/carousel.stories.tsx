@@ -8,10 +8,10 @@ const slide = (n: number) => (
       aspectRatio: '1 / 1',
       alignItems: 'center',
       justifyContent: 'center',
-      border: '1px solid var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)))',
+      border: '1px solid var(--border, oklch(0.922 0 0))',
       borderRadius: 'var(--radius-lg, 10px)',
-      background: 'var(--card, light-dark(oklch(1 0 0), oklch(0.205 0 0)))',
-      color: 'var(--card-foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)))',
+      background: 'var(--card, oklch(1 0 0))',
+      color: 'var(--card-foreground, oklch(0.145 0 0))',
       fontSize: 36,
       fontWeight: 600,
     }}

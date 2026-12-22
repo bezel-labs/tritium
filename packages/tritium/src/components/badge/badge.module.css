@@ -18,10 +18,6 @@
   white-space: nowrap;
 }
 
-:global(.dark) .root {
-  color-scheme: dark;
-}
-
 .root > svg {
   flex: none;
   width: 1em;
@@ -31,27 +27,27 @@
 /* Variants */
 
 .primary {
-  --tritium-badge-bg: var(--primary, light-dark(oklch(0.205 0 0), oklch(0.922 0 0)));
-  --tritium-badge-fg: var(--primary-foreground, light-dark(oklch(0.985 0 0), oklch(0.205 0 0)));
+  --tritium-badge-bg: var(--primary, oklch(0.205 0 0));
+  --tritium-badge-fg: var(--primary-foreground, oklch(0.985 0 0));
 }
 
 .secondary {
-  --tritium-badge-bg: var(--secondary, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
-  --tritium-badge-fg: var(--secondary-foreground, light-dark(oklch(0.205 0 0), oklch(0.985 0 0)));
+  --tritium-badge-bg: var(--secondary, oklch(0.97 0 0));
+  --tritium-badge-fg: var(--secondary-foreground, oklch(0.205 0 0));
 }
 
 .tertiary {
-  --tritium-badge-bg: var(--tertiary, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
-  --tritium-badge-fg: var(--tertiary-foreground, light-dark(oklch(0.205 0 0), oklch(0.985 0 0)));
+  --tritium-badge-bg: var(--tertiary, oklch(0.97 0 0));
+  --tritium-badge-fg: var(--tertiary-foreground, oklch(0.205 0 0));
 }
 
 .destructive {
-  --tritium-badge-bg: var(--destructive, light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216)));
+  --tritium-badge-bg: var(--destructive, oklch(0.577 0.245 27.325));
   --tritium-badge-fg: var(--destructive-foreground, oklch(0.985 0 0));
 }
 
 .outline {
   --tritium-badge-bg: transparent;
-  --tritium-badge-fg: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
-  --tritium-badge-border: var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)));
+  --tritium-badge-fg: var(--foreground, oklch(0.145 0 0));
+  --tritium-badge-border: var(--border, oklch(0.922 0 0));
 }

@@ -9,10 +9,6 @@
   font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
 }
 
-:global(.dark) .root {
-  color-scheme: dark;
-}
-
 .root[data-orientation='vertical'] {
   flex-direction: row;
   align-items: flex-start;
@@ -32,7 +28,7 @@
 
 .tab {
   --tritium-tabs-tab-bg: transparent;
-  --tritium-tabs-tab-fg: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  --tritium-tabs-tab-fg: var(--muted-foreground, oklch(0.556 0 0));
   --tritium-tabs-tab-border: transparent;
 
   box-sizing: border-box;
@@ -62,20 +58,20 @@
 }
 
 .tab[data-hovered]:not([data-disabled], [data-selected]) {
-  --tritium-tabs-tab-fg: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  --tritium-tabs-tab-fg: var(--foreground, oklch(0.145 0 0));
 }
 
 .tab[data-selected] {
-  --tritium-tabs-tab-fg: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  --tritium-tabs-tab-fg: var(--foreground, oklch(0.145 0 0));
 }
 
 .tab[data-focus-visible] {
-  outline: var(--focus-ring-width, 2px) solid var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  outline: var(--focus-ring-width, 2px) solid var(--ring, oklch(0.708 0 0));
   outline-offset: var(--focus-ring-offset, 2px);
 }
 
 .tab[data-disabled] {
-  --tritium-tabs-tab-fg: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  --tritium-tabs-tab-fg: var(--muted-foreground, oklch(0.556 0 0));
 
   opacity: var(--opacity-disabled, 0.5);
   cursor: not-allowed;
@@ -84,13 +80,13 @@
 .panel {
   border-radius: var(--radius-md, 8px);
   outline: none;
-  color: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  color: var(--foreground, oklch(0.145 0 0));
   font-size: var(--typography-sm-font-size, 0.875rem);
   line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
 }
 
 .panel[data-focus-visible] {
-  outline: var(--focus-ring-width, 2px) solid var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  outline: var(--focus-ring-width, 2px) solid var(--ring, oklch(0.708 0 0));
   outline-offset: var(--focus-ring-offset, 2px);
 }
 
@@ -99,13 +95,13 @@
 .default .list {
   padding: var(--size-1, 4px);
   border-radius: var(--radius-lg, 10px);
-  background: var(--muted, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
+  background: var(--muted, oklch(0.97 0 0));
 }
 
 /* The page-color fill alone marks the selected tab; no border by default. Set
    --tritium-tabs-tab-border on a tab to bring one back. */
 .default .tab[data-selected] {
-  --tritium-tabs-tab-bg: var(--background, light-dark(oklch(1 0 0), oklch(0.145 0 0)));
+  --tritium-tabs-tab-bg: var(--background, oklch(1 0 0));
 }
 
 /* Variant: line. Tabs sit on a rule, and the selected one gets an indicator. */
@@ -113,14 +109,14 @@
 .line .list {
   gap: var(--size-4, 16px);
   align-self: stretch;
-  border-bottom: var(--border-default, 1px) solid var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)));
+  border-bottom: var(--border-default, 1px) solid var(--border, oklch(0.922 0 0));
 }
 
 .line[data-orientation='vertical'] .list {
   gap: var(--size-1, 4px);
   align-self: auto;
   border-bottom: 0;
-  border-inline-end: var(--border-default, 1px) solid var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)));
+  border-inline-end: var(--border-default, 1px) solid var(--border, oklch(0.922 0 0));
 }
 
 .line .tab {
@@ -142,7 +138,7 @@
 }
 
 .line .tab[data-selected] {
-  --tritium-tabs-indicator: var(--primary, light-dark(oklch(0.205 0 0), oklch(0.922 0 0)));
+  --tritium-tabs-indicator: var(--primary, oklch(0.205 0 0));
 }
 
 .line[data-orientation='vertical'] .tab {

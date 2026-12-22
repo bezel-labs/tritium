@@ -29,10 +29,10 @@ const meta = {
         style={{
           width: 480,
           height: 200,
-          border: '1px solid var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)))',
+          border: '1px solid var(--border, oklch(0.922 0 0))',
           borderRadius: 'var(--radius-lg, 10px)',
           overflow: 'hidden',
-          color: 'var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)))',
+          color: 'var(--foreground, oklch(0.145 0 0))',
         }}
       >
         <Story />

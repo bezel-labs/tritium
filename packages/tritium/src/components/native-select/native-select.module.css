@@ -1,18 +1,13 @@
 .root {
   --tritium-native-select-height: var(--size-10, 40px);
   --tritium-native-select-padding-x: var(--size-3, 12px);
-  --tritium-native-select-bg: var(--background, light-dark(oklch(1 0 0), oklch(0.145 0 0)));
-  --tritium-native-select-fg: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
-  --tritium-native-select-border: var(--input, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 15%)));
+  --tritium-native-select-bg: var(--background, oklch(1 0 0));
+  --tritium-native-select-fg: var(--foreground, oklch(0.145 0 0));
+  --tritium-native-select-border: var(--input, oklch(0.922 0 0));
 
   position: relative;
   display: inline-flex;
   width: 100%;
-}
-
-/* Without Bezel's theme, the light-dark() defaults follow the app's .dark class. */
-:global(.dark) .root {
-  color-scheme: dark;
 }
 
 .control {
@@ -43,7 +38,7 @@
   inset-inline-end: var(--tritium-native-select-padding-x);
   width: 1.25em;
   height: 100%;
-  color: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  color: var(--muted-foreground, oklch(0.556 0 0));
   font-size: var(--typography-sm-font-size, 0.875rem);
   pointer-events: none;
 }
@@ -72,21 +67,21 @@
    standard pseudo-classes and attributes. */
 
 .control:hover:not(:disabled) {
-  --tritium-native-select-bg: var(--accent, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
+  --tritium-native-select-bg: var(--accent, oklch(0.97 0 0));
 }
 
 .control:focus-visible {
-  outline: var(--focus-ring-width, 2px) solid var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  outline: var(--focus-ring-width, 2px) solid var(--ring, oklch(0.708 0 0));
   outline-offset: var(--focus-ring-offset, 2px);
 }
 
 .control[aria-invalid='true'] {
-  --tritium-native-select-border: var(--destructive, light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216)));
+  --tritium-native-select-border: var(--destructive, oklch(0.577 0.245 27.325));
 }
 
 .control:disabled {
-  --tritium-native-select-bg: var(--muted, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
-  --tritium-native-select-fg: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  --tritium-native-select-bg: var(--muted, oklch(0.97 0 0));
+  --tritium-native-select-fg: var(--muted-foreground, oklch(0.556 0 0));
 
   cursor: not-allowed;
 }

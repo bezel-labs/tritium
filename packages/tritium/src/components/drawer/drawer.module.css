@@ -16,9 +16,6 @@
   width: var(--size-12, 48px);
   height: var(--size-1-5, 6px);
   border-radius: var(--radius-4xl, 26px);
-  background: var(--muted, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
+  background: var(--muted, oklch(0.97 0 0));
 }
 
-:global(.dark) .handle {
-  color-scheme: dark;
-}

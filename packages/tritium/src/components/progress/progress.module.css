@@ -2,8 +2,8 @@
 
 .root {
   --tritium-progress-height: var(--size-2, 8px);
-  --tritium-progress-track: var(--muted, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
-  --tritium-progress-fill: var(--primary, light-dark(oklch(0.205 0 0), oklch(0.922 0 0)));
+  --tritium-progress-track: var(--muted, oklch(0.97 0 0));
+  --tritium-progress-fill: var(--primary, oklch(0.205 0 0));
   --tritium-progress-duration: var(--duration-indeterminate, 1500ms);
 
   display: flex;
@@ -11,10 +11,6 @@
   gap: var(--size-1-5, 6px);
   width: 100%;
   font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
-}
-
-:global(.dark) .root {
-  color-scheme: dark;
 }
 
 .header {
@@ -28,13 +24,13 @@
 }
 
 .label {
-  color: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  color: var(--foreground, oklch(0.145 0 0));
   font-weight: var(--font-weight-semi-bold, 600);
 }
 
 .value {
   margin-inline-start: auto;
-  color: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  color: var(--muted-foreground, oklch(0.556 0 0));
   font-weight: var(--typography-xs-font-weight, 400);
   font-variant-numeric: tabular-nums;
 }

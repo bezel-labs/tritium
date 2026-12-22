@@ -1,8 +1,3 @@
-/* The root carries no layout of its own; it is here for the dark-mode color scheme. */
-:global(.dark) .root {
-  color-scheme: dark;
-}
-
 .list {
   display: flex;
   flex-wrap: wrap;
@@ -19,7 +14,7 @@
   justify-content: center;
   width: var(--size-10, 40px);
   height: var(--size-10, 40px);
-  color: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  color: var(--muted-foreground, oklch(0.556 0 0));
   font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
   font-size: var(--typography-sm-font-size, 0.875rem);
   user-select: none;

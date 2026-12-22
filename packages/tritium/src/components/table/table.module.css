@@ -2,39 +2,31 @@
 .container {
   position: relative;
   overflow: auto;
-  border: var(--border-default, 1px) solid var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)));
+  border: var(--border-default, 1px) solid var(--border, oklch(0.922 0 0));
   border-radius: var(--radius-lg, 10px);
-  background: var(--background, light-dark(oklch(1 0 0), oklch(0.145 0 0)));
-}
-
-:global(.dark) .container {
-  color-scheme: dark;
+  background: var(--background, oklch(1 0 0));
 }
 
 .root {
   --tritium-table-cell-px: var(--size-3, 12px);
   --tritium-table-cell-py: var(--size-2-5, 10px);
-  --tritium-table-header-bg: var(--background, light-dark(oklch(1 0 0), oklch(0.145 0 0)));
-  --tritium-table-row-hover-bg: var(--muted, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
-  --tritium-table-row-selected-bg: var(--accent, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
-  --tritium-table-row-stripe-bg: var(--muted, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
+  --tritium-table-header-bg: var(--background, oklch(1 0 0));
+  --tritium-table-row-hover-bg: var(--muted, oklch(0.97 0 0));
+  --tritium-table-row-selected-bg: var(--accent, oklch(0.97 0 0));
+  --tritium-table-row-stripe-bg: var(--muted, oklch(0.97 0 0));
   --tritium-table-sticky-z: var(--z-sticky, 1);
   --tritium-table-resizer-width: var(--size-2, 8px);
 
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  color: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  color: var(--foreground, oklch(0.145 0 0));
   font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
   font-size: var(--typography-sm-font-size, 0.875rem);
   font-weight: var(--typography-sm-font-weight, 400);
   line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
   letter-spacing: var(--typography-sm-letter-spacing, 0em);
   text-align: start;
-}
-
-:global(.dark) .root {
-  color-scheme: dark;
 }
 
 /* Resizing columns need a fixed layout so React Aria's widths are respected. */
@@ -58,9 +50,9 @@
   position: relative;
   box-sizing: border-box;
   padding: var(--tritium-table-cell-py) var(--tritium-table-cell-px);
-  border-bottom: var(--border-default, 1px) solid var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)));
+  border-bottom: var(--border-default, 1px) solid var(--border, oklch(0.922 0 0));
   background: var(--tritium-table-header-bg);
-  color: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  color: var(--muted-foreground, oklch(0.556 0 0));
   font-family: var(--typography-xs-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
   font-size: var(--typography-xs-font-size, 0.75rem);
   font-weight: var(--font-weight-semi-bold, 600);
@@ -113,7 +105,7 @@
 
 .sortIcon[data-direction] {
   opacity: 1;
-  color: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  color: var(--foreground, oklch(0.145 0 0));
 }
 
 /* Show only the arrow for the active direction. */
@@ -127,7 +119,7 @@
 }
 
 .column[data-focus-visible] {
-  outline: var(--focus-ring-width, 2px) solid var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  outline: var(--focus-ring-width, 2px) solid var(--ring, oklch(0.708 0 0));
   outline-offset: calc(var(--border-2, 2px) * -1);
 }
 
@@ -156,7 +148,7 @@
 .resizer[data-hovered],
 .resizer[data-resizing],
 .resizer[data-focus-visible] {
-  border-inline-end-color: var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  border-inline-end-color: var(--ring, oklch(0.708 0 0));
 }
 
 /* Rows and cells */
@@ -168,7 +160,7 @@
 .cell {
   box-sizing: border-box;
   padding: var(--tritium-table-cell-py) var(--tritium-table-cell-px);
-  border-bottom: var(--border-default, 1px) solid var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)));
+  border-bottom: var(--border-default, 1px) solid var(--border, oklch(0.922 0 0));
   overflow: hidden;
   text-overflow: ellipsis;
   outline: none;
@@ -200,11 +192,11 @@
 }
 
 .row[data-disabled] {
-  color: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  color: var(--muted-foreground, oklch(0.556 0 0));
 }
 
 .row[data-focus-visible] .cell:first-child,
 .cell[data-focus-visible] {
-  outline: var(--focus-ring-width, 2px) solid var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  outline: var(--focus-ring-width, 2px) solid var(--ring, oklch(0.708 0 0));
   outline-offset: calc(var(--border-2, 2px) * -1);
 }

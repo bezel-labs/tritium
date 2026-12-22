@@ -37,15 +37,10 @@
   border: 0;
 }
 
-/* Without Bezel's theme, the light-dark() defaults follow the app's .dark class. */
-:global(.dark) .set {
-  color-scheme: dark;
-}
-
 .legend {
   padding: var(--size-0, 0px);
   margin-block-end: var(--size-1, 4px);
-  color: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  color: var(--foreground, oklch(0.145 0 0));
   font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
   font-size: var(--typography-sm-font-size, 0.875rem);
   font-weight: var(--font-weight-semi-bold, 600);

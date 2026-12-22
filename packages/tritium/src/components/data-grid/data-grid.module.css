@@ -4,11 +4,6 @@
   gap: var(--size-3, 12px);
 }
 
-/* The footer's muted text uses a light-dark() default. */
-:global(.dark) .root {
-  color-scheme: dark;
-}
-
 .toolbar,
 .footer,
 .pager {
@@ -29,7 +24,7 @@
 
 .footer {
   justify-content: space-between;
-  color: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  color: var(--muted-foreground, oklch(0.556 0 0));
   font-family: var(--typography-xs-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
   font-size: var(--typography-xs-font-size, 0.75rem);
   line-height: var(--typography-xs-line-height, calc(1 / 0.75));

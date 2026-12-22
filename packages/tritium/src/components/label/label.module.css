@@ -1,5 +1,5 @@
 .root {
-  color: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  color: var(--foreground, oklch(0.145 0 0));
   font-family: var(--typography-xs-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
   font-size: var(--typography-xs-font-size, 0.75rem);
   font-weight: var(--font-weight-semi-bold, 600);
@@ -7,12 +7,7 @@
   letter-spacing: var(--typography-xs-letter-spacing, 0em);
 }
 
-/* Without Bezel's theme, the light-dark() defaults follow the app's .dark class. */
-:global(.dark) .root {
-  color-scheme: dark;
-}
-
 .required::after {
   content: ' *';
-  color: var(--destructive, light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216)));
+  color: var(--destructive, oklch(0.577 0.245 27.325));
 }

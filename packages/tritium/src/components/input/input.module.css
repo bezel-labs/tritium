@@ -6,23 +6,17 @@
 .group {
   --tritium-input-height: var(--size-10, 40px);
   --tritium-input-padding-x: var(--size-3, 12px);
-  --tritium-input-bg: var(--background, light-dark(oklch(1 0 0), oklch(0.145 0 0)));
-  --tritium-input-bg-hover: var(--accent, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
-  --tritium-input-fg: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
-  --tritium-input-border: var(--input, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 15%)));
-  --tritium-input-placeholder: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  --tritium-input-bg: var(--background, oklch(1 0 0));
+  --tritium-input-bg-hover: var(--accent, oklch(0.97 0 0));
+  --tritium-input-fg: var(--foreground, oklch(0.145 0 0));
+  --tritium-input-border: var(--input, oklch(0.922 0 0));
+  --tritium-input-placeholder: var(--muted-foreground, oklch(0.556 0 0));
 
   font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
   font-size: var(--typography-sm-font-size, 0.875rem);
   font-weight: var(--typography-sm-font-weight, 400);
   line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
   letter-spacing: var(--typography-sm-letter-spacing, 0em);
-}
-
-/* Without Bezel's theme, the light-dark() defaults follow the app's .dark class. */
-:global(.dark) .root,
-:global(.dark) .group {
-  color-scheme: dark;
 }
 
 .root {
@@ -75,7 +69,7 @@
   display: inline-flex;
   flex: none;
   align-items: center;
-  color: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  color: var(--muted-foreground, oklch(0.556 0 0));
 }
 
 .content > svg {
@@ -113,26 +107,26 @@
 .root[data-invalid],
 .root[aria-invalid='true'],
 .group:has([data-invalid], [aria-invalid='true']) {
-  --tritium-input-border: var(--destructive, light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216)));
+  --tritium-input-border: var(--destructive, oklch(0.577 0.245 27.325));
 }
 
 /* The focus ring is an outline, separate from the border, so an invalid field
    keeps the destructive border and still shows the ring. */
 .root[data-focus-visible]:not(.bare),
 .group:has([data-focus-visible]) {
-  outline: var(--focus-ring-width, 2px) solid var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  outline: var(--focus-ring-width, 2px) solid var(--ring, oklch(0.708 0 0));
   outline-offset: var(--focus-ring-offset, 2px);
 }
 
 .root[readonly],
 .group:has([readonly]) {
-  --tritium-input-bg: var(--muted, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
+  --tritium-input-bg: var(--muted, oklch(0.97 0 0));
 }
 
 .root[data-disabled],
 .group:has([data-disabled]) {
-  --tritium-input-bg: var(--muted, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
-  --tritium-input-fg: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  --tritium-input-bg: var(--muted, oklch(0.97 0 0));
+  --tritium-input-fg: var(--muted-foreground, oklch(0.556 0 0));
 
   cursor: not-allowed;
 }

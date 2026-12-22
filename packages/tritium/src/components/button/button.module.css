@@ -26,46 +26,41 @@
   cursor: pointer;
 }
 
-/* Without Bezel's theme, the light-dark() defaults follow the app's .dark class. */
-:global(.dark) .root {
-  color-scheme: dark;
-}
-
 /* Variants */
 
 .primary {
-  --tritium-button-bg: var(--primary, light-dark(oklch(0.205 0 0), oklch(0.922 0 0)));
-  --tritium-button-fg: var(--primary-foreground, light-dark(oklch(0.985 0 0), oklch(0.205 0 0)));
+  --tritium-button-bg: var(--primary, oklch(0.205 0 0));
+  --tritium-button-fg: var(--primary-foreground, oklch(0.985 0 0));
 }
 
 .secondary {
-  --tritium-button-bg: var(--secondary, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
-  --tritium-button-fg: var(--secondary-foreground, light-dark(oklch(0.205 0 0), oklch(0.985 0 0)));
+  --tritium-button-bg: var(--secondary, oklch(0.97 0 0));
+  --tritium-button-fg: var(--secondary-foreground, oklch(0.205 0 0));
 }
 
 .tertiary {
-  --tritium-button-bg: var(--tertiary, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
-  --tritium-button-fg: var(--tertiary-foreground, light-dark(oklch(0.205 0 0), oklch(0.985 0 0)));
+  --tritium-button-bg: var(--tertiary, oklch(0.97 0 0));
+  --tritium-button-fg: var(--tertiary-foreground, oklch(0.205 0 0));
 }
 
 .destructive {
-  --tritium-button-bg: var(--destructive, light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216)));
+  --tritium-button-bg: var(--destructive, oklch(0.577 0.245 27.325));
   --tritium-button-fg: var(--destructive-foreground, oklch(0.985 0 0));
 }
 
 /* Unfilled variants hover to the accent surface, like shadcn's hover:bg-accent. */
 .outline,
 .ghost {
-  --tritium-button-bg-hover: var(--accent, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
+  --tritium-button-bg-hover: var(--accent, oklch(0.97 0 0));
   --tritium-button-bg-pressed: color-mix(in oklab, var(--tritium-button-bg-hover) calc(var(--opacity-pressed, 0.8) * 100%), transparent);
-  --tritium-button-fg: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  --tritium-button-fg: var(--foreground, oklch(0.145 0 0));
 }
 
 .outline {
-  --tritium-button-bg: var(--background, light-dark(oklch(1 0 0), oklch(0.145 0 0)));
+  --tritium-button-bg: var(--background, oklch(1 0 0));
 
   border-width: var(--border-default, 1px);
-  border-color: var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)));
+  border-color: var(--border, oklch(0.922 0 0));
 }
 
 .ghost {
@@ -76,7 +71,7 @@
   --tritium-button-bg: transparent;
   --tritium-button-bg-hover: transparent;
   --tritium-button-bg-pressed: transparent;
-  --tritium-button-fg: var(--primary, light-dark(oklch(0.205 0 0), oklch(0.922 0 0)));
+  --tritium-button-fg: var(--primary, oklch(0.205 0 0));
 
   text-underline-offset: var(--size-1, 4px);
 }
@@ -141,20 +136,20 @@
 }
 
 .root[data-focus-visible] {
-  outline: var(--focus-ring-width, 2px) solid var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  outline: var(--focus-ring-width, 2px) solid var(--ring, oklch(0.708 0 0));
   outline-offset: var(--focus-ring-offset, 2px);
 }
 
 /* Disabled mutes the label and fills solid variants with the muted surface.
    Variants without a fill (outline, ghost, link) keep their own background. */
 .root[data-disabled] {
-  --tritium-button-fg: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  --tritium-button-fg: var(--muted-foreground, oklch(0.556 0 0));
 
   cursor: not-allowed;
 }
 
 .root[data-disabled]:not(.outline, .ghost, .link) {
-  --tritium-button-bg: var(--muted, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
+  --tritium-button-bg: var(--muted, oklch(0.97 0 0));
 }
 
 /* Pending keeps the variant colors, so it reads as busy rather than unavailable. */

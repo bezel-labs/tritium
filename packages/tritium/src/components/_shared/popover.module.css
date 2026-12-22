@@ -8,19 +8,15 @@
 
   box-sizing: border-box;
   min-width: var(--trigger-width);
-  border: var(--border-default, 1px) solid var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)));
+  border: var(--border-default, 1px) solid var(--border, oklch(0.922 0 0));
   border-radius: var(--radius-lg, 10px);
-  background: var(--popover, light-dark(oklch(1 0 0), oklch(0.205 0 0)));
+  background: var(--popover, oklch(1 0 0));
   box-shadow: var(--tritium-popover-shadow);
-  color: var(--popover-foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  color: var(--popover-foreground, oklch(0.145 0 0));
   font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
   font-size: var(--typography-sm-font-size, 0.875rem);
   line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
   letter-spacing: var(--typography-sm-letter-spacing, 0em);
-}
-
-:global(.dark) .root {
-  color-scheme: dark;
 }
 
 /* A popover holding free content (Popover, Date Picker) rather than a list. */

@@ -37,8 +37,8 @@ const placeholder = {
   alignItems: 'center',
   justifyContent: 'center',
   height: '100%',
-  background: 'var(--muted, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)))',
-  color: 'var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)))',
+  background: 'var(--muted, oklch(0.97 0 0))',
+  color: 'var(--muted-foreground, oklch(0.556 0 0))',
 };
 
 export const Default: Story = {

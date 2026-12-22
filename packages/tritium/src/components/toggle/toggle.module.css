@@ -4,9 +4,9 @@
   --tritium-toggle-bg: transparent;
   /* A toggle has no fill at rest, so it hovers to the accent surface, like a ghost Button.
      Pressed is that surface at the pressed opacity. */
-  --tritium-toggle-bg-hover: var(--accent, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
+  --tritium-toggle-bg-hover: var(--accent, oklch(0.97 0 0));
   --tritium-toggle-bg-pressed: color-mix(in oklab, var(--tritium-toggle-bg-hover) calc(var(--opacity-pressed, 0.8) * 100%), transparent);
-  --tritium-toggle-fg: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  --tritium-toggle-fg: var(--foreground, oklch(0.145 0 0));
   --tritium-toggle-border: transparent;
 
   box-sizing: border-box;
@@ -29,11 +29,6 @@
   cursor: pointer;
 }
 
-/* Without Bezel's theme, the light-dark() defaults follow the app's .dark class. */
-:global(.dark) .root {
-  color-scheme: dark;
-}
-
 .root > svg {
   flex: none;
   width: 1.25em;
@@ -43,7 +38,7 @@
 /* Variants */
 
 .outline {
-  --tritium-toggle-border: var(--input, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 15%)));
+  --tritium-toggle-border: var(--input, oklch(0.922 0 0));
 }
 
 /* Sizes (default is set on .root). Heights match Button. */
@@ -80,17 +75,17 @@
 }
 
 .root[data-selected] {
-  --tritium-toggle-bg: var(--accent, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
-  --tritium-toggle-fg: var(--accent-foreground, light-dark(oklch(0.205 0 0), oklch(0.985 0 0)));
+  --tritium-toggle-bg: var(--accent, oklch(0.97 0 0));
+  --tritium-toggle-fg: var(--accent-foreground, oklch(0.205 0 0));
 }
 
 .root[data-focus-visible] {
-  outline: var(--focus-ring-width, 2px) solid var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  outline: var(--focus-ring-width, 2px) solid var(--ring, oklch(0.708 0 0));
   outline-offset: var(--focus-ring-offset, 2px);
 }
 
 .root[data-disabled] {
-  --tritium-toggle-fg: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  --tritium-toggle-fg: var(--muted-foreground, oklch(0.556 0 0));
 
   cursor: not-allowed;
 }

@@ -1,5 +1,5 @@
 .root {
-  --tritium-separator-color: var(--border-subtle, light-dark(oklch(0.922 0 0 / 40%), oklch(1 0 0 / 5%)));
+  --tritium-separator-color: var(--border-subtle, oklch(0.922 0 0 / 40%));
 
   flex: none;
   align-self: stretch;
@@ -7,10 +7,6 @@
   border: 0;
   margin: var(--size-0, 0px);
   background: var(--tritium-separator-color);
-}
-
-:global(.dark) .root {
-  color-scheme: dark;
 }
 
 .horizontal {

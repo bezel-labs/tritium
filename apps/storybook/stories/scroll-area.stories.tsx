@@ -28,11 +28,11 @@ export const Default: Story = {
   render: (args) => (
     <ScrollArea
       {...args}
-      style={{ width: 240, height: 200, border: '1px solid var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)))', borderRadius: 8 }}
+      style={{ width: 240, height: 200, border: '1px solid var(--border, oklch(0.922 0 0))', borderRadius: 8 }}
     >
       <div style={{ padding: 16 }}>
         {tags.map((tag) => (
-          <div key={tag} style={{ padding: '6px 0', borderBottom: '1px solid var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)))' }}>
+          <div key={tag} style={{ padding: '6px 0', borderBottom: '1px solid var(--border, oklch(0.922 0 0))' }}>
             {tag}
           </div>
         ))}
@@ -46,13 +46,13 @@ export const Horizontal: Story = {
   render: (args) => (
     <ScrollArea
       {...args}
-      style={{ width: 320, border: '1px solid var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)))', borderRadius: 8 }}
+      style={{ width: 320, border: '1px solid var(--border, oklch(0.922 0 0))', borderRadius: 8 }}
     >
       <div style={{ display: 'flex', gap: 12, padding: 16, width: 'max-content' }}>
         {Array.from({ length: 12 }, (_, index) => (
           <div
             key={index}
-            style={{ width: 96, height: 96, borderRadius: 8, background: 'var(--muted, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)))' }}
+            style={{ width: 96, height: 96, borderRadius: 8, background: 'var(--muted, oklch(0.97 0 0))' }}
           />
         ))}
       </div>

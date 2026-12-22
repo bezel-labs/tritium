@@ -6,7 +6,7 @@ import { Controls, Description, Heading, Stories, Title } from '@storybook/addon
 import '@bezel-labs/tritium/variables.css'
 import './preview.css'
 import { CONTEXTS, FONTS } from '@bezel-labs/tritium'
-import { scopeLiveThemes, setLiveTheme, syncLiveColorScheme } from '../foundations/live-theme'
+import { scopeLiveThemes, setLiveTheme } from '../foundations/live-theme'
 import { readActiveContext } from '../foundations/token-environment'
 import { applyContext } from '../foundations/apply-context'
 import { isNoTokens, setNoTokens, withTokensVisible } from '../foundations/no-tokens'
@@ -27,7 +27,6 @@ startLivePreviewReceiver({
     // the context, which picks up the latest live theme.
     if (isNoTokens()) return setNoTokens(true)
     setLiveTheme(readActiveContext())
-    syncLiveColorScheme()
   },
 })
 

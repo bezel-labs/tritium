@@ -18,7 +18,7 @@ Tritium needs React 19. `react`, `react-dom`, `react-aria-components` and `@inte
 
 ### Load the design tokens
 
-Tritium components read their colors, typography, spacing and other values from CSS variables. Without any of them, components still render in a neutral black, white and gray theme like shadcn/ui's, with dark mode following a `dark` class on `<html>`. To apply a design, import one file of variables near your app's root:
+Tritium components read their colors, typography, spacing and other values from CSS variables. Without any of them, components still render in a neutral black, white and gray theme like shadcn/ui's. Themes, dark mode included, come from your Bezel contexts. To apply a design, import one file of variables near your app's root:
 
 - **Tritium's own tokens:** `import '@bezel-labs/tritium/variables.css';`
 - **Your own tokens:** if your app uses [Bezel Kit](https://www.npmjs.com/package/@bezel-labs/bezel-kit), import its generated `variables.css` instead (by default `src/bezel/variables.css`). The variable names must match the ones in Tritium's [`design-tokens.json`](design-tokens.json), so start your app's tokens from that file. A variable your app doesn't define falls back to the neutral default.
@@ -77,7 +77,7 @@ Issues and pull requests are welcome. This package lives in a monorepo with its 
 - Build on React Aria Components where a suitable primitive exists.
 - Style each component with a CSS Module (`<name>.module.css`) imported as `styles`, and join classes with `cx` from `_shared/cx`. Use short class names (`.root`, `.content`, `.sizeSm`) and keep the `--tritium-` prefix on custom properties, which CSS Modules don't scope.
 - Give every root and part a `data-slot` (`<component>`, `<component>-<part>`), placed before `{...props}`. Style another component through its `data-slot`, never its classes.
-- Read every token with its hard-coded default, `var(--token, <default>)`, using the neutral values already used across the components. Colors use `light-dark(<light>, <dark>)`, and a root with such colors sets `:global(.dark) .root { color-scheme: dark; }`.
+- Read every token with its hard-coded default, `var(--token, <default>)`, using the neutral values already used across the components. Component CSS has no theme logic: themes come from the Bezel tokens.
 - Show hover and pressed as the resting color at `--opacity-hover` / `--opacity-pressed`, and set easing only through `*-timing-function` longhands.
 
 ## License

@@ -1,5 +1,5 @@
 .root {
-  --tritium-typography-fg: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  --tritium-typography-fg: var(--foreground, oklch(0.145 0 0));
 
   margin: var(--size-0, 0px);
   color: var(--tritium-typography-fg);
@@ -8,10 +8,6 @@
   font-weight: var(--typography-sm-font-weight, 400);
   line-height: var(--typography-sm-line-height, calc(1.25 / 0.875));
   letter-spacing: var(--typography-sm-letter-spacing, 0em);
-}
-
-:global(.dark) .root {
-  color-scheme: dark;
 }
 
 /* Headings */
@@ -47,7 +43,7 @@
 /* Body */
 
 .lead {
-  --tritium-typography-fg: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  --tritium-typography-fg: var(--muted-foreground, oklch(0.556 0 0));
 
   font-size: var(--typography-base-font-size, 1rem);
   line-height: var(--typography-base-line-height, calc(1.5 / 1));
@@ -70,19 +66,19 @@
 }
 
 .muted {
-  --tritium-typography-fg: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  --tritium-typography-fg: var(--muted-foreground, oklch(0.556 0 0));
 }
 
 .blockquote {
   padding-inline-start: var(--size-4, 16px);
-  border-inline-start: var(--border-2, 2px) solid var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)));
+  border-inline-start: var(--border-2, 2px) solid var(--border, oklch(0.922 0 0));
   font-style: italic;
 }
 
 .code {
   padding: var(--size-0-5, 2px) var(--size-1-5, 6px);
   border-radius: var(--radius-sm, 6px);
-  background: var(--muted, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
+  background: var(--muted, oklch(0.97 0 0));
   font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
   font-size: var(--typography-xs-font-size, 0.75rem);
   font-weight: var(--font-weight-semi-bold, 600);

@@ -33,12 +33,12 @@ const settings = <Icon d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM8 1.5v2M8 
 
 function Shell({ children, ...props }: { children: ReactNode } & Partial<React.ComponentProps<typeof Sidebar>>) {
   return (
-    <SidebarProvider style={{ height: 420, border: '1px solid var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)))', overflow: 'hidden' }}>
+    <SidebarProvider style={{ height: 420, border: '1px solid var(--border, oklch(0.922 0 0))', overflow: 'hidden' }}>
       <Sidebar {...props} aria-label="Main">
         {children}
       </Sidebar>
       <SidebarInset>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: 12, borderBottom: '1px solid var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)))' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: 12, borderBottom: '1px solid var(--border, oklch(0.922 0 0))' }}>
           <SidebarTrigger />
           <span style={{ fontWeight: 600 }}>Dashboard</span>
         </div>

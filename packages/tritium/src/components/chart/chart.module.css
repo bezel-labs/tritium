@@ -5,8 +5,8 @@
   --tritium-chart-color-3: var(--chart-3, oklch(0.439 0 0));
   --tritium-chart-color-4: var(--chart-4, oklch(0.371 0 0));
   --tritium-chart-color-5: var(--chart-5, oklch(0.269 0 0));
-  --tritium-chart-grid: var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)));
-  --tritium-chart-tick: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  --tritium-chart-grid: var(--border, oklch(0.922 0 0));
+  --tritium-chart-tick: var(--muted-foreground, oklch(0.556 0 0));
   --tritium-chart-shadow: 0 var(--size-1, 4px) var(--size-3, 12px) oklch(0 0 0 / 0.12);
 
   box-sizing: border-box;
@@ -17,14 +17,7 @@
   font-size: var(--typography-xs-font-size, 0.75rem);
   line-height: var(--typography-xs-line-height, calc(1 / 0.75));
   letter-spacing: var(--typography-xs-letter-spacing, 0em);
-  color: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
-}
-
-/* Without Bezel's theme, the light-dark() defaults follow the app's .dark class. */
-:global(.dark) .root,
-:global(.dark) .tooltip,
-:global(.dark) .legend {
-  color-scheme: dark;
+  color: var(--foreground, oklch(0.145 0 0));
 }
 
 .root > :global(.recharts-responsive-container) {
@@ -61,22 +54,22 @@
 
 .root :global(.recharts-rectangle.recharts-tooltip-cursor),
 .root :global(.recharts-bar-background-rectangle) {
-  fill: var(--muted, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
+  fill: var(--muted, oklch(0.97 0 0));
   stroke: none;
 }
 
 .root :global(.recharts-sector) {
-  stroke: var(--background, light-dark(oklch(1 0 0), oklch(0.145 0 0)));
+  stroke: var(--background, oklch(1 0 0));
 }
 
 .root :global(.recharts-layer):focus-visible,
 .root :global(.recharts-surface):focus-visible {
-  outline: var(--focus-ring-width, 2px) solid var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  outline: var(--focus-ring-width, 2px) solid var(--ring, oklch(0.708 0 0));
   outline-offset: var(--size-1, 4px);
 }
 
 .root :global(.recharts-text.recharts-label) {
-  fill: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  fill: var(--foreground, oklch(0.145 0 0));
 }
 
 /* Tooltip */
@@ -85,11 +78,11 @@
   box-sizing: border-box;
   min-width: var(--size-32, 128px);
   padding: var(--size-2, 8px) var(--size-2-5, 10px);
-  border: var(--border-default, 1px) solid var(--border, light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%)));
+  border: var(--border-default, 1px) solid var(--border, oklch(0.922 0 0));
   border-radius: var(--radius-md, 8px);
-  background: var(--popover, light-dark(oklch(1 0 0), oklch(0.205 0 0)));
+  background: var(--popover, oklch(1 0 0));
   box-shadow: var(--tritium-chart-shadow);
-  color: var(--popover-foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  color: var(--popover-foreground, oklch(0.145 0 0));
   font-family: var(--typography-xs-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
   font-size: var(--typography-xs-font-size, 0.75rem);
   line-height: var(--typography-xs-line-height, calc(1 / 0.75));
@@ -116,11 +109,11 @@
   flex: none;
   width: var(--size-3, 12px);
   height: var(--size-3, 12px);
-  color: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  color: var(--muted-foreground, oklch(0.556 0 0));
 }
 
 .tooltipName {
-  color: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  color: var(--muted-foreground, oklch(0.556 0 0));
 }
 
 .tooltipValue {
@@ -128,7 +121,7 @@
   padding-inline-start: var(--size-4, 16px);
   font-variant-numeric: tabular-nums;
   font-weight: var(--font-weight-semi-bold, 600);
-  color: var(--popover-foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  color: var(--popover-foreground, oklch(0.145 0 0));
 }
 
 /* Indicators */
@@ -138,7 +131,7 @@
   box-sizing: border-box;
   align-self: stretch;
   border-radius: var(--radius-sm, 6px);
-  --tritium-chart-indicator-color: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  --tritium-chart-indicator-color: var(--foreground, oklch(0.145 0 0));
 }
 
 .indicatorDot {
@@ -181,13 +174,13 @@
   display: flex;
   align-items: center;
   gap: var(--size-1-5, 6px);
-  color: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  color: var(--foreground, oklch(0.145 0 0));
 }
 
 .legendItem > svg {
   width: var(--size-3, 12px);
   height: var(--size-3, 12px);
-  color: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  color: var(--muted-foreground, oklch(0.556 0 0));
 }
 
 .swatch {

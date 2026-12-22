@@ -1,10 +1,10 @@
 .root {
   --tritium-slider-track-size: var(--size-1-5, 6px);
   --tritium-slider-thumb-size: var(--size-4, 16px);
-  --tritium-slider-track: var(--muted, light-dark(oklch(0.97 0 0), oklch(0.269 0 0)));
-  --tritium-slider-fill: var(--primary, light-dark(oklch(0.205 0 0), oklch(0.922 0 0)));
-  --tritium-slider-thumb-bg: var(--background, light-dark(oklch(1 0 0), oklch(0.145 0 0)));
-  --tritium-slider-thumb-border: var(--primary, light-dark(oklch(0.205 0 0), oklch(0.922 0 0)));
+  --tritium-slider-track: var(--muted, oklch(0.97 0 0));
+  --tritium-slider-fill: var(--primary, oklch(0.205 0 0));
+  --tritium-slider-thumb-bg: var(--background, oklch(1 0 0));
+  --tritium-slider-thumb-border: var(--primary, oklch(0.205 0 0));
 
   display: flex;
   flex-direction: column;
@@ -12,11 +12,6 @@
   width: 100%;
   font-family: var(--typography-sm-font-family, var(--font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"));
   touch-action: none;
-}
-
-/* Without Bezel's theme, the light-dark() defaults follow the app's .dark class. */
-:global(.dark) .root {
-  color-scheme: dark;
 }
 
 .root[data-orientation='vertical'] {
@@ -37,13 +32,13 @@
 }
 
 .label {
-  color: var(--foreground, light-dark(oklch(0.145 0 0), oklch(0.985 0 0)));
+  color: var(--foreground, oklch(0.145 0 0));
   font-weight: var(--font-weight-semi-bold, 600);
 }
 
 .output {
   margin-inline-start: auto;
-  color: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  color: var(--muted-foreground, oklch(0.556 0 0));
   font-variant-numeric: tabular-nums;
 }
 
@@ -128,11 +123,11 @@
    one at the pressed opacity, like a primary Button. */
 
 .thumb[data-hovered] {
-  --tritium-slider-thumb-border: color-mix(in oklab, var(--primary, light-dark(oklch(0.205 0 0), oklch(0.922 0 0))) calc(var(--opacity-hover, 0.9) * 100%), transparent);
+  --tritium-slider-thumb-border: color-mix(in oklab, var(--primary, oklch(0.205 0 0)) calc(var(--opacity-hover, 0.9) * 100%), transparent);
 }
 
 .thumb[data-dragging] {
-  --tritium-slider-thumb-border: color-mix(in oklab, var(--primary, light-dark(oklch(0.205 0 0), oklch(0.922 0 0))) calc(var(--opacity-pressed, 0.8) * 100%), transparent);
+  --tritium-slider-thumb-border: color-mix(in oklab, var(--primary, oklch(0.205 0 0)) calc(var(--opacity-pressed, 0.8) * 100%), transparent);
 }
 
 .thumb[data-dragging] {
@@ -140,13 +135,13 @@
 }
 
 .thumb[data-focus-visible] {
-  outline: var(--focus-ring-width, 2px) solid var(--ring, light-dark(oklch(0.708 0 0), oklch(0.556 0 0)));
+  outline: var(--focus-ring-width, 2px) solid var(--ring, oklch(0.708 0 0));
   outline-offset: var(--focus-ring-offset, 2px);
 }
 
 .root[data-disabled] {
-  --tritium-slider-fill: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
-  --tritium-slider-thumb-border: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  --tritium-slider-fill: var(--muted-foreground, oklch(0.556 0 0));
+  --tritium-slider-thumb-border: var(--muted-foreground, oklch(0.556 0 0));
 }
 
 .root[data-disabled] .thumb {
@@ -154,5 +149,5 @@
 }
 
 .root[data-disabled] .label {
-  color: var(--muted-foreground, light-dark(oklch(0.556 0 0), oklch(0.708 0 0)));
+  color: var(--muted-foreground, oklch(0.556 0 0));
 }

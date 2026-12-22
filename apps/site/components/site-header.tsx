@@ -11,6 +11,7 @@ const LINKS = [
   { href: '/docs/introduction', label: 'Docs', match: '/docs' },
   { href: '/foundations/colors', label: 'Foundations', match: '/foundations' },
   { href: '/components/accordion', label: 'Components', match: '/components' },
+  { href: '/pro/pricing', label: 'Pricing', match: '/pro' },
 ];
 
 export function SiteHeader() {

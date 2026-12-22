@@ -2385,6 +2385,31 @@ html:not(.dark) .hero__glow {
   justify-content: flex-start;
 }
 
+/* One centered column: the Tritium Pro call to action under Discover. */
+.discover--single {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: auto;
+  margin-top: var(--size-10);
+  text-align: center;
+}
+
+.discover--single .discover__copy {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+.discover--single .discover__copy .hero__actions {
+  justify-content: center;
+}
+
+/* Overrides .discover__copy p for the small label above the heading */
+.discover__copy .discover__eyebrow {
+  margin: var(--size-0) var(--size-0) var(--size-3);
+  color: var(--primary);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-semi-bold);
+}
+
 .fan {
   position: relative;
   height: var(--size-80);

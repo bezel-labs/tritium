@@ -53,6 +53,7 @@ export function Landing({ componentCount }: { componentCount: number }) {
       <BezelSection />
       <Principles />
       <Discover />
+      <ProTeaser />
       <SiteFooter />
     </div>
   );
@@ -408,12 +409,37 @@ function Discover() {
   );
 }
 
+// ---------- Tritium Pro ----------
+
+/** Points to the Tritium Pro pages (/pro), which run as their own app on this domain. */
+function ProTeaser() {
+  return (
+    <section className="discover discover--single" aria-labelledby="pro-title">
+      <div className="discover__copy">
+        <p className="discover__eyebrow">Tritium Pro · Coming soon</p>
+        <h2 id="pro-title">More components and complete page blocks</h2>
+        <p>
+          Pro adds a larger set of components and ready-made blocks, built the same way as this
+          library and installed the same way. Join the waitlist to hear when it opens.
+        </p>
+        <div className="hero__actions">
+          <Pill href="/pro/pricing#waitlist" solid>
+            Join the waitlist
+          </Pill>
+          <Pill href="/pro/pricing">See plans</Pill>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 // ---------- Footer ----------
 
 const FOOTER_LINKS = [
   { href: '/docs/introduction', label: 'Docs' },
   { href: '/foundations/colors', label: 'Foundations' },
   { href: '/components/accordion', label: 'Components' },
+  { href: '/pro/pricing', label: 'Pricing' },
   { href: '/docs/code-of-conduct', label: 'Code of conduct' },
   { href: 'https://bezel.new', label: 'Bezel' },
   { href: '/docs/installation', label: 'Install' },

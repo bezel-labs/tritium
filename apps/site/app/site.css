@@ -1999,10 +1999,8 @@ html:not(.dark) .hero__glow {
 }
 
 .guide-row__copy .guide-row__note {
-  padding-top: var(--size-4);
-  border-top: var(--border-default) solid var(--border);
   color: var(--foreground);
-  font-size: var(--site-text);
+  font-size: var(--site-text-sm);
 }
 
 .guide-row__copy p {
@@ -2152,67 +2150,36 @@ html:not(.dark) .hero__glow {
 
 .sync-directions {
   display: grid;
-  gap: var(--size-5);
-}
-
-.sync-direction {
-  padding: var(--size-5);
-  border-radius: var(--radius-2xl);
-  background: var(--muted);
-}
-
-.sync-direction h4 {
+  align-self: center;
   margin: var(--size-0);
+}
+
+/* Two plain rows on a hairline: the direction, with the one command that does it below. */
+.sync-direction {
+  display: grid;
+  justify-items: start;
+  gap: var(--size-2);
+  padding-block: var(--size-5);
+}
+
+.sync-direction + .sync-direction {
+  border-top: var(--border-default) solid var(--border);
+}
+
+.sync-direction dt {
   font-size: var(--text-4xl);
   font-weight: var(--font-weight-semi-bold);
 }
 
-.sync-direction p {
-  margin: var(--size-2) var(--size-0) var(--size-0);
-  color: var(--muted-foreground);
-  font-size: var(--site-text-sm);
-  line-height: 1.6;
+.sync-direction dd {
+  margin: var(--size-0);
 }
 
-.sync-direction ol {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--size-2);
-  margin: var(--size-4) var(--size-0) var(--size-0);
-  padding: var(--size-0);
-  list-style: none;
-}
-
-/* A drawn chevron between steps: the order is the point. */
-.sync-direction li {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--size-2);
-}
-
-.sync-direction li + li::before {
-  content: '';
-  width: var(--size-1-5);
-  height: var(--size-1-5);
-  border-top: var(--border-default) solid var(--muted-foreground);
-  border-right: var(--border-default) solid var(--muted-foreground);
-  transform: rotate(45deg);
-}
-
-.sync-direction code,
-.sync-directions__more code {
+.sync-direction code {
   padding: var(--size-1) var(--size-2);
   border-radius: var(--radius-sm);
   background: var(--background);
   font-size: var(--site-text-xs);
-}
-
-.sync-directions__more {
-  margin: var(--size-0);
-  color: var(--muted-foreground);
-  font-size: var(--site-text-sm);
-  line-height: 2;
 }
 
 @media (max-width: 1100px) {

@@ -10,8 +10,8 @@ import { GUIDE_VIDEOS, VideoPanel } from './video-panel';
 
 const GUIDE = {
   lead: 'Style with Bezel',
-  body: 'Tritium plugs straight into Bezel. Change a color, a font or a corner radius in Bezel’s guides and watch every Tritium component restyle in the live preview as you go. When it looks right, sync the tokens into your project: a full rebrand or a small restyle, with no component code to touch.',
-  note: 'Bezel’s Free plan covers most projects: create your design system, use the guides and AI credits, and connect your coding agent over MCP. No credit card required.',
+  body: 'Change a color, font or corner radius in Bezel and watch every Tritium component restyle live. When it looks right, sync the tokens to your project. No component code to touch.',
+  note: 'Free to start. No credit card required.',
   video: GUIDE_VIDEOS.color,
   alt: 'A looping demo of the Bezel AI assistant taking a color request, generating a palette with color options and updating the live preview to the selected teal.',
   link: { href: 'https://bezel.new', label: 'Start free in Bezel' },
@@ -37,58 +37,30 @@ function GuideRow() {
 // ---------- The pipeline: how a token reaches a component ----------
 
 const STEPS = [
-  {
-    title: 'Decide in a guide',
-    text: 'Bezel’s guides take one decision at a time, with a live preview and WCAG contrast beside every color.',
-    detail: 'design-tokens.json',
-  },
-  {
-    title: 'Preview live',
-    text: 'During development, Bezel streams each edit into Tritium’s local Storybook as you make it, before anything reaches the repo.',
-    detail: 'Live preview',
-  },
-  {
-    title: 'Sync',
-    text: 'Pull the new revision into the repo. Bezel writes the CSS variables, contexts and fonts Tritium reads.',
-    detail: 'npx bezel sync',
-  },
-  {
-    title: 'Ship',
-    text: 'Every component picks up the new values in every context, and no component code changes.',
-    detail: 'variables.css',
-  },
+  { title: 'Decide', text: 'Pick colors, type and radii in Bezel’s guides.', detail: 'design-tokens.json' },
+  { title: 'Preview', text: 'See every edit on Tritium components as you make it.', detail: 'Live preview' },
+  { title: 'Sync', text: 'Pull the tokens into your repo.', detail: 'npx bezel sync' },
+  { title: 'Ship', text: 'Every component follows. No code changes.', detail: 'variables.css' },
 ];
 
 const INSTALL_MCP = 'npx @bezel-labs/bezel-kit@latest install-mcp';
 
+/** Each direction, as the one command that does it. */
 const SYNC = [
-  {
-    direction: 'From Bezel to your project',
-    text: 'Changes made in Bezel land in design-tokens.json, and every Tritium component follows.',
-    steps: ['get-design-tokens-file', 'npx bezel sync'],
-  },
-  {
-    direction: 'From your project to Bezel',
-    text: 'Styles you add in code become new tokens; your agent pushes them back to Bezel, new contexts included.',
-    steps: ['npx bezel diff --json', 'push-design-tokens'],
-  },
+  { direction: 'Bezel to code', step: 'npx bezel sync' },
+  { direction: 'Code to Bezel', step: 'push-design-tokens' },
 ];
 
 /** Bezel's design guides styling Tritium: try them, then follow the token to production. */
 export function BezelSection() {
   return (
     <section className="bezel-section" aria-labelledby="bezel-title">
-
-
       <GuideRow />
 
       <div className="agent-row">
         <div className="agent-row__copy">
           <h3>Sync both ways with the Bezel MCP</h3>
-          <p>
-            In a project built on Tritium, your coding agent uses the Bezel MCP server to keep design tokens and code
-            in step. It works in both directions, and component code never needs editing.
-          </p>
+          <p>Your coding agent keeps tokens and code in step, in either direction.</p>
           <div className="agent-row__install">
             <code>{INSTALL_MCP}</code>
             <CopyButton text={INSTALL_MCP} className="agent-row__copy-button" />
@@ -102,24 +74,16 @@ export function BezelSection() {
             </AriaLink>
           </div>
         </div>
-        <div className="sync-directions">
+        <dl className="sync-directions">
           {SYNC.map((way) => (
-            <section key={way.direction} className="sync-direction">
-              <h4>{way.direction}</h4>
-              <p>{way.text}</p>
-              <ol>
-                {way.steps.map((step) => (
-                  <li key={step}>
-                    <code>{step}</code>
-                  </li>
-                ))}
-              </ol>
-            </section>
+            <div key={way.direction} className="sync-direction">
+              <dt>{way.direction}</dt>
+              <dd>
+                <code>{way.step}</code>
+              </dd>
+            </div>
           ))}
-          <p className="sync-directions__more">
-            Along the way: <code>contrast-check</code>, <code>color-ramp</code>, <code>design-review</code>.
-          </p>
-        </div>
+        </dl>
       </div>
 
       <ol className="pipeline" aria-label="From Bezel to your components">
